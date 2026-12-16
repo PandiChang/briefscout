@@ -107,7 +107,7 @@ python3 main.py --version v2 "..."   # fixed version (default)
 ## Status
 
 Pipeline runs end to end in mock mode with a local span log that mirrors
-the Sentry span shape (40 unit tests, offline). Real Sentry traces,
+the Sentry span shape (47 unit tests, offline). Real Sentry traces,
 v1/v2 comparison numbers, screenshots, and the DEV post still require
 registered Sentry and Groq accounts - nothing here claims otherwise
 (see `PROGRESS.md`). Requires Python 3.10+.

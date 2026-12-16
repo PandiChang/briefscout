@@ -101,6 +101,9 @@ class GroqClient:
             },
         )
         parts = urllib.parse.urlparse(self.base_url)
+        if not parts.hostname or any(
+                ch.isspace() or ord(ch) < 0x20 for ch in self.base_url):
+            raise RuntimeError("refusing malformed base URL (no host)")
         # Exact-host check only: a substring test lets
         # http://localhost.evil.example/ (or any path containing
         # "localhost") receive the API key over plain HTTP.
@@ -118,6 +121,11 @@ class GroqClient:
             # Surface the status (429 vs 401 matters for pacing) without
             # echoing the response body, which may reflect request data.
             raise RuntimeError(f"model endpoint returned HTTP {exc.code}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            # DNS/TLS/timeout/reset: one clear error type for callers
+            # and spans; never echo the URL or key.
+            raise RuntimeError(
+                f"model endpoint unreachable: {type(exc).__name__}") from exc
         except (ValueError, UnicodeDecodeError) as exc:
             # Truncated (>2MB cap) or non-JSON body: name it, don't leak it.
             raise RuntimeError("model returned invalid JSON") from exc
@@ -132,16 +140,22 @@ class GroqClient:
             raise RuntimeError(f"model returned no text content: {str(data)[:200]}")
         def _tok(v):
             return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+        def _clean(v: str) -> str:
+            # Lone surrogates in provider JSON crash UTF-8 printing
+            # and span export downstream; replace at the boundary.
+            return v.encode("utf-8", "replace").decode("utf-8")
+
         model = data.get("model")
         finish = first.get("finish_reason")
         resp_id = data.get("id")
         return ModelReply(
-            text=content,
-            model=model if isinstance(model, str) and model else self.model,
+            text=_clean(content),
+            model=_clean(model) if isinstance(model, str) and model else self.model,
             input_tokens=_tok(usage.get("prompt_tokens")),
             output_tokens=_tok(usage.get("completion_tokens")),
-            finish_reason=finish if isinstance(finish, str) else "",
-            response_id=resp_id if isinstance(resp_id, str) else "",
+            finish_reason=_clean(finish) if isinstance(finish, str) else "",
+            response_id=_clean(resp_id) if isinstance(resp_id, str) else "",
         )
 
     def _mock(self, system: str, user: str) -> ModelReply:

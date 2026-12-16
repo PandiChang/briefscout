@@ -35,7 +35,13 @@ CACHE_MAX = 64
 def _url_key(url: str) -> str:
     """Dedupe key: fragment / scheme / host case variants of one page
     must not be fetched (and summarized, and billed) twice."""
-    parts = urllib.parse.urlsplit(url)
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        # Search results are untrusted: a malformed URL (e.g. broken
+        # IPv6 literal "https://[bad") must not crash the whole run
+        # at dedupe time; key it raw and let fetch refuse it as unread.
+        return url
     netloc = parts.netloc.lower()
     for scheme, port in (("http", ":80"), ("https", ":443")):
         if parts.scheme.lower() == scheme and netloc.endswith(port):
@@ -45,7 +51,16 @@ def _url_key(url: str) -> str:
 
 
 def _host(url: str) -> str:
-    return urllib.parse.urlsplit(url).hostname or ""
+    try:
+        return urllib.parse.urlsplit(url).hostname or ""
+    except ValueError:
+        return ""
+
+
+def _one_line(text: str) -> str:
+    """Collapse whitespace: untrusted URL/title/error text must not
+    inject extra Source:/[UNREAD] lines into the synthesis notes."""
+    return " ".join(str(text).split())
 
 
 def _messages(role: str, content: str) -> str:
@@ -93,20 +108,27 @@ def parse_queries(text: str, fallback: str) -> list[str]:
     Tries each [...] candidate in order, so a citation like [1] before the
     real list no longer poisons the parse, and dedupes repeated queries
     (a duplicate query is a duplicate search + token spend)."""
-    cleaned = re.sub(r"```(?:json)?", "", text or "")
+    # Cap scan work: a multi-MB planner reply full of "[" would make
+    # candidate-by-candidate raw_decode quadratic (30s+ at 10k deep).
+    cleaned = re.sub(r"```(?:json)?", "", text or "")[:8000]
     decoder = json.JSONDecoder()
-    for match in re.finditer(r"\[", cleaned):
+    for attempt, match in enumerate(re.finditer(r"\[", cleaned)):
+        if attempt >= 50:
+            break
         try:
             queries, _ = decoder.raw_decode(cleaned[match.start():])
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, RecursionError):
+            # Deeply nested "[[" * N from a buggy/adversarial planner
+            # reply must fall back, not blow the stack.
             continue
         if isinstance(queries, list):
             out = list(dict.fromkeys(
-                q.strip()[:200] for q in queries
+                _one_line(q)[:200] for q in queries
                 if isinstance(q, str) and q.strip()))
             if out:
                 return out[:3]
-    return [fallback.strip()[:200]]
+    fallback = _one_line(fallback or "")[:200]
+    return [fallback] if fallback else []
 
 
 class BriefScout:
@@ -283,7 +305,8 @@ class BriefScout:
 
     # -- main entry ------------------------------------------------------
     def run(self, question: str) -> Brief:
-        if not question or not question.strip():
+        if not isinstance(question, str) or not re.sub(
+                r"[\s\x00-\x1f\x7f]", "", question):
             raise ValueError("question must be non-empty")
         if len(question) > 4000:
             raise ValueError("question too long (4000 chars max)")
@@ -352,14 +375,17 @@ class BriefScout:
                 brief.sources = [self._fetch_one(h) for h in hits]
 
             notes = [
-                f"Source: {s.url}\nTitle: {s.title[:200]}\n{s.summary}"
+                f"Source: {_one_line(s.url)}\n"
+                f"Title: {_one_line(s.title[:200])}\n{s.summary}"
                 for s in brief.sources
                 if s.status == "read"
             ] + [
-                f"Source: {s.url}\n[UNREAD: {s.error}]"
+                f"Source: {_one_line(s.url)}\n"
+                f"[UNREAD: {_one_line(s.error)}]"
                 for s in brief.sources
                 if s.status != "read"
-            ] + [f"[SEARCH FAILED: {e}]" for e in search_errors]
+            ] + [f"[SEARCH FAILED: {_one_line(e)}]"
+                 for e in search_errors]
             read = brief.read_sources
             if not read:
                 # No source was actually read: a synthesis call here can

@@ -309,3 +309,13 @@
 - 第45遍（并发/失败隔离）：并行顺序、模型并发上限2、plan/search/summarize/synthesize四级隔离单测在位，无新发现。
 - 第46遍（终轮回归+推仓回查）：py_compile全过、40测全过、demo跑通；改动提交推仓并回查origin/main一致（见本轮汇报commit）。
 结论：累计46遍（此前30+本轮16），第37–46遍连续10遍零发现，本地层完美。整件未完美，外部卡3条不变：①Sentry+Groq注册（号主Google验证攒批）②真trace+1题验usage+分日v1/v2对照数字/截图/demo ③DEV英文帖成稿报批、12-26前提交回查。未提交未花钱未发帖。
+
+## 组D续检晚轮（2026-12-16 20:32 CST 起，累计第47–52遍；不花钱不注册）
+起点：累计46遍、40测、仓已推。本轮换角度：空/超长/Unicode、网络失败mock、密钥grep、README口径。
+- 第47遍（畸形输入/注入/编码）【真缺陷已修×6】：①搜索结果畸形IPv6 URL（https://[bad）使 _url_key 抛错整轮崩——改raw key、fetch拒为unread；②notes中URL/标题/错误换行可注入伪Source/[UNREAD]行——单行化；③服务端br/deflate编码乱码被当正文摘要——拒收标unread（gzip仍解压）；④模型JSON孤代理（\ud800）打印UTF-8崩——llm边界+render双清洗；⑤渲染URL反斜杠逃逸右括号、方括号不平衡——%5C/%5B/%5D编码；⑥run()非字符串/纯控制符问题裸崩、llm无host基址/网络错误类型不一——ValueError/RuntimeError统一。新增6测，46测全过、--demo跑通。
+- 第48遍（Unicode/超长/空fuzz）【真缺陷已修】：planner深嵌套"[["×10000使parse_queries RecursionError——捕获回退；新增1测，47测。README测试数同步47。
+- 第49遍（网络失败mock矩阵）【真缺陷已修】：fetch重试口径实测正确（403/确定性1次、503/DNS/超时/重置2次、v1全吞、全搜索失败/全抓取失败不合成不编造）；但深嵌套探针使单测30s——parse扫描封顶8000字/50候选，47测回到1.2s。
+- 第50遍（密钥grep/README口径/仓卫生）：secret模式grep零命中、.env/__pycache__未入仓、README 47测/mock与未实证口径如实，零发现。
+- 第51遍（Unicode/空/超长复fuzz）：问题/抽取/parse/notes预算/render孤代理矩阵全过，零发现。
+- 第52遍（终轮回归）：py_compile全过、47/47、--demo v1/v2退出码0、span日志11行，零发现。
+结论：累计52遍，第50–52遍连续3遍换角度零发现，本地层完美。整件未完美，外部卡3条不变：①Sentry+Groq注册（卡号主Google验证攒批）②真trace+1题验usage+分日v1/v2对照数字/截图/demo ③DEV英文帖成稿报批、内部12-26/截止2026-12-28 15:59 CST前提交回查。未提交未花钱未注册。

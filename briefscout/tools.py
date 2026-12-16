@@ -134,10 +134,15 @@ def _download(url: str, timeout: float = 15.0) -> str:
             raise ValueError(f"refusing non-text content-type: {ctype}")
         charset = resp.headers.get_content_charset() or "utf-8"
         raw = resp.read(2_000_000)  # cap: huge/binary must not blow tokens
-        if (resp.headers.get("Content-Encoding") or "").lower() == "gzip":
+        encoding = (resp.headers.get("Content-Encoding") or "").strip().lower()
+        if encoding == "gzip":
             # Server gzipped despite identity request: decompress
             # (capped) instead of summarizing replacement-char garbage.
             raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read(2_000_000)
+        elif encoding not in ("", "identity"):
+            # br/deflate/... we cannot decode: refuse deterministically
+            # (source marked unread) rather than cite garbled text.
+            raise ValueError(f"refusing unsupported content-encoding: {encoding}")
         try:
             return raw.decode(charset, errors="replace")
         except LookupError:  # bogus charset label from the server
