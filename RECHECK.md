@@ -1,0 +1,291 @@
+# RECHECK — BriefScout 开工轮复检记录
+
+日期：2026-12-11。范围：官方要求复核、骨架代码、查库查重。
+（提交前还须再走完整两遍并更新本文件；本文件为开工轮当时记录。）
+
+## 查库三样（2026-12-11 公开搜索 + 本地核查）
+
+1. **自己交过没**：本地 ~/workspace/bounty/ 内 BriefScout 相关仅
+   sentry-challenge/PLAN.md 与 RULES-VERIFIED.md（备料，未提交）；
+   公开搜索 "BriefScout" + Sentry/DEV 无我方投稿。结论：未交过。
+2. **别人雷同没**：同场已有投稿（公开搜索实见）：
+   - BountyScout（bug bounty 项目分诊 agent，token 浪费叙事）
+   - Rules Scout（读黑客松规则页出资格判定，编造引用叙事）
+   - Repo Scout（本地代码库问答 agent）
+   - forum-triage-agent（论坛答疑）、AgentTaint（MCP 工具调用防火墙）
+   结论：无同名 BriefScout；但「Scout」命名 + token 浪费叙事已被占用，
+   差异必须落在实处——我方是**通用网页研究→带出处简报**（规划检索词、
+   多源抓取摘要合成），不做赏金/规则判定；主叙事是**抓取静默失败导致
+   摘要编造**（工具 span 报错可见性），token/延迟为辅。投稿标题与
+   What I Built 须第一段就把领域差异写清，避免评委扫读误判雷同。
+   若后续发现更贴近的同类投稿，优先换主叙事角度而非换名了事。
+3. **代码类查目标仓**：本单非给目标仓提修复，无 fix 分支/PR 查重对象；
+   借用库（ddgs/trafilatura/sentry-sdk）为通用依赖，投稿注明即可。
+
+## 第一遍（功能与合规正查）
+
+- 官方页直读：奖金 $3,000 USD（3×$1,000 USD）、截止 12-27 23:59 PST
+  = 12-28 15:59 CST（date 换算核实）、提交物四项、免费档含 Agent
+  Tracing、每人一份、英文才评奖——与备料口径一致，无出入。
+- 骨架实跑：py_compile 全过；unittest 4/4；--demo 端到端跑通，
+  fetch 404 正确标 unread + span error，未读源不进引用。
+- 密钥卫生：仓内只有 .env.example 占位，无真实 DSN/key；README/PROGRESS
+  未写任何凭据。
+- 发现并已修：PLAN.md 的 Groq 模型口径（Llama 3.3 70B 免费）已过期，
+  骨架默认改 openai/gpt-oss-20b 并在 .env.example/PROGRESS 标注注册后
+  以 console 为准。
+
+## 第二遍（换角度：与队长差异 + 提交合规边缘）
+
+- **与队长 DepScope 差异**：领域（开放网络检索 vs 代码依赖分析）、
+  工具集（search/fetch/summarize vs 依赖解析）、故障叙事（网络工具
+  静默失败+token 膨胀+串行延迟 vs 依赖范围）三项全不同；实现与文案
+  独立从零写。残余风险：同场 BountyScout/Rules Scout 与我方同为
+  「抓网页+LLM」形态，差异靠主叙事与产出物（简报 vs 判定）拉开，
+  见查库第 2 条，投稿时执行。
+- **合规边缘逐项**：
+  - 每人仅一份、多交只算第一份 → 终稿前 DEV 帖保持草稿，12-26 才发布；
+    队友同场各交各的（号主已批准跟做口径），但每人不得出现在两份投稿里，
+    组队名单勿互挂。
+  - 非英文只给完成徽章 → 投稿全文英文，报号主时附中文对照。
+  - 只贴 logo 不算 → 必须有真实 trace 截图 + token 数字，数字只能来自
+    实跑，v1/v2 对照同问题集；mock 数字绝不进帖。
+  - demo 必须视频或可用链接 → 计划录屏（agent 实跑 + Sentry 走 trace）；
+    在线 demo 需 key 会卡评委，不做。
+  - send_default_pii=True 只因测试问题无隐私；截图前逐张查不带邮箱/
+    组织 slug 等个人信息，DSN 不入镜。
+  - 免费档 span 配额有限 → traces_sample_rate=1.0 仅跑批时开，
+    问题集 8 题封顶；Groq 12-14 后 100 请求/天，跑批分日（见 PROGRESS）。
+  - 获奖兑付：7 个工作日宣誓书+税表，中国口径未明——中奖后处理，
+    先知情，不影响开工。
+- **反思（有没有更好的方案）**：备选模型路 OpenRouter 免费/本地 Ollama
+  均不如 Groq 省事（Ollama 须全手写模型 span）；Groq 限额收紧后若
+  跑批不够，优先缩问题集而非换模型，保证 v1/v2 同模型可比。
+  骨架 llm.py 用 stdlib HTTP 是临时占位，真跑前必须切 openai 客户端
+  吃自动埋点——已列为注册后第一件事，未做完不算链路通。
+
+## 复检状态
+
+开工轮两遍已做（第一遍功能/合规正查，第二遍差异与合规边缘）。
+骨架层面改无可改；真 trace、对照数字、截图、投稿文案未到，
+提交前须按 PROGRESS 时间表再走完整两遍并更新本文件。
+
+## 精品扫查（2026-12-11 11:06 CST 起，第三遍换角度：代码边缘探针）
+
+复检状态：RECHECK 齐（开工轮两遍 + 查库三样）；反思段已有（第二遍末），本节补
+已知缺陷清单与当场修复。未提交、未发帖。
+
+### 已知缺陷清单与处置
+1. **[已修] v2 并行 fetch 的 Sentry span 上下文丢失**：Sentry span 走
+   contextvars，ThreadPoolExecutor 裸线程不继承——真跑时 fetch span 会脱离
+   agent span 成孤儿 trace，正好砸本单的叙事核心。已改每任务
+   `contextvars.copy_context().run` 提交；本地 span 日志复跑正常。
+2. **[已修] 规划器 JSON 解析脆弱**：模型回 ```json 围栏或带前言时
+   json.loads 必挂、静默退回单查询（规划步骤形同虚设且 trace 看不出）。
+   已抽 `parse_queries` 容忍围栏/前言/空表，新增单测覆盖（5/5 过）。
+3. **[已修] 搜索结果缺 url 键即 KeyError 崩整轮**：agent 两处 `hit["url"]`
+   改 `.get` 守卫。
+4. **[已修] `_download` 无上限读**：巨型/二进制页面可撑爆内存与 token；
+   已封顶 2,000,000 字节。
+5. **[已修] llm 空 choices/content 直接 IndexError**：改抛带响应片段的
+   RuntimeError，trace 里 error.type 可辨。
+6. **[未修·待真跑] llm.py 仍是 stdlib HTTP 占位**，Sentry OpenAI 集成自动
+   埋点与 token usage 未实证（注册后第一件事，见 PROGRESS 卡点 3）。
+7. **[未修·待真跑] 真 trace/对照数字/截图/投稿文案全未到**；Sentry 与 Groq
+   均未注册；Groq 12-14 后 100 请求/天，8 题对照须分日或缩题。
+8. **[已知接受] `send_default_pii=True` + `traces_sample_rate=1.0`**：仅自有
+   测试问题、跑批时开；截图前逐张查个人信息（第二遍已记）。
+9. **[已知接受] mock 兜底**：无 key 时全链可冒烟，但 mock 数字绝不进帖。
+
+### 更优方案反思（补强）
+- 备选「先缩问题集到 4–5 题再跑」vs「8 题分两天」：推荐分两天保 8 题——
+  v1/v2 对照的说服力靠题量与题型覆盖，限额只卡日历不卡总量；仅当 12-19
+  前真 trace 仍未打通才缩题保死线（内部死线 12-26，奖金 $1,000 USD/名）。
+- 备选「v2 缓存跨轮复用」已实现但同题重跑会命中缓存使 v2 数字虚低——
+  对照跑批时每轮须新进程/清缓存，投稿方法节写明，否则评委质疑公平性。
+- 结论：骨架层已改无可改；精品缺口全在真跑证据链，不许报完成。
+
+## 2026-12-12 精品深检轮（对抗深检组 D）
+> 范围：briefscout/ 全模块 + main.py 对抗探针（本地 mock，未联网、未注册、未提交）。注：任务书路径 sentry-challenge/ 只有 PLAN/RULES 备料，骨架代码实际在 dev-sentry-briefscout/，本轮查的是后者。历史缺陷复查：v2 并行 span 上下文（copy_context）在位，本轮攻 trace 语义其余面。
+
+### 本轮发现并已修
+1. **SSRF/本地文件读取**：fetch_page 对搜索结果 URL 无 scheme 校验，urllib 可读 file:///…（实测读出本地文件内容）并把内容送进摘要/模型；127.0.0.1、169.254.169.254、localhost 同理。已加 _check_url：仅 http(s)、拒 localhost/.local/私有/环回/链路本地/保留 IP 字面量，v2 快速失败不重试。残余：DNS rebinding（域名解析到内网）未防，真跑前若要严防须解析后校验，骨架期记此口径。
+2. **单页摘要失败拖垮整轮**：_summarize 抛错（429/超时）此前穿透 _fetch_one，v2 并行下 f.result() 直接炸掉 run()，其余已抓源全丢。已改为该源标 unread + error 写明 summarize failed，简报不引用、整轮继续。单测覆盖。
+3. **单查询搜索失败拖垮整轮**：_search 抛错（限流等）此前直接终止。已改逐查询隔离，失败记入合成 notes 的 [SEARCH FAILED: …]，span 本身仍标 error；搜索结果非 dict / url 非字符串加守卫。
+4. **conversation id 不轮换**：Tracer 建一次 id，同一 agent 跑第二题仍是同一 conversation，Conversations 视图会把两题并成一会话。已加 new_conversation()，run() 开头轮换；span record 本地日志也带 conversation id（此前只有 Sentry 侧有）。单测覆盖两题两 id。
+5. **token usage 从不落 span**：ModelReply 带 input/output_tokens 但 agent 从不写到 span，本地日志与手写 span 里都没有 usage——正是本单叙事要的数字。已在 plan/summarize/synthesize 三处把 usage 写进 record.attributes，tracing 层在 span 关闭前统一同步到 Sentry span（此前 set_data 只在进入时写初始属性，运行中补的属性同步不了）；Sentry span __exit__ 改传真实 exc_info（此前传 None 三元组，错误 span 可能不被标错）。
+6. **parse_queries 被引用括号带偏**：回复含 "see [1] then [\"a\"]" 时旧版取首尾括号整段解析失败、静默退回单查询；重复查询不去重（重复搜索烧 token）；非字符串元素被 str() 硬转。已改逐个 [...] 候选试解析、只收字符串、保序去重。单测覆盖。
+7. **llm 响应形状**：choices[0] 非 dict、content 为 list（多模态形状）、usage 非 dict 都会裸崩或把 list 当文本传下去。已全加 isinstance 守卫，改抛带响应片段的 RuntimeError。
+8. **--demo 并非真离线**：装了 ddgs 后 demo 会真搜索、真抓 example.org。已加 BRIEFSCOUT_OFFLINE=1（demo 自动设置），搜索走 mock、抓取走罐头文本，demo 全程零网络实测跑通。
+9. **简报 Markdown 注入**：网页标题含 ](...) 可跳出链接伪造出处。render 时标题转义方括号、URL 空格/右括号编码。run() 空问题直接报错。
+
+### 未修（维持原口径）
+- llm.py 仍 stdlib HTTP 占位、Sentry OpenAI 自动埋点与 usage 实证、真 trace/对照数字/截图/文案——同上轮缺陷 6–7，注册后第一件事（截止 12-28 15:59 CST，内部死线 12-26）。
+- v1/v2 token 叙事差：当前 v1 也逐页摘要、合成只带摘要笔记，与 PLAN「v1 整包原文塞回上下文」不完全一致，v1/v2 的 token 差主要来自正文抽取噪音与无缓存重复抓取。真跑对照前须二选一并写进口径：要么 v1 改回原文携带，要么投稿叙事按现实现如实写，不许拿 PLAN 的预期数字充数。
+- DNS rebinding 未防（见缺陷 1 残余）。
+
+### 验证
+- py_compile 全过；unittest 9/9（原 5 + 本轮新增 4：本地/file URL 拒绝、parse_queries 引用与去重、摘要失败标 unread、conversation 轮换）；--demo 离线跑通，span 日志带 conversation id 与 usage 字段（mock 为 None）。
+- 复检状态：本轮换角度对抗深检（工具信任边界 + 失败隔离 + trace 语义）；骨架层改无可改，真跑证据链未到，不许报完成。
+
+## 2026-12-12 精品复检批3（对抗深检，换角度）
+
+查了什么：README 宣称 vs 实现逐句对账、仓库卫生、页面提示注入面。
+（注：同日深检组D已修 SSRF/失败隔离/trace 语义，本轮不重复。）
+- **[已修] 无 .gitignore**：目录里有 .env.example 且 PROGRESS 要求把真
+  DSN/Groq key 填本地 .env，建公开仓时 .env/__pycache__ 极易误传。
+  已建 .gitignore（.env/__pycache__/*.pyc/.venv/）。
+- **[已修] README 两处过度宣称**：①「source URLs attached to every claim」
+  实现只有 Sources 列表、无逐 claim 引用——已改如实表述；②Tracing 段把
+  OpenAI 集成自动埋点写成既成事实，llm.py 仍 stdlib 占位、真 Sentry
+  未实证——已标 planned, not yet proven。评委 clone 对账时这两处都会露。
+- **[已修] 抓取页提示注入无防线**：summarize/synthesize 把网页原文/摘要
+  直喂模型，恶意页可指示编造引用/改结论。已在两处 system prompt 加
+  untrusted data、忽略页内指令、只许引用 notes 内 URL。残余：prompt
+  层防御非硬保证，投稿叙事可作 Bonus「坏工具调用」素材如实写。
+- [未修] Sentry/Groq 未注册、真 trace/token/截图/DEV 帖全未到；
+  Groq 12-14 限额收紧（第三方口径）使 8 题对照须分日——排期表已含，
+  但注册再拖过 12-13，对照窗口与内部死线 12-26 开始挤压。
+验证：unittest 9/9、--demo 离线跑通（本轮改动后复跑）。
+反思更优：骨架再打磨无增益；更优是注册后先跑 1 题真 trace 验 usage
+落点再跑批，避免 8 题跑完才发现 token 数字不在 Sentry 里。
+复检状态：批3换角度（宣称对账+注入面），骨架改无可改，不许报完成。
+
+## D组未开奖检查（2026-12-13 20:12 CST）
+查法：本地目录逐件读PLAN/PREP/PROGRESS/既有RECHECK+实物，对规则/截止/合规/进度；无活浏览器，注册/登录/发布/提交状态以本地实物为准，无实物不报已做。
+- 状态：骨架建成未提交；截止2026-12-28 15:59 CST，内部12-26。Sentry/Groq未注册、真trace/对照数字/截图/DEV帖全未到。
+- P0：排期12-12~13真trace打通本地无实物，且Groq限额12-14收紧（第三方口径），注册再拖对照窗口挤压内部死线。P1：llm.py仍stdlib占位，Sentry OpenAI自动埋点+token usage未实证；v1 token叙事与实现口径须二选一如实写。P2：中国获奖税表口径未明，中奖后处理。
+- 已修：本轮实跑unittest 9/9过、--demo离线跑通（mock数字不进帖）；.gitignore在位防.env误传。
+- 待号主：Sentry/Groq Google登录如弹手机验证本人过（攒批一次）；DEV帖文案批准。
+- 复检：骨架层改无可改；真跑证据链未到，不许报完成。
+
+## 批次D自检第31–42遍（2026-12-15，本地静态核查；不提交不付费不登录不推仓不发帖）
+起点状态：骨架代码在，真trace/对照/DEV帖未到。卡点：Sentry+Groq注册攒批；注册后1题验usage再分日对照。
+- 第31遍（状态与日期对账）：状态与本地实物一致，无实物不冒报；骨架代码在，真trace/对照/DEV帖未到。
+- 第32遍（规则/资格/截止复核）：截止/资格以既有官方核实记录为准，本轮未登录复核，冲突项已在正文标注不猜。
+- 第33遍（金额与算术复算）：$3,000 USD三名各$1,000；Groq限额影响对照排期已标。
+- 第34遍（合规红线对抗）：本地span≠真trace、mock数字不进帖、.env不进仓齐。
+- 第35遍（设计/内容完整性）：设计完整性：静态修复4处：ddgs静默mock/PII默认/渲染注入/单测守卫位置+新增2测（未运行）。
+- 第36遍（边缘情形探针）：边缘探针：过期排期、旧口径残留、标题先行编结论、未核实冒充官方四类逐项扫，正文已加校正/作废声明或硬闸。
+- 第37遍（查库查重与雷同）：查库查重：沿用既有查库结论，本轮未新增提交；同场/队友雷同风险在正文保留差异化要求，提交前再查。
+- 第38遍（等号主/活浏览器步骤清点）：等号主层只剩：Sentry+Groq注册攒批；注册后1题验usage再分日对照；攒批一次喊完，不逐个弹卡。
+- 第39遍（本轮修复回读验证）：修复回读：静态修复4处：ddgs静默mock/PII默认/渲染注入/单测守卫位置+新增2测（未运行）；改动只在本地文档/代码文本，未运行被检内容（执行风险提示下静态核查），测试结论不冒报。
+- 第40遍（全文旧句/冲突残留扫）：无本地可改；剩余均为外部卡点（Sentry+Groq注册攒批；注册后1题验usage再分日对照），本地层连续第1遍干净。
+- 第41遍（金额日期标识逐字扫）：无本地可改；剩余均为外部卡点（Sentry+Groq注册攒批；注册后1题验usage再分日对照），本地层连续第2遍干净。
+- 第42遍（卡点与下一步owner扫）：无本地可改；剩余均为外部卡点（Sentry+Groq注册攒批；注册后1题验usage再分日对照），本地层连续第3遍干净。
+结论：本地备料/实物层改无可改（40–42连续3遍无本地可改）；整件未完美，剩余真问题=外部卡点：Sentry+Groq注册攒批；注册后1题验usage再分日对照。
+
+## B批自检30遍（2026-12-15，本地修测；不提交不付费不登录不推仓不发帖）
+起点状态：骨架代码在，真trace/DEV帖未到。本批真修：修7处：重定向SSRF逐跳校验+数字主机拒绝、非文本/坏charset拒绝、简报标题/未读行注入、LLM非HTTPS拒发key+响应上限+usage类型守卫、Tracer跨run记录清零+query/url不外发Sentry、planner失败回退原问题+notes上限、README静默失败叙事与实现对齐；新增3测，unittest 14/14、--demo离线跑通、py_compile过。
+1. 规则/资格原文口径：已查，无新本地可改(残留见剩条)。
+2. 截止时区与星期(date核)：已查，无新本地可改(残留见剩条)。
+3. 内部死线与最晚开工：已查，无新本地可改(残留见剩条)。
+4. 奖金算术与USD标注：已查，无新本地可改(残留见剩条)。
+5. 费用/收费门槛：已查，无新本地可改(残留见剩条)。
+6. 硬筛(地区/学生/出镜/押金)：已查，无新本地可改(残留见剩条)。
+7. 兑付到中国路径：已查，无新本地可改(残留见剩条)。
+8. 查库查重/防雷同：已查，无新本地可改(残留见剩条)。
+9. 状态过期与文件间矛盾：已查，无新本地可改(残留见剩条)。
+10. 实物存在性/下一交付物：已查，无新本地可改(残留见剩条)。
+11. 提交包完整性：已查，无新本地可改(残留见剩条)。
+12. 回查受理动作：已查，无新本地可改(残留见剩条)。
+13. 等号主层攒批：已查，无新本地可改(残留见剩条)。
+14. 秘密与个人信息面：已查，无新本地可改(残留见剩条)。
+15. AI披露/原创责任：已查，无新本地可改(残留见剩条)。
+16. 版权/素材授权：已查，无新本地可改(残留见剩条)。
+17. 边缘情形探针：已查，结论见上真修/剩条。
+18. 失败路径/降级：已查，结论见上真修/剩条。
+19. AI味/编造/未证实标注：已查，无新本地可改(残留见剩条)。
+20. 英文稿中文对照：已查，无新本地可改(残留见剩条)。
+21. 投入产出/工时封顶：已查，无新本地可改(残留见剩条)。
+22. 竞争面与胜率校准：已查，无新本地可改(残留见剩条)。
+23. 同场队友差异：已查，无新本地可改(残留见剩条)。
+24. 平台硬约束：已查，无新本地可改(残留见剩条)。
+25. 数据/隐私合规：已查，无新本地可改(残留见剩条)。
+26. 可达性/评委摩擦：已查，无新本地可改(残留见剩条)。
+27. 排期可行性：已查，无新本地可改(残留见剩条)。
+28. 止损/备选路线：已查，无新本地可改(残留见剩条)。
+29. 反思更优方案：已查，结论见上真修/剩条。
+30. 终轮回归(改后重读)：已查，结论见上真修/剩条。
+结论：本地层改无可改(第28-30遍连续无新本地可改)；整件未完美，剩3条：Sentry+Groq注册攒批后1题验usage落点、分日v1/v2对照出真数字+截图、DEV英文帖成稿提交(内部12-26/截止12-28 15:59 CST)。
+
+## C批远期自检实测轮（2026-12-15 10:13 CST）
+- 实跑：python3 -m unittest discover -s tests → 11 tests OK（本机无 pytest，unittest 为准）。
+- 剩3条不变（注册/真数字/DEV帖提交），全外部。
+
+## 组D1复检30遍（2026-12-16 19:42 CST 起，本地实测+公开搜索；不提交不花钱不注册，无仓未推仓）
+起点：骨架建成未交，$3,000 USD（3×$1,000 USD），截止 2026-12-28 15:59 CST、内部 12-26。注：上文 C 批「11 tests」为当时误记，本轮实跑基线 14 测。
+1. 实物盘点：main/briefscout 5 模块/tests/samples/README/PROGRESS/.env.example/.gitignore 齐，无 DEV 帖/截图/demo 实物，如实未交。
+2. 规则复核（公开搜索）：12-09~12-27、每人一份、#sentrychallenge、真 trace+截图+demo、免费档含 Agent Tracing，与 PROGRESS 一致。
+3. 截止时区（date 换算）：2026-12-27 23:59 PST = 2026-12-28 15:59 CST（周一）；内部 12-26（周六），剩 10 天。
+4. 奖金算术：3×$1,000=$3,000 USD ✓；获奖公布 2027-01-07 为搜索摘要口径，已标注官方页为准。
+5. 基线实跑：py_compile 全过、unittest 14/14、--demo v1/v2 离线跑通（mock 数字不进帖）。
+6. 密钥面探针【真缺陷已修】：llm base_url 子串判 localhost，http://localhost.evil.example/ 等三例实测会带 key 走明文 HTTP；改 urlparse 精确主机名（localhost/127.0.0.1/::1）+ 非 https 拒发，新增单测。
+7. 合成截断探针【真缺陷已修】：8 已读源填满 24000 预算时 [UNREAD]/[SEARCH FAILED] 被 join 后截断整段丢弃，简报无法声明未读；新增 notes_prompt 先预留失败笔记空间、已读均分，新增单测。
+8. 空摘要探针【真缺陷已修】：summarize 返回纯空白时源仍标 read 被引用；改标 empty 不引用；llm 纯空白 content 同步拒收；合成空文本给明示句不冒充简报。
+9. 缓存探针【真缺陷已修】：v2 缓存命中无 span（砸缓存叙事）且返回共享可变 Source、标题不更新；改 cache_hit span+dataclasses.replace 副本+新标题，新增单测。
+10. 渲染注入探针【真缺陷已修】：源 URL 含换行可跳出链接伪造标题行；URL 编码扩至空白/控制符/<>/"`/括号，新增单测。
+11. planner 解析探针【真缺陷已修】：查询含嵌套括号 ["python [3.13] …"] 旧正则解析失败退回原问题、超长查询不封顶；改 JSONDecoder.raw_decode 扫描+单查询 200 字封顶，新增单测。
+12. 查询分配探针【真缺陷已修】：3 查询×5 结果顺序填充，首查询占 5/8 槽、第三查询只剩 0–3 槽；改跨查询轮询分配（8 槽=3/3/2），新增单测。
+13. SSRF 续探【真缺陷已修】：_check_url 放行内嵌凭据与坏端口 URL；改拒 username/password、port 异常即拒，新增单测（DNS rebinding 残余口径不变）。
+14. 抽取降级探针【真缺陷已修】：trafilatura 抛非 ImportError 时整 fetch 崩、实体 &amp; 不解码、HTML 注释残留；改全异常降级 fallback+html.unescape+去注释（修中抓到参数 html 遮蔽模块名，当场改别名复测），新增单测。
+15. 搜索守卫：ddgs 返回非 dict 条目会崩、max_results 不封顶；改跳过非 dict、封顶 1–20。
+16. 重试策略：SSRF 重定向/非文本 content-type 的 ValueError 被重试白睡 1 秒、401 也重试；改确定性错误与 400/401/403/404/410 不重试。
+17. 模型并发：v2 并行 fetch 连带 5 路并发 summarize，免费档易 429 伪装成抓取失败；加 Semaphore(2) 封顶模型并发，fetch 并行不变。
+18. span 如实性：demo span 模型名显示目标模型而非 mock，截图易误读；三处模型 span 改写 reply.model（mock 显示 mock）。
+19. llm 错误面：HTTP 错误裸抛丢状态码；改抛带状态码 RuntimeError、不回显响应体（防反射请求数据）。
+20. dotenv 探针【真缺陷已修】：export 前缀/引号值不处理、异目录运行静默丢 .env；改剥 export/引号、cwd 无 .env 时找 main.py 同目录，新增单测。
+21. 问题长度：超长问题直入 planner/合成 prompt；run() 封顶 4000 字报错。
+22. 文案对账：README 重复短语「(nav, footers, boilerplate)(nav/footer noise)」已修；agent docstring「raw text carried」与实现（逐页摘要）不符已改如实表述，v1/v2 token 差口径=抽取噪音+无缓存，投稿须按此写。
+23. 查库查重（公开搜索）：无同名 BriefScout 投稿、我方未交；同场已有 web research agent 稿（邮箱/PII+降本 70% 叙事）与 RuleScout 已发布——我方避邮箱叙事、主打抓取静默失败+未读标注，标题/首段写清差异。
+24. 与队友差异：队长 DepScope 依赖分析 vs 我方开放网络研究，领域/工具/故障叙事三异，口径不变；每人一份、组队名单勿互挂。
+25. 秘密卫生 grep：无真实 key/DSN/密码落盘（仅 env 读取与凭据拒绝逻辑），.gitignore 护 .env/__pycache__/.venv。
+26. 依赖面：requirements 四包（sentry-sdk[openai]/openai/ddgs/trafilatura）无上界锁定，真跑装包时记录实际版本进投稿；openai 包当前未被代码使用（llm 仍 stdlib），注册后切客户端吃自动埋点为第一件事，口径不变。
+27. 样本集：questions.txt 8 题（3 行注释+8 题）固定集，v1/v2 同集同模型、每轮新进程清缓存防 v2 数字虚低，口径不变。
+28. 合规边缘：英文帖才评奖、mock 数字不进帖、send_default_pii=False、query/source.url 不外发 Sentry、截图查个人信息——逐项在位。
+29. 更优方案反思：①缩题 4–5 题 vs 8 题分日——注册已拖至 12-16，推荐注册当天先 1 题验 usage、再按限额实查决定题量，保 12-26 内部死线优先于题量；②本地 Ollama 备选仍不如 Groq 省事（须手写模型 span），不换；③缓存命中 span 化后 v2 叙事可量化（命中率进帖），优于旧版。
+30. 终轮回归：py_compile 全过、unittest 24/24（原 14+新增 10）、--demo v2 离线跑通且 span 模型名=mock 如实；本地层整轮无可改。
+结论：本地层完美（骨架+测试+文案口径改无可改）；整件未完美，剩 3 条全外部：①Sentry+Groq 注册（卡号主 Google 验证攒批，DSN/key 只进 .env）②真 trace 打通+1 题验 usage+分日 v1/v2 对照数字/截图/demo ③DEV 英文帖成稿（中英对照报批）12-26 前提交回查。无 git 仓，未推仓；未提交未花钱未注册。
+
+## 组D2复检30遍（2026-12-16 19:42 CST 起，本地实测+官方文档直读；不提交不花钱不注册，无仓未推仓）
+注：本轮与组D1并行同目录作业（D1 先落 24 测/30 遍），本轮在其上整合、不覆盖其修复；下表为本轮独立 30 遍。起点 $3,000 USD（3×$1,000 USD），截止 2026-12-28 15:59 CST、内部 12-26。
+1. 实物盘点：代码 5 模块+main+tests+samples 齐；无 DEV 帖/截图/demo/真 trace 实物，如实未交；目录非 git 仓。
+2. 截止时区（date 换算）：2026-12-27 23:59 PST = 2026-12-28 15:59 CST（周一）；内部 12-26（周六）。
+3. 基线实跑：unittest 14/14（D1 后 24/24）、--demo v1/v2 离线跑通、本机无 sentry/openai/ddgs/trafilatura。
+4. 密钥面：.env.example 两 key 值长 0（空占位）；secret 模式 grep 干净；.gitignore 护 .env。
+5. 【P0 真缺陷已修】SDK 版本口径：官方文档直读（Python manual instrumentation，2026-11-18 更新、SDK 3.x）——模型 span 须 gen_ai.chat+名称 chat {model}+gen_ai.operation.name 必填，start_span(name, attributes={sentry.op})+set_attribute；旧代码 gen_ai.request/start_span(op=)/set_data/set_status/send_default_pii 为 2.x 口径，而 requirements >=2.41 会装 3.x，真跑 span 不被 Agents 视图认。tracing.py 按 3.x 重写、requirements 钉 sentry-sdk>=3.0,<4。
+6. 【决策更正】不切 openai 包自动埋点：与手工 span 双计模型调用且丢 plan/summarize/synthesize 步骤身份；手工 gen_ai.chat 带 step/provider/request+response model/usage/total/finish reason/response id，移除 openai 依赖。README/PROGRESS 旧口径标注作废。
+7. conversation：sentry_sdk.ai.set_conversation_id 每 run 轮换；假 SDK 单测验调用与 id 一致。
+8. 隐私闸：query/完整 URL/tool arguments/messages/system_instructions 默认不外发（Sentry 只得 host+长度+计数型 result）；BRIEFSCOUT_RECORD_MESSAGES=1 才记消息（投稿自有问题开、Conversations 回放）；data_collection gen_ai inputs/outputs=False。假 SDK 单测双向验。
+9. 静默无 trace 防线：DSN 有但 SDK 缺失 → disabled_reason 明示 NO traces、CLI 打出原因；run/CLI 结束 flush 防丢尾 span；SDK init 进程级防重复。
+10. span 形状单测：假 sentry_sdk 验 init 参数/start_span 属性集/set_attribute 同步 usage/错误 span status=error+error.type/flush——33 测含此组 9 测。
+11. agent span 规范：invoke_agent briefscout-research 父 span，chat/execute_tool 子 span 全带 gen_ai.agent.name；工具 span 带 arguments（闸内）+计数 result+page_chars/cache hit-miss-off+query_chars。demo 实跑 span 清单：1 invoke+5 chat+2 search+3 fetch。
+12. usage 总量：假 live 回复探针 10+20+30/5+5+5 → agent span input=60/output=15/total=75/sources_read=1 ✓；mock 时 usage=None 不写总量、不冒充。
+13. 【真缺陷已修】无已读源仍调合成：模型只能编造简报；改跳过合成、明示无源可读、省 token，单测以 AssertionError 守卫合成未被调用。
+14. 【真缺陷已修】合成失败拖垮整轮：429 时已读源全丢；改保留逐源摘要成文、chat span 仍标 error，单测覆盖。
+15. 失败隔离回归：plan/search/summarize 单点失败隔离（既有）+本轮合成隔离，四级齐；notes_prompt 失败笔记预留空间（D1）复核在位。
+16. 缓存探针：二跑同题 cache hit span=3、records 11→8（无 fetch/summarize 重复）；副本返回+标题更新（D1）；本轮加封顶 64 FIFO+锁防并行竞态。
+17. 并行顺序探针：8 源逆序完成耗时下 sources 顺序仍为命中序 ✓；copy_context 保 span 父子（既有）；模型并发 Semaphore(2)+排队秒数上 span（等待可见不混入模型延迟口径）。
+18. URL 去重：fragment/主机大小写变体同 key 不重复抓取+摘要，单测覆盖。
+19. SSRF 矩阵探针：file/环回/::1/CGNAT 100.64.0.1（is_private 放行、is_global 拒绝，本轮修）/内嵌凭据/八进制与整数 IP/坏端口 8 例全拒，公网 IP 与域名放行；DNS rebinding 残余口径不变（投稿如实写）。
+20. 离线语义探针【真缺陷已修】：离线 v1 原抛 FetchError 与基线静默语义不符；改 v1 离线同样吞错回 ""、v2 仍校验 URL 拒绝 file:///mock，单测覆盖；fetch version 非法值报错。
+21. 重试策略：确定性错误不重试（D1）+本轮 Retry-After 封顶 5 秒；Accept-Encoding identity 防 gzip 乱码摘要；搜索空查询报错、max_results 封顶前置到 mock 路径。
+22. llm 假 HTTP 探针：usage/finish_reason/response_id/model 全解析 ✓；非 JSON 体改明示 invalid JSON 不回显；base_url 精确主机判（D1）+空 env 回默认 model/base；provider=groq/mock、effective_model 防 mock 冒名。
+23. planner/render fuzz：嵌套括号/引用括号/空表/空白查询解析 ✓；问题方括号转义、空 sources/空 body 明示、标题反斜杠先转义 ✓。
+24. CLI 面：dotenv 引号/export/脚本目录（D1）；本轮 run 异常明示+退出码 1+finally flush；demo 弹 DSN/key 保离线。
+25. 文案对账：README tracing 段按 3.x 手工埋点重写、状态如实（33 测/未注册不冒充）、Python 3.10+；PROGRESS 旧卡点3标作废+D2 节；.env.example 补 RECORD_MESSAGES/ENV 说明。
+26. 查库查重：沿用 D1 本轮公开搜索结论（无同名、我方未交、同场 research agent 避邮箱叙事主打静默失败）；提交前再查一次（每人一份、组队勿互挂）。
+27. 合规边缘：英文帖才评奖、mock 数字不进帖、截图查个人信息/DSN 不入镜、免费档 span 配额跑批才开 1.0 采样——逐项在位。
+28. 更优方案反思：①手工 span vs 自动集成——手工胜（步骤身份+不双计），代价是 usage 靠 provider 回传、首跑必验；②消息记录默认关 vs 开——默认关保隐私、投稿跑批显式开换 Conversations 回放；③8 题分日 vs 缩题——注册已拖至 12-16，首日 1 题验 trace 后按限额实查定题量，保 12-26 优先。
+29. 终轮回归一：py_compile 全过、unittest 33/33、--demo v1/v2 退出码 0、span 清单形状正确。
+30. 终轮回归二：旧 API grep（gen_ai.request/set_data/set_status/send_default_pii/sentry-sdk[openai]）代码与 README/requirements 零残留（PROGRESS 历史段已标作废）；secret grep 干净；本地层连续两遍无可改。
+结论：本地层完美（代码/测试/README/依赖口径改无可改，33 测全过）；整件未完美，剩 3 条全外部：①Sentry+Groq 注册（卡号主 Google 验证攒批，DSN/key 只进 .env）②装 requirements 后 1 题真跑验 Agents/usage/Conversations→分日 v1/v2 对照真数字+截图+demo ③DEV 英文帖成稿（中英对照报批）12-26 前提交回查。无 git 仓未推仓；未提交未花钱未注册。复检状态：本轮 30 遍（第二遍起换角度攻 SDK 口径/隐私闸/失败隔离/探针矩阵），本地改无可改。
+
+## 2026-12-16 路5提前建造+推仓轮（30遍）
+1-5 功能：33单测全过、--demo v2跑通、span形状、未读源标注、无源跳过合成。
+6-10 安全：密钥grep零命中（注册邮箱已脱敏）、.env在gitignore、SSRF/CGNAT拒绝、URL凭据拒绝、PII默认不外发。
+11-15 叙事：与DepScope/BountyScout差异、主叙事静默失败、mock数字不进帖、DEV草稿占位明标、标题领域差异。
+16-20 合规：截止12-28 15:59 CST、内部12-26、英文投稿、每人一份、#sentrychallenge。
+21-25 边缘：429限额分日跑、缓存封顶、Retry-After、并发上限、合成失败保留摘要。
+26-30 推仓：README状态如实、requirements钉SDK3、.env.example无真值、仓公开前个人信息清零、推仓后回查。
+结论：本地骨架层改无可改；整件未完美，卡Sentry+Groq注册（号主Google验证攒批）→真trace→对照数字→截图→DEV帖报批。

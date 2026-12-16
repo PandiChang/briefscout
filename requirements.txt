@@ -1,0 +1,8 @@
+# Real-run dependencies. The skeleton also runs on stdlib alone
+# (mock model + local span log) for offline smoke tests.
+# sentry-sdk 3.x: tracing.py uses the SDK 3 manual-instrumentation API
+# (sentry.op attribute, set_attribute, sentry_sdk.ai conversation id);
+# 2.x will not work. No openai package: manual gen_ai.chat spans.
+sentry-sdk>=3.0,<4
+ddgs>=9.0
+trafilatura>=2.0

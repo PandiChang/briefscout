@@ -1,0 +1,11 @@
+# Fixed question set for v1 vs v2 comparison runs (same set both versions).
+# Mix: fast-moving topics (search matters), docs-heavy, one niche topic
+# likely to hit blocked/thin pages so fetch failures show in traces.
+What changed in Python 3.13 free-threading support?
+How does Sentry Agent Tracing record token usage for LLM calls?
+What are the current Groq free-tier rate limits?
+How do DuckDuckGo HTML search results differ from Bing results?
+What is the status of WebGPU support in Firefox?
+How does trafilatura extract main article text?
+What are common causes of HTTP 403 when scraping documentation sites?
+What is new in SQLite 3.47?

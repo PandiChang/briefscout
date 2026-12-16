@@ -1,0 +1,113 @@
+# BriefScout
+
+A small web-research agent, traced end to end with Sentry Agent Tracing.
+Built for the DEV **Sentry Agent Tracing Challenge** (Dec 9-27, 2026;
+$3,000 USD across three winners of $1,000 USD each).
+
+Give it a research question. BriefScout plans search queries, searches the
+web, fetches pages, summarizes each source, and synthesizes a short brief
+with a source list; claims are only as good as the pages actually read
+(unread sources are flagged, never cited).
+
+## Why this agent
+
+A research agent is a good tracing subject because most of its cost and
+most of its failure modes live *between* model calls: searches that return
+junk, pages that 403, summaries of pages that were never actually read,
+and context that grows every round. The submission post is built around
+what the traces showed about those gaps, not around the brief itself.
+
+Planned story (to be confirmed by real traces, never scripted numbers):
+
+1. **Silent tool failure** - v1 `fetch_page` swallows HTTP errors and
+   returns empty text, so the trace shows a fast "ok" tool span and the
+   brief cannot say *why* a source is missing (403? timeout? empty?).
+   Fix: surface the error on the tool span, retry with backoff, and mark
+   the source as unread with its reason in the brief.
+2. **Wasted tokens** - v1 feeds naive tag-stripped page text (nav,
+   footers, boilerplate included) into every summarize call and re-fetches
+   duplicate URLs across runs.
+   Fix: extract main text, cache by URL (cache hits are spans too, so
+   the hit rate is visible), carry summary notes instead of raw pages.
+3. **Serial fetch latency** - v1 fetches pages one at a time.
+   Fix: bounded-concurrency parallel fetch.
+
+## Architecture
+
+Hand-written agent loop, no agent framework, so every span is deliberate:
+
+```
+question
+  -> plan_queries        (model call)
+  -> web_search          (tool: DuckDuckGo via ddgs, no key)
+  -> fetch_page  x N     (tool: HTTP fetch; v1 serial, v2 parallel)
+  -> summarize_page x N  (model call per source)
+  -> synthesize          (model call -> brief with citations)
+```
+
+- **Model**: any OpenAI-compatible endpoint. Default target is Groq's free
+  tier (`GROQ_API_KEY`, base URL `https://api.groq.com/openai/v1`).
+  Model name comes from `BRIEFSCOUT_MODEL` - check the Groq console for
+  which models are on the free tier when you run this; the catalog changes.
+- **Tracing** (manual instrumentation, not yet proven against a real
+  Sentry project): `sentry-sdk` 3.x with hand-written spans following
+  Sentry's documented conventions - `invoke_agent briefscout-research`
+  (`gen_ai.invoke_agent`) parenting `chat {model}` (`gen_ai.chat`, with
+  `briefscout.step` = plan_queries / summarize_page / synthesize,
+  provider, requested/response model, token usage, finish reason) and
+  `execute_tool {tool}` (`gen_ai.execute_tool`) spans. Manual spans, not
+  Sentry's OpenAI auto-integration: the model client is stdlib HTTP, and
+  auto-instrumentation would double-count model spans and lose step
+  identity. Each research task gets a `gen_ai.conversation.id`
+  (`sentry_sdk.ai.set_conversation_id`) for the Conversations view.
+  Queries and full source URLs stay local (Sentry gets host + lengths);
+  message content is recorded only with `BRIEFSCOUT_RECORD_MESSAGES=1`
+  (submission runs with your own test questions). If no source could be
+  read, synthesis is skipped entirely - no brief is hallucinated from
+  unread pages.
+- **No-key mode**: with no `GROQ_API_KEY` and no `SENTRY_DSN`, the agent
+  runs against a deterministic mock model and prints span timings locally.
+  This is for smoke-testing the pipeline only - a real submission run
+  needs real traces in Sentry.
+
+## Run it
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # fill in SENTRY_DSN and GROQ_API_KEY
+
+# offline smoke test (mock model, local span log)
+python3 main.py --demo
+
+# tests (offline, no keys needed)
+python3 -m unittest discover -s tests
+
+# real run
+python3 main.py "What changed in Python 3.13 free-threading support?"
+python3 main.py --version v1 "..."   # naive baseline
+python3 main.py --version v2 "..."   # fixed version (default)
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `main.py` | CLI entry point |
+| `briefscout/agent.py` | agent loop (plan -> search -> fetch -> summarize -> synthesize) |
+| `briefscout/tools.py` | `web_search`, `fetch_page` tool implementations |
+| `briefscout/llm.py` | OpenAI-compatible model client (Groq) + mock fallback |
+| `briefscout/tracing.py` | Sentry SDK 3.x manual gen_ai spans (local log without DSN) |
+| `briefscout/brief.py` | brief data model + Markdown rendering |
+| `samples/questions.txt` | fixed question set for v1/v2 comparison runs |
+| `tests/` | unit tests: rendering, fetch/SSRF, planner, cache, SDK 3 span shape |
+| `PROGRESS.md` | build log, registration checklist, schedule |
+| `RECHECK.md` | review record (30-pass rounds, incl. known gaps) |
+
+## Status
+
+Pipeline runs end to end in mock mode with a local span log that mirrors
+the Sentry span shape (33 unit tests, offline). Real Sentry traces,
+v1/v2 comparison numbers, screenshots, and the DEV post still require
+registered Sentry and Groq accounts - nothing here claims otherwise
+(see `PROGRESS.md`). Requires Python 3.10+.
