@@ -9,6 +9,8 @@ v1 vs v2 is the heart of the tracing story:
 
 from __future__ import annotations
 
+import gzip
+import io
 import html as html_lib
 import ipaddress
 import os
@@ -94,7 +96,8 @@ def _check_url(url: str) -> None:
     except ValueError:
         # Reject numeric-looking hosts (0177.0.0.1, 2130706433): some
         # resolvers parse them as IPs even though ipaddress does not.
-        if re.fullmatch(r"[0-9.]+", host) or re.fullmatch(r"0x[0-9a-f]+", host):
+        if re.fullmatch(r"[0-9.]+", host) or re.fullmatch(
+                r"0x[0-9a-f]+(\.[0-9a-fx]+)*", host):
             raise ValueError(f"refusing numeric host: {host}")
         return  # DNS name
     # is_global is the strict test: it also rejects CGNAT 100.64/10,
@@ -131,6 +134,10 @@ def _download(url: str, timeout: float = 15.0) -> str:
             raise ValueError(f"refusing non-text content-type: {ctype}")
         charset = resp.headers.get_content_charset() or "utf-8"
         raw = resp.read(2_000_000)  # cap: huge/binary must not blow tokens
+        if (resp.headers.get("Content-Encoding") or "").lower() == "gzip":
+            # Server gzipped despite identity request: decompress
+            # (capped) instead of summarizing replacement-char garbage.
+            raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read(2_000_000)
         try:
             return raw.decode(charset, errors="replace")
         except LookupError:  # bogus charset label from the server

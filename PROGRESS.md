@@ -121,3 +121,7 @@ RULES-VERIFIED.md 2026-12-10 核实口径一致）
 - 决策更正：不切 openai 包吃自动埋点（会与手工 span 双计、丢 plan/summarize/synthesize 步骤身份）；改手工 `gen_ai.chat` span（provider/request+response model/usage/total/finish reason/step），requirements 钉 `sentry-sdk>=3.0,<4` 并移除 openai。conversation 走 `sentry_sdk.ai.set_conversation_id`；消息内容默认不外发，`BRIEFSCOUT_RECORD_MESSAGES=1` 才记（投稿跑批用自有问题开，Conversations 回放）；query/完整 URL 不外发、只给 host+长度；DSN 有但 SDK 缺失时明示 NO traces；run 结束 flush 防丢 span。
 - 同轮实改：无已读源跳过合成（防编造简报+省 token）、合成失败保留逐源摘要、agent span 带 usage 总量与已读计数、URL 去重规范化（fragment/主机大小写）、缓存封顶 64+锁、CGNAT 100.64/10 拒绝（is_global）、离线模式仍校验 URL、Retry-After、模型排队秒数上 span。单测 24→33 全过（假 SDK 模块验 3.x span 形状），--demo 离线跑通。
 - 注册后第一件事更新：装 requirements → .env 填 DSN/key（+RECORD_MESSAGES=1）→ 1 题真跑确认 Agents 视图出现 briefscout-research、chat span 带 usage、Conversations 有该 run；再按 Groq 限额实查分日跑 v1/v2 对照（每轮新进程清缓存）。仍卡注册攒批，内部死线 12-26、官方截止 2026-12-28 15:59 CST 不变。
+
+## 2026-12-16 组D续检D1更新（累计46遍）
+- 探针抓修6类真缺陷：十六进制数字主机SSRF、notes预算硬上限+失败分类、缓存规范键+默认端口去重、未读行渲染注入、dotenv BOM丢键、LLM重定向剥离key+base_url凭据拒收+URL/摘要上限+gzip封顶解压。单测33→40全过，--demo v1/v2跑通，第37–46遍连续10遍零发现，本地层完美；改动已推仓回查。
+- 仍卡外部3条：Sentry+Groq注册攒批→真trace/对照数字/截图/demo→DEV英文帖报批12-26前提交。官方截止2026-12-28 15:59 CST不变。

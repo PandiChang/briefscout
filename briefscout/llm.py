@@ -20,6 +20,21 @@ from dataclasses import dataclass
 
 TEMPERATURE = 0.2
 
+class _StripAuthRedirect(urllib.request.HTTPRedirectHandler):
+    """urllib copies headers across redirects; the API key must not
+    follow a redirect to a different host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urllib.parse.urlparse(newurl).hostname != \
+                urllib.parse.urlparse(req.full_url).hostname:
+            new.remove_header("Authorization")
+        return new
+
+
+_OPENER = urllib.request.build_opener(_StripAuthRedirect())
+
+
 
 @dataclass
 class ModelReply:
@@ -92,8 +107,11 @@ class GroqClient:
         if parts.scheme != "https" and parts.hostname not in (
                 "localhost", "127.0.0.1", "::1"):
             raise RuntimeError("refusing to send API key over non-HTTPS base URL")
+        if parts.username or parts.password or parts.query or parts.fragment:
+            raise RuntimeError(
+                "refusing base URL with credentials/query/fragment")
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with _OPENER.open(req, timeout=60) as resp:
                 raw = resp.read(2_000_000)
             data = json.loads(raw.decode())
         except urllib.error.HTTPError as exc:

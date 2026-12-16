@@ -51,6 +51,7 @@ class Brief:
                 lines.append(f"- [{title}]({url})")
             else:
                 # Never pretend an unread page informed the brief.
-                u = " ".join(str(s.url).split()); e = " ".join(str(s.error or s.status).split())
+                u = " ".join(str(s.url).split()).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+                e = " ".join(str(s.error or s.status).split()).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
                 lines.append(f"- {u} — could not be read ({e})")
         return "\n".join(lines) + "\n"

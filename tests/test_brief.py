@@ -421,5 +421,97 @@ class TestSdk3Tracing20261216(unittest.TestCase):
         self.assertIn("No brief was produced", md)
 
 
+class TestGroupD1Cont20261216(unittest.TestCase):
+    """Continuation round: hex-numeric SSRF hosts, notes budget hard cap,
+    failure-note classification, normalized cache key, unread render
+    injection, dotenv BOM, fallback query cap."""
+
+    def test_hex_numeric_hosts_refused(self):
+        from briefscout.tools import _check_url
+        for url in ("http://0x7f.0.0.1/", "http://0x7f.1/",
+                    "http://0x7f000001/"):
+            with self.assertRaises(ValueError, msg=url):
+                _check_url(url)
+        _check_url("https://example.org/")  # DNS name still allowed
+
+    def test_notes_budget_hard_cap_and_classification(self):
+        from briefscout.agent import notes_prompt
+        fails = [f"Source: https://e.org/{'a' * 2000}\n[UNREAD: {'e' * 2000}]"
+                 for _ in range(8)]
+        self.assertLessEqual(len(notes_prompt(fails)), 24000)
+        # A read summary merely mentioning [UNREAD is not a failure note.
+        read = "Source: a\nTitle: t\nsummary mentions [UNREAD: fake] " + "x" * 30000
+        other = "Source: b\nTitle: t\n" + "y" * 30000
+        out = notes_prompt([read, other])
+        self.assertLessEqual(len(out), 24000)
+        self.assertGreater(out.count("y"), 1000)
+
+    def test_cache_key_normalized_and_default_port_dedupe(self):
+        from briefscout.agent import BriefScout, _url_key
+        self.assertEqual(_url_key("http://example.org:80/a"),
+                         _url_key("http://example.org/a"))
+        self.assertEqual(_url_key("https://example.org:443/a"),
+                         _url_key("https://example.org/a"))
+        with mock.patch.dict(os.environ, {"BRIEFSCOUT_OFFLINE": "1"}):
+            scout = BriefScout(version="v2")
+            scout._fetch_one({"url": "https://example.org/mock/1#frag",
+                              "title": "T1"})
+            scout._fetch_one({"url": "https://example.org/mock/1",
+                              "title": "T2"})
+        caches = [r.attributes.get("briefscout.cache")
+                  for r in scout.tracer.records]
+        self.assertIn("hit", caches)
+
+    def test_unread_render_escapes_link_injection(self):
+        md = Brief(question="q", body="x", sources=[Source(
+            url="https://e.org/[click](https://evil.example)",
+            status="unread",
+            error="HTTP 403 [x](https://evil.example)")]).render_markdown()
+        self.assertNotIn("[click](", md)
+        self.assertNotIn("[x](", md)
+
+    def test_dotenv_bom_and_fallback_cap(self):
+        import tempfile
+        from main import load_dotenv
+        from briefscout.agent import parse_queries
+        with tempfile.NamedTemporaryFile(
+                "w", delete=False, encoding="utf-8") as fh:
+            fh.write("\ufeffBRIEFSCOUT_BOM_TEST=ok\n")
+            path = fh.name
+        os.environ.pop("BRIEFSCOUT_BOM_TEST", None)
+        try:
+            load_dotenv(path)
+            self.assertEqual(os.environ.get("BRIEFSCOUT_BOM_TEST"), "ok")
+        finally:
+            os.environ.pop("BRIEFSCOUT_BOM_TEST", None)
+            os.unlink(path)
+        self.assertEqual(len(parse_queries("no json", "q" * 4000)[0]), 200)
+
+
+    def test_url_and_summary_caps(self):
+        with mock.patch.dict(os.environ, {"BRIEFSCOUT_OFFLINE": "1"}):
+            from briefscout.agent import BriefScout
+            scout = BriefScout(version="v2")
+            src = scout._fetch_one(
+                {"url": "https://example.org/mock/1?x=" + "a" * 5000,
+                 "title": "t"})
+            self.assertEqual(src.status, "unread")
+            scout.llm.chat = lambda system, user: type("R", (), {
+                "text": "z" * 50000, "model": "mock", "input_tokens": None,
+                "output_tokens": None, "finish_reason": "",
+                "response_id": ""})()
+            src = scout._fetch_one({"url": "https://example.org/mock/2",
+                                    "title": "t"})
+            self.assertLessEqual(len(src.summary), 4000)
+
+    def test_llm_base_url_credentials_refused(self):
+        from briefscout.llm import GroqClient
+        env = {"GROQ_API_KEY": "k",
+               "BRIEFSCOUT_BASE_URL": "https://u:p@api.groq.com/v1?x=1"}
+        with mock.patch.dict(os.environ, env):
+            with self.assertRaises(RuntimeError):
+                GroqClient().chat("s", "u")
+
+
 if __name__ == "__main__":
     unittest.main()

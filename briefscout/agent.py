@@ -36,9 +36,12 @@ def _url_key(url: str) -> str:
     """Dedupe key: fragment / scheme / host case variants of one page
     must not be fetched (and summarized, and billed) twice."""
     parts = urllib.parse.urlsplit(url)
+    netloc = parts.netloc.lower()
+    for scheme, port in (("http", ":80"), ("https", ":443")):
+        if parts.scheme.lower() == scheme and netloc.endswith(port):
+            netloc = netloc[: -len(port)]
     return urllib.parse.urlunsplit(
-        (parts.scheme.lower(), parts.netloc.lower(), parts.path,
-         parts.query, ""))
+        (parts.scheme.lower(), netloc, parts.path, parts.query, ""))
 
 
 def _host(url: str) -> str:
@@ -59,9 +62,22 @@ def notes_prompt(notes: list[str], budget: int = NOTES_BUDGET) -> str:
     survive: a plain join-then-truncate cut them off entirely when eight
     read sources filled the budget, so the brief could not say a source
     was unread. Reserve their space first, share the rest evenly."""
-    failures = [n for n in notes if "[UNREAD" in n or "[SEARCH FAILED" in n]
-    reads = [n for n in notes if n not in failures]
+    # Classify by structure, not substring: a read summary that merely
+    # mentions "[UNREAD" must not be treated as a failure note (it would
+    # hog the reserved space and starve real sources).
+    def _is_failure(n: str) -> bool:
+        lines = n.split("\n", 2)
+        return n.startswith("[SEARCH FAILED") or (
+            len(lines) > 1 and lines[1].startswith("[UNREAD"))
+    failures = [n for n in notes if _is_failure(n)]
+    reads = [n for n in notes if not _is_failure(n)]
     fail_text = "\n\n".join(failures)
+    if len(fail_text) > budget:
+        # Failure notes alone can exceed the budget (long URLs/errors);
+        # cap each one so the prompt budget is a hard bound, keeping
+        # every failure represented.
+        per_fail = max(80, budget // max(1, len(failures)) - 2)
+        fail_text = "\n\n".join(n[:per_fail] for n in failures)[:budget]
     room = max(0, budget - len(fail_text) - 2)
     if reads:
         per = max(200, room // len(reads))
@@ -90,7 +106,7 @@ def parse_queries(text: str, fallback: str) -> list[str]:
                 if isinstance(q, str) and q.strip()))
             if out:
                 return out[:3]
-    return [fallback]
+    return [fallback.strip()[:200]]
 
 
 class BriefScout:
@@ -203,13 +219,13 @@ class BriefScout:
 
     def _fetch_one(self, hit: dict) -> Source:
         url = hit.get("url", "")
-        if not isinstance(url, str) or not url:
-            return Source(url=str(url), status="unread",
+        if not isinstance(url, str) or not url or len(url) > 2048:
+            return Source(url=str(url)[:2048], status="unread",
                           error="search result had no usable URL")
         title = hit.get("title", "")
         title = title[:300] if isinstance(title, str) else ""
         with self._cache_lock:
-            cached = self._cache.get(url) if self.version == "v2" else None
+            cached = self._cache.get(_url_key(url)) if self.version == "v2" else None
         if cached is not None:
             # A cache hit must still show in the trace (that is the v2
             # story), and must not hand out the shared mutable Source.
@@ -247,7 +263,7 @@ class BriefScout:
             source.status, source.error = "empty", "no text extracted"
             return source
         try:
-            source.summary = self._summarize(source, text)
+            source.summary = self._summarize(source, text)[:4000]
             if not source.summary.strip():
                 source.status, source.error = "empty", "summarize returned no text"
                 return source
@@ -260,7 +276,7 @@ class BriefScout:
             return source
         if self.version == "v2":
             with self._cache_lock:
-                self._cache[url] = dataclasses.replace(source)
+                self._cache[_url_key(url)] = dataclasses.replace(source)
                 while len(self._cache) > CACHE_MAX:
                     self._cache.pop(next(iter(self._cache)))
         return source
@@ -354,7 +370,7 @@ class BriefScout:
                     "failed and why.")
             else:
                 try:
-                    brief.body = self._synthesize(question, notes)
+                    brief.body = self._synthesize(question, notes)[:20000]
                 except Exception as exc:
                     # Synthesis 429/timeout must not discard every source
                     # already read; the chat span shows the error.

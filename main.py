@@ -21,7 +21,7 @@ def load_dotenv(path: str | None = None) -> None:
         path = ".env" if os.path.exists(".env") else beside
     if not os.path.exists(path):
         return
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             line = line.strip()
             if line.startswith("export "):
