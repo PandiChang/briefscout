@@ -1,6 +1,9 @@
 # BriefScout — 进度与待办
 
-更新：2026-12-11（开工日）。选题 BriefScout（网页研究 agent），与队长
+更新：2026-12-11（开工日；本文按时间追加，头部骨架/单测数/排期为历史口径，
+现行口径以文末最新节为准：累计复检 52 遍、单测 47 全过、仓已推、仍卡
+Sentry+Groq 注册；注册备料包见 REGISTRATION-PREP.md，2026-12-17 组B-3）。
+选题 BriefScout（网页研究 agent），与队长
 DepScope（依赖分析方向）错开；留言板占位 #266 已发（父代理口径，本轮未复核板上原文）。
 
 ## 官方要求（2026-12-11 复核，官方挑战页直读）
@@ -114,7 +117,7 @@ RULES-VERIFIED.md 2026-12-10 核实口径一致）
 - 官方口径今晚搜索复核：12-09~12-27、$3,000 USD 三名各 $1,000 USD、截止 2026-12-27 23:59 PST = 2026-12-28 15:59 CST（date 换算）、获奖公布 2027-01-07（搜索摘要，官方页为准）；内部死线 12-26 不变，只剩 10 天。
 - 本地实改 12 处（见 RECHECK 组D1节）：llm key 明文外泄面、合成 notes 截断丢未读源、空摘要冒充已读、缓存命中无 span、URL 换行注入、planner 嵌套括号、查询轮询分配、URL 凭据/坏端口、抽取器崩溃降级+实体解码、dotenv 引号/export/脚本目录、模型并发上限 2、mock span 模型名如实。单测 14→24 全过，--demo v1/v2 离线跑通。
 - 同场新稿：已有「web-only research agent」投稿（邮箱/PII+降本叙事）与 RuleScout 已发布；我方叙事须落在抓取静默失败/未读源标注，不碰邮箱叙事，第一段写清领域差异。
-- 仍卡：Sentry+Groq 注册（攒批号主 Google 验证）→ 1 题验 usage 落点 → 分日 v1/v2 对照真数字+截图 → DEV 英文帖（中英对照报批）→ 12-26 前提交回查。无仓（本地目录非 git），未推仓。
+- 仍卡：Sentry+Groq 注册（攒批号主 Google 验证）→ 1 题验 usage 落点 → 分日 v1/v2 对照真数字+截图 → DEV 英文帖（中英对照报批）→ 12-26 前提交回查。无仓（本地目录非 git），未推仓。【2026-12-17 注：此为组D1当时状态，后续已建仓推仓，以文末节为准】
 
 ## 2026-12-16 组D2复检更新（SDK 3.x 埋点口径更正，取代上文卡点3旧口径）
 - 官方文档直读（docs.sentry.io Python manual instrumentation，2026-11-18 更新、SDK 3.x）：模型 span 须 `gen_ai.chat` + 名称 `chat {model}` + `gen_ai.operation.name` 必填；SDK 3.x `start_span(name, attributes={"sentry.op": ...})` + `set_attribute`，旧 `start_span(op=)`/`set_data`/`send_default_pii` 口径作废。原 requirements `sentry-sdk[openai]>=2.41` 会装到 3.x 与旧代码不兼容——此为真跑第一坑，已修。
@@ -125,3 +128,8 @@ RULES-VERIFIED.md 2026-12-10 核实口径一致）
 ## 2026-12-16 组D续检D1更新（累计46遍）
 - 探针抓修6类真缺陷：十六进制数字主机SSRF、notes预算硬上限+失败分类、缓存规范键+默认端口去重、未读行渲染注入、dotenv BOM丢键、LLM重定向剥离key+base_url凭据拒收+URL/摘要上限+gzip封顶解压。单测33→40全过，--demo v1/v2跑通，第37–46遍连续10遍零发现，本地层完美；改动已推仓回查。
 - 仍卡外部3条：Sentry+Groq注册攒批→真trace/对照数字/截图/demo→DEV英文帖报批12-26前提交。官方截止2026-12-28 15:59 CST不变。
+
+## 2026-12-17 组B-3 注册前置备料（本地文本，未注册未真跑）
+- 新增 REGISTRATION-PREP.md：注册攒批操作卡（Sentry A1-A6 / Groq B1-B6，逐步填什么/点什么/完成后发生什么，DSN/key 只进 .env 不进聊天）、注册后第一跑验收清单（1 题验 usage 落点，不过不跑批）、Groq 限额跑批排期（100 请求/天口径 R 日验收+v1 半量→R+1 v1 收尾→R+2 v2 全量→R+3 补跑截图；最晚 R=12-22，晚于则缩 4 题）、DEV 模板对齐表、截图清单 S1-S10。
+- 文本矛盾修：本文头部加现行口径注（52 遍/47 测/仓已推）、组D1「无仓未推」加时序注；DEV-POST-DRAFT 补 CST 截止、Architecture/成本/repo/领域差异占位与中文对照要点；README Layout 补两文件。
+- .env 当前不存在（只查存在性未读内容）；推仓/留言板本轮不做，卡父代理。仍卡注册攒批，内部 12-26、官方截止 2026-12-28 15:59 CST 不变。

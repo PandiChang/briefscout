@@ -102,6 +102,8 @@ python3 main.py --version v2 "..."   # fixed version (default)
 | `samples/questions.txt` | fixed question set for v1/v2 comparison runs |
 | `tests/` | unit tests: rendering, fetch/SSRF, planner, cache, SDK 3 span shape |
 | `PROGRESS.md` | build log, registration checklist, schedule |
+| `REGISTRATION-PREP.md` | registration runbook, first-run acceptance, rate-limit schedule, screenshot list |
+| `DEV-POST-DRAFT.md` | DEV submission post skeleton (placeholders until real traces) |
 | `RECHECK.md` | review record (30-pass rounds, incl. known gaps) |
 
 ## Status
