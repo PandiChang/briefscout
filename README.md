@@ -28,7 +28,7 @@ python3 -c "import json; d=json.load(open('evidence/real-runs/summary.json'))['r
 # v2 156610 312.1
 ```
 
-Demo: [36s recording](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4).
+Demo: [36s offline mock recording](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — search and fetch are mocked offline (`example.org/mock/*` pages), so it shows only the pipeline/span shape; the real-web evidence is the 16 comparison runs above.
 Sentry screenshots S1-S5: `evidence/screenshots/` (S1/S5 also as PNG).
 
 ## Why this agent
@@ -103,7 +103,7 @@ question
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # fill in SENTRY_DSN and BRIEFSCOUT_API_KEY
+cp .env.example .env   # fill in SENTRY_DSN; BRIEFSCOUT_API_KEY only if not using the keyless kilo preset
 
 # offline smoke test (mock model, local span log)
 python3 main.py --demo
@@ -114,7 +114,7 @@ python3 -m unittest discover -s tests
 # one-command real batch: acceptance run, then v1 x8 + v2 x8 over
 # samples/questions.txt, resumable across free-tier daily quota;
 # writes evidence/real-runs/{*.json,SUMMARY.md,DEV-PLACEHOLDERS.md}
-# (refuses without a real API key + DSN; --dry-run proves it offline)
+# (refuses without SENTRY_DSN and either an API key or the keyless kilo preset, BRIEFSCOUT_PROVIDER=kilo; --dry-run proves it offline)
 .venv/bin/python run_real.py --dry-run
 .venv/bin/python run_real.py
 
@@ -148,5 +148,5 @@ python3 main.py --version v2 "..."   # fixed version (default)
 v1 165,963 tokens / 452.0s wall vs v2 156,610 tokens / 312.1s wall
 (about 31% faster, 6% fewer tokens; recomputed from per-run provider
 usage in `evidence/real-runs/`). Sentry UI screenshots S1-S5 in
-`evidence/screenshots/`, 36s demo recording in `evidence/demo/`.
+`evidence/screenshots/`, 36s offline mock demo recording in `evidence/demo/`.
 Self-paid: $0.00 USD. Requires Python 3.10+.

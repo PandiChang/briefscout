@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """BriefScout real-run one-command driver (DEV Sentry challenge).
 
-One command after the free provider key lands in .env:
+One command once SENTRY_DSN is in .env and either a free provider key
+is set or BRIEFSCOUT_PROVIDER=kilo (keyless free tier):
 
     .venv/bin/python run_real.py            # accept(1) + v1 x8 + v2 x8, resumable
     .venv/bin/python run_real.py --dry-run  # offline mock proof, no key, no network
     .venv/bin/python run_real.py --summarize-only
 
 Design rules (honesty gates, do not relax):
-- Real mode REFUSES to start without BRIEFSCOUT_API_KEY/GROQ_API_KEY and
-  SENTRY_DSN in .env (or environment). It never falls back to mock and
-  never prints key/DSN values (presence booleans only).
+- Real mode REFUSES to start without SENTRY_DSN and either
+  BRIEFSCOUT_API_KEY/GROQ_API_KEY or BRIEFSCOUT_PROVIDER=kilo (keyless
+  free tier, no API key) in .env (or environment). It never falls back
+  to mock and never prints key/DSN values (presence booleans only).
 - Acceptance run first (v2, question 2, not counted in the 16): every
   successful gen_ai.chat span must carry provider-returned usage, the
   provider/model must not be "mock", and Sentry tracing must be enabled.
@@ -402,9 +404,11 @@ def real_run(questions: list[str], max_runs: int, force: bool) -> int:
           + ", ".join(f"{k}={v}" for k, v in presence.items()))
     if not (presence["BRIEFSCOUT_API_KEY"] or presence["GROQ_API_KEY"]
             or presence["BRIEFSCOUT_PROVIDER"] == "kilo"):
-        print("REFUSE: no BRIEFSCOUT_API_KEY/GROQ_API_KEY in .env. "
-              "Add the free provider key to .env (never via chat), rerun "
-              "the same command. Mock numbers are never substituted.")
+        print("REFUSE: no BRIEFSCOUT_API_KEY/GROQ_API_KEY and "
+              "BRIEFSCOUT_PROVIDER is not kilo in .env. Add a free "
+              "provider key (never via chat) or set "
+              "BRIEFSCOUT_PROVIDER=kilo (keyless), rerun the same "
+              "command. Mock numbers are never substituted.")
         return 2
     if not presence["SENTRY_DSN"]:
         print("REFUSE: no SENTRY_DSN in .env -- traces would stay local.")

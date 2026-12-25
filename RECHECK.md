@@ -902,3 +902,69 @@
 - 证据: E2 evidence/rereview-prep-20261225-night.md 时点2026-12-25T23:35:00+08:00
 - 结论: 零改
 - 发现: 零改
+
+## R42
+- 角度: 盲审70本地失实项修正（2026-12-26 04:06 CST派活，只改本地）
+- 证伪假设: 搜索分母/demo披露/Bonus因果/README与注释口径与实物不一致则帖文失实
+- 查法: 逐跑JSON亲算分母、demo日志亲核、run_real.py放行逻辑亲核、改后单测与全仓旧口径grep（字段2026-12-26 05:06 gate复跑轮补齐，内容同原记录）
+- 查了什么: 先亲算 evidence/real-runs 逐跑JSON与summary.json搜索分母：对照16跑 v1 6/22 + v2 4/22 = 10/44（含验收跑为11/47），旧分母48不成立；核 demo-run 日志为 example.org mock 搜索/抓取、brief 自承答不了；核 run_real.py 真逻辑为 DSN +（key 或 kilo 预设）才放行，与旧注释冲突；改后单测51/51 OK、全仓旧口径grep零残留、发布稿汉字0/published:false/7节不变
+- 改了什么: DEV-POST-PUBLISH-ONLY 与 DEV-POST-FINAL（英+中文对照）三处——搜索报错改10/44并注v1/v2拆分、Demo节明示 offline mock 搜索/抓取并降格为只展示管线/span形状（真网证据指向16跑+验收）、Bonus节6%改 observed gap within live-web variance 非因果口径；README Demo行同披露、Run it 注释改 DSN+(key或keyless kilo)；run_real.py 顶部注释与 REFUSE 提示、main.py 同类一行对齐 kilo keyless
+- 未清P0: 合规项本地清不掉——时薪裁定仍卡号主、DEV登录态未回读、收款/W-8BEN口径未公布、未发帖；gate未过、令牌0，禁交不变。本轮未提交/未发帖/未推仓/未花钱/未读密钥值，未重录demo
+- 条号: 证据/表达失实项（盲审2026-12-26 03:06 问题#2/#3/#4/#5）
+- 证据: ~/workspace/goals/goal/hidden_files/sentry-p0fix-20261226-0406.md 时点2026-12-26T04:06:00+08:00
+- 结论: 本地可清项已修，未清P0如上
+- 发现: 改5文件（双版帖/README/run_real.py/main.py），单测51/51
+
+## R43
+- 角度: P0修正后gate真跑与本地FAIL清（2026-12-26 05:06 CST闲置自查补派，只本地）
+- 证伪假设: R42修正后gate仍有本地可清FAIL（字段/证据hash/冻结hash漂移）冒充外部卡点
+- 查法: 真跑 gate-check.py --stage submit 落 evidence/gate-check-20261226-0506.log（首跑 FAIL=12 exit1）；逐项分本地可修与外部卡；本地修 R42 缺字段（证伪假设/查法补齐）、矩阵 B20/B27/C32/C29 证据sha256 按现文件重算、冻结hash 按 DEV稿+README 两文件hash拼接重算并同步矩阵表头与STOP、STOP/ISSUES 盲审口径更新70/100；修后重跑gate落同日志终版
+- 条号: C29 C34
+- 证据: E2 evidence/gate-check-20261226-0506.log 时点2026-12-26T05:06:00+08:00
+- 结论: 本地新增2 FAIL已修，剩余FAIL全外部/时序
+- 发现: 首跑新增 C29证据hash不一致+R42字段不全两项本地可修已当场修；其余10项（定级/A1/A2/A4/A5/C35/C36/C44/D51/STOP P0）本地清不掉，盲审70<75、令牌0禁交不变
+
+## R44
+- 角度: 零改1数字与披露复算
+- 证伪假设: R42新口径未落双版帖/README或旧分母残留
+- 查法: grep 10 of 44 双版各1命中、offline mock 发布稿1/README2、旧分母10 of 48/10/48零命中亲跑
+- 条号: C29 C30
+- 证据: E2 evidence/gate-check-20261226-0506.log 时点2026-12-26T05:06:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R45
+- 角度: 零改2发布稿纯净
+- 证伪假设: 发布稿回潮中文/内部节/误发状态
+- 查法: 程序亲算汉字0、published:false在位、二级节7
+- 条号: C29 C36
+- 证据: E2 evidence/gate-check-20261226-0506.log 时点2026-12-26T05:06:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R46
+- 角度: 零改3单测与密钥面
+- 证伪假设: R42注释改动引入回归或密钥落盘
+- 查法: 排除.env/.git/.venv的/tmp副本空环境 unittest 51/51 OK；密钥模式grep零命中（未读.env值）
+- 条号: B25 C29
+- 证据: E2 evidence/gate-check-20261226-0506.log 时点2026-12-26T05:06:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R47
+- 角度: FAIL10本地可闭环逐项再攻（2026-12-26 05:57 CST心跳补派，只本地）
+- 证伪假设: FAIL10中仍有本地可清项被误报为外部卡，或证据/冻结hash已漂移
+- 查法: 矩阵54行逐行亲算证据sha256（45行有文件证据全对版、9行D45-D54未到期无证据路径）；冻结hash按DEV定版稿+README两文件hash拼接复算=ed344f10对版；发布稿亲算汉字0/published:false/H2共7/10 of 44与offline mock各1；发布稿外链本地对应物亲核（evidence/demo mp4+txt、real-runs 16跑JSON、screenshots S1/S5 PNG均在仓内）；排除.env/.git/.venv的/tmp副本空环境单测51/51 OK；FAIL10逐项对卡点（定级/A1卡号主裁定、A2/A5/D51卡主办方收款口径、A4/C35卡活浏览器登录回读、C36/C44卡发帖时序+批准、STOP P0随上）本地均无合规清法，不改结论不自改概率
+- 条号: A1 A2 A4 A5 C29 C35 C36 C44 D51
+- 证据: E2 evidence/gate-check-20261226-0557.log 时点2026-12-26T05:57:00+08:00
+- 结论: 零改
+- 发现: 作品零改（仅矩阵表头复检者口径与STOP对齐、C29证据hash随本轮记录重算、STOP轮次同步47）；本地可闭环项已清零，剩余FAIL10全外部/时序；盲审70<75、令牌0，禁交不变。未提交/未发帖/未推仓/未花钱/未读密钥值
+
+## R48
+- 角度: 本地P0清零复核与盲审抬分准备（2026-12-26 06:08 CST派活，只本地）
+- 证伪假设: FAIL10中仍有本地可清P0，或R42-R47修正未落盘/引入回归/泄钥
+- 查法: 亲跑unittest 51/51 OK；亲跑gate-check --stage submit落evidence/gate-check-20261226-0608.log exit1 FAIL=10 output_hash同0557轮35c90a7c；发布稿亲算汉字0/published:false/H2共7/10 of 44与offline mock各1/旧分母48零残留；git diff密钥模式扫描零命中（未读.env值，.env未被git跟踪）
+- 条号: A1 A2 A4 A5 C29 C35 C36 C44 D51
+- 证据: E2 evidence/gate-check-20261226-0608.log 时点2026-12-26T06:08:00+08:00
+- 结论: 零改
+- 发现: 作品零改，本地可清P0已清零；FAIL10=定级交叉+A1/A2/A4/A5/C35/C36/C44/D51+STOP P0剩余5，全卡号主时薪裁定/主办方收款口径/活浏览器DEV登录回读/发帖时序；盲审70<75差5，本地失实项R42已修，抬分待换人重审+外部项清。未提交/未发帖/未花钱

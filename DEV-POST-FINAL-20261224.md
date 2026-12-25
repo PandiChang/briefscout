@@ -45,7 +45,7 @@ skipped entirely rather than letting the model write a brief from nothing.
 
 ## Demo
 
-[36-second demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — the agent planning queries, searching, fetching, and synthesizing a brief, with the local run log at [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
+[36-second offline mock demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — disclosure: search and fetch in this recording are mocked offline (`example.org/mock/*` pages), so the brief it produces cannot answer the question and lists those mock pages as sources; it shows only the pipeline and span shape, not real-web research. The real-web evidence is the 16 comparison runs and the acceptance run below. Local demo log: [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
 
 ## Code
 
@@ -192,7 +192,7 @@ Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/ev
 
 ## Bonus
 
-Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: extraction noise cost about 6% of tokens, and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
+Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: the observed v1-to-v2 token gap was about 6%, within live-web variance (extraction noise is real but smaller than that variance, so this is not a clean causal saving), and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
 
 ### What I'd do next
 
@@ -200,8 +200,8 @@ Three things the traces argue for next. First, a per-source token
 budget on summarize: input tokens dominate (about 83% of the
 total), and a few long pages drive most of it, so truncating by
 relevance instead of a flat 12,000-character cap is the biggest
-lever left. Second, search quality: 10 of 48 search calls errored
-across the two versions, and the fallback path deserves its own
+lever left. Second, search quality: 10 of 44 search calls errored
+across the two versions in the 16 comparison runs (v1 6/22, v2 4/22), and the fallback path deserves its own
 span-level alert instead of being visible only in hindsight. Third,
 repeat runs per question — single-run token differences of ±30%
 between versions on the same question are mostly live-web variance,
@@ -233,7 +233,7 @@ agent 永远碰不到的地方失败：来源返回 403、超时，或者页面�
 
 ## Demo（演示）
 
-[36秒demo录屏（无声字幕）](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4)，运行日志见仓内 evidence/demo/demo-run-20261225.txt。观看与离线冒烟（`python3 main.py --demo`）均无需登录。
+[36秒离线 mock demo 录屏（无声字幕）](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4)——披露：录屏里的搜索与抓取是离线 mock（`example.org/mock/*` 页面），所以它产出的简报答不了问题、来源列的也是这些 mock 页；它只展示管线与 span 形状，不代表真网研究。真网证据是下文 16 跑对照与验收跑。运行日志见仓内 evidence/demo/demo-run-20261225.txt。观看与离线冒烟（`python3 main.py --demo`）均无需登录。
 
 ## Code（代码）
 
@@ -337,13 +337,13 @@ extracted」、trace 说不出原因。同类失败在 v2 是 5/63，每次都�
 
 ## Bonus（加分项）
 
-Conversations回放、坏工具调用（v1静默失败5/60无原因 vs v2 5/63带原因）、浪费token（抽取噪音约6%、输入占约83%），详见英文版。
+Conversations回放、坏工具调用（v1静默失败5/60无原因 vs v2 5/63带原因）、浪费token（观测到的 v1→v2 token 差约6%、在活网方差内，非干净因果节省；输入占约83%），详见英文版。
 
 ### 下一步（What I'd do next）
 
 trace 指向三件事。其一，给摘要设单源 token 预算：输入 token
 占总量约 83%，少数长页面占大头，按相关性截断比 12,000 字一刀
-切杠杆更大。其二，搜索质量：两版 48 次搜索调用里 10 次报错，
+切杠杆更大。其二，搜索质量：两版 16 跑对照共 44 次搜索调用里 10 次报错（v1 6/22、v2 4/22），
 兜底路径值得 span 级告警，而不是事后才看见。其三，每题重复
 跑：同题两版单跑 token 差 ±30% 多半是活网方差，宁可三跑取
 平均，也不拿一跑论证。

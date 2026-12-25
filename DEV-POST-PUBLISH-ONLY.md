@@ -27,7 +27,7 @@ skipped entirely rather than letting the model write a brief from nothing.
 
 ## Demo
 
-[36-second demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — the agent planning queries, searching, fetching, and synthesizing a brief, with the local run log at [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
+[36-second offline mock demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — disclosure: search and fetch in this recording are mocked offline (`example.org/mock/*` pages), so the brief it produces cannot answer the question and lists those mock pages as sources; it shows only the pipeline and span shape, not real-web research. The real-web evidence is the 16 comparison runs and the acceptance run below. Local demo log: [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
 
 ## Code
 
@@ -174,7 +174,7 @@ Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/ev
 
 ## Bonus
 
-Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: extraction noise cost about 6% of tokens, and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
+Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: the observed v1-to-v2 token gap was about 6%, within live-web variance (extraction noise is real but smaller than that variance, so this is not a clean causal saving), and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
 
 ### What I'd do next
 
@@ -182,8 +182,8 @@ Three things the traces argue for next. First, a per-source token
 budget on summarize: input tokens dominate (about 83% of the
 total), and a few long pages drive most of it, so truncating by
 relevance instead of a flat 12,000-character cap is the biggest
-lever left. Second, search quality: 10 of 48 search calls errored
-across the two versions, and the fallback path deserves its own
+lever left. Second, search quality: 10 of 44 search calls errored
+across the two versions in the 16 comparison runs (v1 6/22, v2 4/22), and the fallback path deserves its own
 span-level alert instead of being visible only in hindsight. Third,
 repeat runs per question — single-run token differences of ±30%
 between versions on the same question are mostly live-web variance,

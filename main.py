@@ -2,7 +2,7 @@
 """BriefScout CLI.
 
   python3 main.py --demo                 offline smoke test (mock model)
-  python3 main.py "your question"        real run (needs BRIEFSCOUT_API_KEY)
+  python3 main.py "your question"        real run (API key or keyless kilo preset)
   python3 main.py --version v1 "..."     naive baseline for trace comparison
 """
 

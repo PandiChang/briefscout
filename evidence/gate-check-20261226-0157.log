@@ -1,0 +1,28 @@
+# gate-check stage=submit gate-enforcement 1.0.0 (PERFECT-GATE v2.0, effective 2026-12-19)
+# script_hash=25f2585058e6cb38444ee6c97daab5ec660751d82f03f8f19af7d61b364825e7
+PASS 四件套/GATE-MATRIX.md
+PASS 四件套/RECHECK.md
+PASS 四件套/ISSUES.md
+PASS 四件套/STOP-DECISION.md
+PASS 四件套/evidence: 非空
+FAIL 定级交叉: 预期时薪 $0.50 USD/h 低于陪跑下限 $2.00 (v2 0.4)
+PASS 截止时区: CST 2026-12-28T15:59:00+08:00 星期一
+PASS 矩阵行数: 60行
+FAIL A1/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL A2/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL A4/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL A5/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL C35/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL C36/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL C44/到期未过: 到期条目结论不过, 不进下一阶段
+FAIL D51/到期未过: 到期条目结论不过, 不进下一阶段
+PASS 复检结构: 真实轮41 尾零改3
+FAIL STOP/P0剩余: 5 非0
+PASS 远端head: 39acae1bb84d
+PASS 未实装等价/fresh-clone: B15行换人等价检查已留证据
+PASS 未实装等价/链接标题对版: B18行换人等价检查已留证据
+PASS 未实装等价/密钥OCR: B25行换人等价检查已留证据
+PASS 未实装等价/依赖漏洞与许可证: B22行换人等价检查已留证据
+FAIL gate-check: FAIL=10 NOT-IMPLEMENTED=0
+output_hash=faa1c320192ee8c9871216fbb23b7aa1a17975cf6a63712305b8f41a5d00b232  (提交记录附此hash, v2 10.2)
+能力边界: 只验形式/证据存在与对应/新鲜度/轮次结构, PASS不等于内容完美.
