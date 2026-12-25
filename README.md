@@ -17,7 +17,7 @@ junk, pages that 403, summaries of pages that were never actually read,
 and context that grows every round. The submission post is built around
 what the traces showed about those gaps, not around the brief itself.
 
-Planned story (to be confirmed by real traces, never scripted numbers):
+Story confirmed by real traces (16/16 runs, 2026-12-25; see evidence/real-runs/SUMMARY.md):
 
 1. **Silent tool failure** - v1 `fetch_page` swallows HTTP errors and
    returns empty text, so the trace shows a fast "ok" tool span and the
@@ -27,8 +27,8 @@ Planned story (to be confirmed by real traces, never scripted numbers):
 2. **Wasted tokens** - v1 feeds naive tag-stripped page text (nav,
    footers, boilerplate included) into every summarize call and re-fetches
    duplicate URLs across runs.
-   Fix: extract main text, cache by URL (cache hits are spans too, so
-   the hit rate is visible), carry summary notes instead of raw pages.
+   Fix: extract main text, cache by URL (cache is in-process only, so it does not
+   contribute across the comparison runs), carry summary notes instead of raw pages.
 3. **Serial fetch latency** - v1 fetches pages one at a time.
    Fix: bounded-concurrency parallel fetch.
 
@@ -46,16 +46,16 @@ question
 ```
 
 - **Model**: any OpenAI-compatible endpoint. `BRIEFSCOUT_PROVIDER`
-  selects a free no-card preset - `groq` (default,
-  `openai/gpt-oss-20b`), `gemini`, or `openrouter` (`openrouter/free`) -
+  selects a free no-card preset - `kilo` (keyless free tier,
+  `upstage/solar-mini-4-5-free`, used for the 16/16 runs), `groq`,
+  `gemini`, or `openrouter` -
   and `BRIEFSCOUT_API_KEY` carries the key; `BRIEFSCOUT_BASE_URL` /
   `BRIEFSCOUT_MODEL` override the preset. Free catalogs rotate: confirm
   the model id in the provider console before a real run. Free-tier
   429s are waited out via `Retry-After` (bounded retries) inside the
   chat span.
-- **Tracing** (manual instrumentation; delivery to a real Sentry
-  project verified 2026-12-24 with a labelled mock model - real-model
-  runs still pending a provider key): `sentry-sdk` 3.x with hand-written spans following
+- **Tracing** (manual instrumentation; real-model runs delivered to a
+  real Sentry project 2026-12-25, 16/16 comparison runs plus acceptance): `sentry-sdk` 3.x with hand-written spans following
   Sentry's documented conventions - `invoke_agent briefscout-research`
   (`gen_ai.invoke_agent`) parenting `chat {model}` (`gen_ai.chat`, with
   `briefscout.step` = plan_queries / summarize_page / synthesize,
@@ -115,13 +115,14 @@ python3 main.py --version v2 "..."   # fixed version (default)
 | `tests/` | unit tests: rendering, fetch/SSRF, planner, cache, SDK 3 span shape |
 | `PROGRESS.md` | build log, registration checklist, schedule |
 | `REGISTRATION-PREP.md` | registration runbook, first-run acceptance, rate-limit schedule, screenshot list |
-| `DEV-POST-DRAFT.md` | DEV submission post skeleton (placeholders until real traces) |
+| `DEV-POST-FINAL-20261224.md` | DEV submission post (English + Chinese, real numbers filled) |
 | `RECHECK.md` | review record (30-pass rounds, incl. known gaps) |
 
 ## Status
 
-Pipeline runs end to end in mock mode with a local span log that mirrors
-the Sentry span shape (47 unit tests, offline). Real Sentry traces,
-v1/v2 comparison numbers, screenshots, and the DEV post still require
-registered Sentry and Groq accounts - nothing here claims otherwise
-(see `PROGRESS.md`). Requires Python 3.10+.
+51 unit tests pass offline. Real-model comparison complete 2026-12-25:
+v1 165,963 tokens / 452.0s wall vs v2 156,610 tokens / 312.1s wall
+(about 31% faster, 6% fewer tokens; recomputed from per-run provider
+usage in `evidence/real-runs/`). Sentry UI screenshots S1-S5 in
+`evidence/screenshots/`, 36s demo recording in `evidence/demo/`.
+Self-paid: $0.00 USD. Requires Python 3.10+.

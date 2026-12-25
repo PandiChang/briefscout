@@ -3,8 +3,8 @@
 作品：DEV-POST-FINAL-20261224.md（英文正文+中文对照）+ 仓 https://github.com/PandiChang/briefscout
 真跑证据：evidence/real-runs/SUMMARY.md（16/16，v1 165,963 tokens/452.0s，v2 156,610/312.1s，自付$0.00 USD，kilo/upstage-solar-mini-4-5-free）
 截图：evidence/screenshots/S1..S5-sentry-ui.pdf（trace 34a04f8f0d43…；S4非独立v1失败图，已如实标注）
-demo：无链接，如实标注于帖内。
-gate：evidence/gate-check-20261225.log exit1 FAIL52 NI4（禁交，盲审后修P0）
+demo：evidence/demo/briefscout-demo.mp4（36秒无声字幕录屏）+demo-run日志。
+gate：四件套2026-12-25回填后重跑见evidence/gate-check-20261225.log（禁交至exit0+令牌）。证据包：evidence/evidence-pack-20261225.md
 ## 评分表（盲审者填，满分100，底线75）
 | 维度 | 满分 | 得分 | 扣分理由 |
 |---|---|---|---|

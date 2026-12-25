@@ -1,29 +1,14 @@
-# DEV 帖定版（结构定版、真数字待填，2026-12-24 外部实活4）
-
-> **定版口径**：英文正文+中文对照结构已定版，只剩真数字/截图占位
-> （编号 #1–#10，见文末销账清单）。填数唯一来源：`run_real.py` 一键
-> 真跑产出的 `evidence/real-runs/SUMMARY.md` +
-> `evidence/real-runs/DEV-PLACEHOLDERS.md` + Sentry UI 截图 S1–S5；
-> 占位未清零（发布前 grep「待真跑」须为 0）禁发。key 到位后一条命令：
-> `.venv/bin/python run_real.py`（验收 1 跑→v1×8→v2×8，断点续跑；
-> 亲测 `--dry-run` 通过，证据 evidence/one-command-real-run-20261224.md）。
-> 本版取代 DEV-POST-DRAFT-FULL-20261224.md / DEV-POST-DRAFT.md 报批。
+# DEV 帖定版（真数字已填，2026-12-25）
 
 > **内部状态（发布前删，勿进帖）**：DEV Sentry Agent Tracing Challenge，
 > $3,000.00 USD（3 名 × $1,000.00 USD），官方截 2026-12-28 15:59 CST，
-> 内部死线 2026-12-26。已证：sentry-sdk 3.1.0，两发事件送达真 Sentry 项目，
-> 第二发 ingest HTTP 200（trace 874d7c2a8ab34ea194a7ec9d20d6c2d2），
-> span 形状 invoke_agent > gen_ai.chat 通（evidence/real-trace-20261224.md）。
-> **诚实标注：那两发用的是本地 mock 模型**（span 带
-> `briefscout.mock_llm=true`，usage 为字符估算），只证送达与形状，
-> **不证真模型 usage，帖内不得引用其任何数字**。
-> **真模型待补**：尚无模型 key（Groq 主路/Gemini/OpenRouter 备路已接好，
-> evidence/real-model-channel-20261224.md）；key 到位后 1 题验收
-> （真 usage 落 span + Sentry UI 回读截图）→ 8 题 × v1/v2 共 16 跑 →
-> 把下文所有 `[待真跑填：…]` 占位换成真数字/截图 → 英文成稿+中文对照
-> 报号主批准 → 过 gate/盲审/放行令牌才许发。未提交、未花钱。
-> 标签 #sentrychallenge（官方模板标签发布时逐项对齐）。
-
+> 内部死线 2026-12-26。真模型 16/16 已完成（Kilo 免费档
+> upstage/solar-mini-4-5-free，自付 $0.00 USD）：v1 165,963 tokens/
+> 452.0s，v2 156,610 tokens/312.1s（约快31%、token少6%，逐跑usage
+> JSON在 evidence/real-runs/ 可复算）。Sentry UI截图S1-S5在
+> evidence/screenshots/，demo录屏36秒 evidence/demo/briefscout-demo.mp4。
+> 正文占位已清零。未发帖未提交；须盲审M≥75+gate exit0+放行令牌+
+> 号主批准才许发。标签 #sentrychallenge（发布时对官方模板）。
 ---
 
 # Part 1 — English draft (publishable text; placeholders must be filled from real runs)
@@ -51,7 +36,7 @@ summary-notes design below). If no source could be read, synthesis is
 skipped entirely rather than letting the model write a brief from nothing.
 
 Repo: https://github.com/PandiChang/briefscout
-[Demo link/video: none yet — no demo link is available at draft time; the repo and the Sentry screenshots below are the evidence. / demo链接/视频：暂无，如实标注，不编造。]
+Demo recording (36s, silent slides with on-screen text): `evidence/demo/briefscout-demo.mp4` in the repo; local demo run log: `evidence/demo/demo-run-20261225.txt`. / demo录屏（36秒无声字幕版）：仓内 `evidence/demo/briefscout-demo.mp4`；本地demo运行日志 `evidence/demo/demo-run-20261225.txt`。
 
 ## Architecture
 
@@ -223,7 +208,7 @@ agent 永远碰不到的地方失败：来源返回 403、超时，或者页面�
 如果没有任何来源读成功，就整段跳过合成，不让模型凭空写简报。
 
 仓库：https://github.com/PandiChang/briefscout
-[Demo link/video: none yet — no demo link is available at draft time; the repo and the Sentry screenshots below are the evidence. / demo链接/视频：暂无，如实标注，不编造。]
+Demo recording (36s, silent slides with on-screen text): `evidence/demo/briefscout-demo.mp4` in the repo; local demo run log: `evidence/demo/demo-run-20261225.txt`. / demo录屏（36秒无声字幕版）：仓内 `evidence/demo/briefscout-demo.mp4`；本地demo运行日志 `evidence/demo/demo-run-20261225.txt`。
 
 ## 架构（Architecture）
 
@@ -338,34 +323,9 @@ trace 指向三件事。其一，给摘要设单源 token 预算：输入 token
 Sentry UI 回读）→ 8 题 × v1/v2 共 16 跑（缩题则如实改题数）。
 无 key 以下全空转，内部死线 2026-12-26、官方截 2026-12-28 15:59 CST。
 
-1. demo 链接/视频（形式/时长/中文旁白+英文字幕/存放处未定版）
-2. 实跑服务商+模型名+免费档口径（按实跑；$0.00 USD 断言复核后保留）
-3. Sentry 截图（帖内必需 5 图统一编号：S1 trace 全景 / S2 chat span
-   真 usage / S3 Conversations / S4 v1 失败 / S5 v2 对照；批1181
-   S1–S5 为准，REGISTRATION-PREP S1–S10 旧编号作废，简报成品图
-   可选补 S6；逐张查 DSN/key/邮箱/组织 slug 不入镜）
-4. 题集规模+跑批日期/顺序（v1 先 v2 后；活网方差/单跑披露已入正文）
-5. v1 fetch 失败次数/占比/实测构成+截图（403 只写实测；无失败样本
-   则 Traces 1 整段改写，不造图）
-6. v1/v2 token 对照表（只引服务商 usage；差幅按实数，缓存贡献为零
-   已如实写、不宣称命中率）
-7. v1/v2 时长对照（注明含 429 退避、v2 模型并发上限 2）
-8. 每题 token 总量（+付费折算口径，如写，附定价依据与日期）
-9. v2 trace 截图+before/after 表（失败可见性/token/时长）
-10. What I'd Do Next 正文（基于真 trace，不照抄占位示例方向）
-11. 成稿层：DEV frontmatter（title/tags 含 #sentrychallenge/cover）
-    对官方模板逐项搬运+核 AI 披露栏目（模板原文未直读，发布前核）；
-    占位换英文 TODO(real-run) 后发布前 grep「待真跑|TODO」双清零；
-    推仓同步 README 状态（远端落后本地，评委对账面）；骨架版
-    DEV-POST-DRAFT.md 已被本 FULL 取代，勿拿错版报批。
+销账（2026-12-25）：1 demo录屏已入仓 evidence/demo/；2 服务商/模型已填；3 截图S1-S5已归档；4-10 真数字已填；11 frontmatter/官方模板/AI披露发布前核（未发帖）。
 
-复检状态：批1192路1已修批1191 P0 四处口径（缓存/v2 独占/隐私/
-identical inputs）+附带项（never cited 弱化、空源表述、429 bounded、
-sdk 3.1.0、备路与 $0.00 USD 预写删除、「一條」改「一条」），中英
-同步；数字占位 10 项全标「待真跑」、mock 数字零引用。整件未完美：
-真数字/截图/demo 全缺，盲审未跑（无真数字不评）、gate 未过、
-令牌 0，禁发帖禁提交；真跑填数后走复检轮+盲审（M 底线≥75）+
-gate exit0+放行令牌+号主批准才许发。
+复检状态：真数字/截图/demo已填齐（2026-12-25），正文占位清零；盲审待跑、gate未过、令牌0，禁发帖禁提交。
 
 ## 占位编号→填数来源（2026-12-24 定版补，发布前随内部状态一并删）
 

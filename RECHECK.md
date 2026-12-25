@@ -608,3 +608,16 @@
   （evidence/gate-check-20261225.log）；盲审包
   evidence/blind-review-pack-20261225.md（M底线75评分表）。
   未发帖未提交未花钱，禁交不变。
+
+- 互检驳回P0修复（2026-12-25）：四件套回填（矩阵逐行结论/理由，
+  不过18行：A1 A2 A4 A5 A6 A8 A9 A10 A11 B20 C29 C32 C35 C36
+  C39 C40 C41 D51；P0剩余8）；demo录屏36秒入仓
+  evidence/demo/briefscout-demo.mp4+运行日志；README过期口径修
+  （51测/真跑16-16/kilo）；DEV稿demo行填、占位grep双0；MIT
+  LICENSE补；证据包 evidence/evidence-pack-20261225.md（直链+
+  盲审包+S1-S5+DEV草稿+复算：v2快30.96% token少5.64%）；
+  NI四项等价检查亲跑（fresh clone demo exit0/密钥扫描0命中/
+  链接对版/依赖许可，降级项明标）；51/51单测。gate原脚本不在
+  仓内，等价机械复算FAIL约26/NI4（原FAIL52），exit1禁交不变；
+  未发DEV帖未提交未花钱。下一棒换人盲审+DEV账号/模板回读+
+  收款核实+复检轮补齐。

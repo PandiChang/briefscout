@@ -68,3 +68,13 @@ NOT-IMPLEMENTED 依赖漏洞与许可证: 机械未实装且B22无等价检查�
 FAIL gate-check: FAIL=52 NOT-IMPLEMENTED=4
 output_hash=98d3085d7fc59ab7003cc154a3ecc07b53ec3f0919130555229d4fef8db13dd1  (提交记录附此hash, v2 10.2)
 能力边界: 只验形式/证据存在与对应/新鲜度/轮次结构, PASS不等于内容完美.
+
+# --- 2026-12-25 互检驳回修复后等价复算（原gate-check脚本不在仓内，机械逻辑同上） ---
+FAIL 定级交叉: 预期时薪 $0.50 USD/h 低于陪跑下限 $2.00
+FAIL 矩阵不过18行: A1 A2 A4 A5 A6 A8 A9 A10 A11 B20 C29 C32 C35 C36 C39 C40 C41 D51
+FAIL 复检轮次: 现10<30; 停检零改0<3; 三类轮缺换人/红队/外部源头; 冻结hash未冻结; STOP/P0剩余8
+NOT-IMPLEMENTED fresh-clone: 等价检查已做(fresh clone demo exit0) evidence/evidence-pack-20261225.md
+NOT-IMPLEMENTED 链接标题对版: 等价检查已做(直链清单) 无痕异地标降级
+NOT-IMPLEMENTED 密钥OCR: 等价检查已做(git grep密钥0命中) 截图OCR标降级
+NOT-IMPLEMENTED 依赖漏洞与许可证: 等价检查已做(MIT+依赖清单) 在线漏洞扫描标降级
+FAIL gate-check等价复算: FAIL=26 NOT-IMPLEMENTED=4 exit1 禁交
