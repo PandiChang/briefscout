@@ -9,6 +9,28 @@ web, fetches pages, summarizes each source, and synthesizes a short brief
 with a source list; claims are only as good as the pages actually read
 (unread sources are flagged, never cited).
 
+## Results first (16/16 real runs, 2026-12-25)
+
+Free model `upstage/solar-mini-4-5-free` (Kilo anonymous free tier, no
+account, no API key); self-paid **$0.00 USD**. Same 8 questions, v1 then v2:
+
+| Version | Tokens | Wall s | Model calls | Fetch failed/empty |
+|---|---:|---:|---:|---:|
+| v1 naive | 165,963 | 452.0 | 71 | 5/60, no reason on span |
+| v2 fixed | 156,610 | 312.1 | 74 | 5/63, reason on span (403x4, 429x1) |
+
+v2: about 31% faster, about 6% fewer tokens (single-run live-web variance
+applies; Q1/Q2/Q6 v2 used more tokens). Recompute from raw per-run JSON:
+
+```bash
+python3 -c "import json; d=json.load(open('evidence/real-runs/summary.json'))['runs']; [print(v, sum(x['total_tokens'] for k,x in d.items() if k.startswith(v+'-')), round(sum(x['wall_seconds'] for k,x in d.items() if k.startswith(v+'-')),1)) for v in ('v1','v2')]"
+# v1 165963 452.0
+# v2 156610 312.1
+```
+
+Demo: [36s recording](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4).
+Sentry screenshots S1-S5: `evidence/screenshots/` (S1/S5 also as PNG).
+
 ## Why this agent
 
 A research agent is a good tracing subject because most of its cost and

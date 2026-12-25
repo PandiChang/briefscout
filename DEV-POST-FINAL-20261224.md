@@ -8,14 +8,21 @@
 > JSON在 evidence/real-runs/ 可复算）。Sentry UI截图S1-S5在
 > evidence/screenshots/，demo录屏36秒 evidence/demo/briefscout-demo.mp4。
 > 正文占位已清零。未发帖未提交；须盲审M≥75+gate exit0+放行令牌+
-> 号主批准才许发。标签 #sentrychallenge（发布时对官方模板）。
+> 号主批准才许发。官方模板已直读（2026-12-25）：frontmatter
+> title/published/tags: devchallenge, sentrychallenge；节序 What I Built/
+> Demo/Code/How I Traced My Agent with Sentry/What the Traces Showed/
+> Traces and Screenshots/Bonus，正文已按此重排。盲审67/100差M底线75。
 ---
 
 # Part 1 — English draft (publishable text; placeholders must be filled from real runs)
 
-## Title
+---
+title: "BriefScout: the research agent that used to cite pages it never read — and the traces that caught it"
+published: false
+tags: devchallenge, sentrychallenge
+---
 
-BriefScout: the research agent that used to cite pages it never read — and the traces that caught it
+*This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
 ## What I Built
 
@@ -35,10 +42,16 @@ excluded from the source list (both versions share this, and the
 summary-notes design below). If no source could be read, synthesis is
 skipped entirely rather than letting the model write a brief from nothing.
 
-Repo: https://github.com/PandiChang/briefscout
-Demo recording (36s, silent slides with on-screen text): `evidence/demo/briefscout-demo.mp4` in the repo; local demo run log: `evidence/demo/demo-run-20261225.txt`. / demo录屏（36秒无声字幕版）：仓内 `evidence/demo/briefscout-demo.mp4`；本地demo运行日志 `evidence/demo/demo-run-20261225.txt`。
 
-## Architecture
+## Demo
+
+[36-second demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — the agent planning queries, searching, fetching, and synthesizing a brief, with the local run log at [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
+
+## Code
+
+https://github.com/PandiChang/briefscout (MIT). Per-run raw JSON with provider usage: [evidence/real-runs/](https://github.com/PandiChang/briefscout/tree/main/evidence/real-runs).
+
+### Architecture
 
 Hand-written agent loop, no agent framework, so every span is deliberate:
 
@@ -59,7 +72,7 @@ The runs below used the Kilo AI Gateway's anonymous free tier
 own returned `usage` block, and the provider reported `cost: 0` on
 the probe call. Self-paid amount: $0.00 USD.
 
-## How I Traced It
+## How I Traced My Agent with Sentry
 
 Manual instrumentation with sentry-sdk 3.1.0, following Sentry's documented
 gen_ai conventions:
@@ -88,9 +101,6 @@ hidden: a 429 is waited out via a bounded `Retry-After` backoff inside
 the chat span (no blind retry without the header), so throttling shows
 up in the trace as time spent, instead of silently dropping a source.
 
-[S1 — Sentry trace waterfall, invoke_agent briefscout-research root span (trace 34a04f8f0d43…), archived at evidence/screenshots/S1-sentry-ui.pdf; upload as image on publish]
-[S2 — gen_ai.chat span detail (upstage/solar-mini-4-5-free, real provider usage), evidence/screenshots/S2-sentry-ui.pdf]
-[S3 — AI spans / conversation view, evidence/screenshots/S3-sentry-ui.pdf; S4 — same conversation view scrolled, evidence/screenshots/S4-sentry-ui.pdf (note: S4 is not a separate v1-failure capture; v1 failure counts are in the table above)]
 
 ## What the Traces Showed
 
@@ -114,8 +124,7 @@ same. In these runs v1 had 5 of 60 fetches come back with no text
 extracted (8%), every one recorded only as "no text extracted" —
 the trace could not say why. The same failure class in v2 (5 of 63)
 carried its reason on the span: HTTP 403 four times and HTTP 429
-once. [S5 — expanded trace view, evidence/screenshots/S5-sentry-ui.pdf]
-
+once. 
 **2. Wasted tokens.** v1 fed naive tag-stripped page text — navigation,
 footers, boilerplate and all — into every summarize call (both versions
 cap a page at 12,000 characters, so the gap is extraction noise, not
@@ -153,7 +162,7 @@ table are the budget line that matters — a single question here
 burns 12k-28k tokens, most of it summarize calls over fetched
 pages.
 
-## Fixes in v2
+### How I fixed it
 
 Three changes are v2-only; the shared design principles (summary notes
 carried forward instead of raw pages, and skipping synthesis when no
@@ -170,9 +179,22 @@ before/after claim.
   latency numbers in this post — I am not claiming a hit rate here.
 - Bounded-concurrency parallel fetch instead of serial fetching.
 
-[S5 expanded trace (evidence/screenshots/S5-sentry-ui.pdf); before/after numbers in the table above — v1 165,963 tokens/452.0s vs v2 156,610 tokens/312.1s]
 
-## What I'd Do Next
+## Traces and Screenshots
+
+Acceptance trace `34a04f8f0d434f5ab9a5c48e17e3516b`: root `invoke_agent briefscout-research`, 43.05s, 39 spans, 0 issues; 9 `gen_ai.chat` calls, 19,294 tokens, 7/7 sources read.
+
+![Sentry trace waterfall: invoke_agent root with gen_ai.chat and gen_ai.execute_tool spans](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S1-sentry-ui.png)
+
+![Expanded Sentry trace view](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
+
+Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
+
+## Bonus
+
+Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: extraction noise cost about 6% of tokens, and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
+
+### What I'd do next
 
 Three things the traces argue for next. First, a per-source token
 budget on summarize: input tokens dominate (about 83% of the
@@ -208,9 +230,16 @@ agent 永远碰不到的地方失败：来源返回 403、超时，或者页面�
 如果没有任何来源读成功，就整段跳过合成，不让模型凭空写简报。
 
 仓库：https://github.com/PandiChang/briefscout
-Demo recording (36s, silent slides with on-screen text): `evidence/demo/briefscout-demo.mp4` in the repo; local demo run log: `evidence/demo/demo-run-20261225.txt`. / demo录屏（36秒无声字幕版）：仓内 `evidence/demo/briefscout-demo.mp4`；本地demo运行日志 `evidence/demo/demo-run-20261225.txt`。
 
-## 架构（Architecture）
+## Demo（演示）
+
+[36秒demo录屏（无声字幕）](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4)，运行日志见仓内 evidence/demo/demo-run-20261225.txt。观看与离线冒烟（`python3 main.py --demo`）均无需登录。
+
+## Code（代码）
+
+https://github.com/PandiChang/briefscout（MIT）。逐跑原始JSON（含服务商usage）：仓内 evidence/real-runs/。
+
+### 架构（Architecture）
 
 手写 agent loop，不用 agent 框架，所以每个 span（追踪片段）都是
 有意为之：
@@ -229,7 +258,7 @@ Demo recording (36s, silent slides with on-screen text): `evidence/demo/briefsco
 固定模型 `upstage/solar-mini-4-5-free`；所有 usage 数字都是服务商
 回传的 `usage` 原值，探针调用服务商报 `cost: 0`。自付 $0.00 USD。
 
-## 怎么埋点（How I Traced It）
+## 怎么用 Sentry 追踪（How I Traced My Agent with Sentry）
 
 用 sentry-sdk 3.1.0 手工埋点，遵循 Sentry 官方 gen_ai 约定：
 
@@ -253,9 +282,6 @@ URL 和工具参数只留在本地（Sentry 只拿到域名和长度）；下文
 撞 429 就在 chat span 内部按有界的 `Retry-After` 退避等（无此头
 不盲重试），限流在 trace 里如实显示为耗时，而不是静默丢掉一个来源。
 
-[S1 — Sentry trace waterfall, invoke_agent briefscout-research root span (trace 34a04f8f0d43…), archived at evidence/screenshots/S1-sentry-ui.pdf; upload as image on publish]
-[S2 — gen_ai.chat span detail (upstage/solar-mini-4-5-free, real provider usage), evidence/screenshots/S2-sentry-ui.pdf]
-[S3 — AI spans / conversation view, evidence/screenshots/S3-sentry-ui.pdf; S4 — same conversation view scrolled, evidence/screenshots/S4-sentry-ui.pdf (note: S4 is not a separate v1-failure capture; v1 failure counts are in the table above)]
 
 ## trace 暴露的问题（What the Traces Showed）
 
@@ -292,7 +318,7 @@ extracted」、trace 说不出原因。同类失败在 v2 是 5/63，每次都�
 总量就是预算线——这里单题烧 12k-28k token，大头是抓页后的
 摘要调用。
 
-## v2 的修法（Fixes in v2）
+### 怎么修的（How I fixed it）
 
 三条是 v2 独占；共用设计原则（向前传递摘要笔记而非原始页面、
 无源读成功时跳过合成）两版都有，不算前后对照宣称。
@@ -304,9 +330,16 @@ extracted」、trace 说不出原因。同类失败在 v2 是 5/63，每次都�
   token/时长数字贡献为零——本文不宣称命中率。
 - 有界并发并行抓取代替串行。
 
-[S5 expanded trace (evidence/screenshots/S5-sentry-ui.pdf); before/after numbers in the table above — v1 165,963 tokens/452.0s vs v2 156,610 tokens/312.1s]
 
-## 下一步（What I'd Do Next）
+## Traces 与截图（Traces and Screenshots）
+
+验收trace 34a04f8f0d43…：根span invoke_agent、43.05秒、39 spans、0 issues；9次chat、19,294 token、来源读7/7。S1瀑布图与S5展开图见英文版内嵌图，S1-S5全套PDF在仓内 evidence/screenshots/。
+
+## Bonus（加分项）
+
+Conversations回放、坏工具调用（v1静默失败5/60无原因 vs v2 5/63带原因）、浪费token（抽取噪音约6%、输入占约83%），详见英文版。
+
+### 下一步（What I'd do next）
 
 trace 指向三件事。其一，给摘要设单源 token 预算：输入 token
 占总量约 83%，少数长页面占大头，按相关性截断比 12,000 字一刀
@@ -325,7 +358,7 @@ Sentry UI 回读）→ 8 题 × v1/v2 共 16 跑（缩题则如实改题数）�
 
 销账（2026-12-25）：1 demo录屏已入仓 evidence/demo/；2 服务商/模型已填；3 截图S1-S5已归档；4-10 真数字已填；11 frontmatter/官方模板/AI披露发布前核（未发帖）。
 
-复检状态：真数字/截图/demo已填齐（2026-12-25），正文占位清零；盲审待跑、gate未过、令牌0，禁发帖禁提交。
+复检状态：盲审67/100差M底线75（2026-12-25换人盲审，今日一轮已用）；P0/P1修复中，gate未过、令牌0，禁发帖禁提交。
 
 ## 占位编号→填数来源（2026-12-24 定版补，发布前随内部状态一并删）
 
