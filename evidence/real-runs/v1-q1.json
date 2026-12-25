@@ -1,0 +1,424 @@
+{
+ "id": "v1-q1",
+ "version": "v1",
+ "question": "What changed in Python 3.13 free-threading support?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "650e31110c754a0f98b908a7895de188",
+ "started_utc": "2026-12-25T06:24:03.612728+00:00",
+ "wall_seconds": 62.727,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://peps.python.org/pep-0703/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://realpython.com/python313-free-threading-jit/",
+   "status": "empty",
+   "error": "no text extracted"
+  },
+  {
+   "url": "https://docs.python.org/3/howto/free-threading-python.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://docs.python.org/3.13/howto/free-threading-python.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://dev.to/zackch/python-313-no-gil-what-you-need-to-know-352i",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://interviewstacks.com/stacks/python/concurrency-parallelism-async/what-is-pep-703-free-threaded-no-gil-python-and-what-does-it-change",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://pynative.com/python-3-13-new-features/",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.561,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 82,
+    "gen_ai.usage.output_tokens": 45,
+    "gen_ai.usage.total_tokens": 127,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 6.809,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 42,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 10.048,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 33
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.938,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 56
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.942,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 84676,
+    "source.host": "peps.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.797,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2366,
+    "gen_ai.usage.output_tokens": 276,
+    "gen_ai.usage.total_tokens": 2642,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 84676,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "peps.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.15,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 0,
+    "source.host": "realpython.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.425,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 13675,
+    "source.host": "docs.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.953,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2387,
+    "gen_ai.usage.output_tokens": 316,
+    "gen_ai.usage.total_tokens": 2703,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 13675,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.072,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 7350,
+    "source.host": "docs.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.945,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1490,
+    "gen_ai.usage.output_tokens": 339,
+    "gen_ai.usage.total_tokens": 1829,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 7350,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.python.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.802,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 7494,
+    "source.host": "dev.to"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.973,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1610,
+    "gen_ai.usage.output_tokens": 201,
+    "gen_ai.usage.total_tokens": 1811,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 7494,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "dev.to"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.674,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 18495,
+    "source.host": "www.javacodegeeks.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.054,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2564,
+    "gen_ai.usage.output_tokens": 449,
+    "gen_ai.usage.total_tokens": 3013,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 18495,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.javacodegeeks.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.003,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 4510,
+    "source.host": "interviewstacks.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.839,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1010,
+    "gen_ai.usage.output_tokens": 239,
+    "gen_ai.usage.total_tokens": 1249,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 4510,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "interviewstacks.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.813,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 22277,
+    "source.host": "pynative.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.274,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2983,
+    "gen_ai.usage.output_tokens": 321,
+    "gen_ai.usage.total_tokens": 3304,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 22277,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "pynative.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 5.576,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2646,
+    "gen_ai.usage.output_tokens": 1762,
+    "gen_ai.usage.total_tokens": 4408,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 62.653,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "650e31110c754a0f98b908a7895de188",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 17138,
+    "gen_ai.usage.output_tokens": 3948,
+    "gen_ai.usage.total_tokens": 21086,
+    "briefscout.version": "v1",
+    "briefscout.sources_read": 7,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What changed in Python 3.13 free-threading support?\n\n**Research brief: What changed in Python 3.13 free-threading support**\n\n**The core change**\nPython 3.13 (released October 2024) introduced an experimental, opt-in free-threaded build (`python3.13t`) that disables the Global Interpreter Lock (GIL), allowing multiple threads to execute Python bytecode truly in parallel across CPU cores. This is a separate build mode, not a change to the standard build: the GIL-enabled build remains the default and officially supported configuration. The build is experimental, may contain bugs, and carries a substantial single-threaded performance cost. ([PEP 703](https://peps.python.org/pep-0703/); [Python 3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html); [PYnative](https://pynative.com/python-3-13-new-features/); [InterviewStacks](https://interviewstacks.com/stacks/python/concurrency-parallelism-async/what-is-pep-703-free-threaded-no-gil-python-and-what-does-it-change))\n\n**How it works technically**\n- The GIL is a mutex ensuring only one thread executes Python bytecode at a time; it is released during I/O waits but limits CPU-bound parallelism. Free-threading replaces the single global lock with finer-grained per-object synchronization, including biased reference counting (a fast path when an object is touched only by its owning thread, falling back to atomic operations when shared) and per-object/per-data-structure locking where needed. ([PEP 703](https://peps.python.org/pep-0703/); [InterviewStacks](https://interviewstacks.com/stacks/python/concurrency-parallelism-async/what-is-pep-703-free-threaded-no-gil-python-and-what-does-it-change); [JCG](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html))\n- The build aims for Python-level thread-safety behavior similar to the default GIL-enabled build. Built-in types such as `dict`, `list`, and `set` use internal locks, but Python has not historically guaranteed specific behavior for concurrent modifications, so `threading.Lock` or other synchronization primitives are recommended when possible. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n\n**Runtime behavior and ecosystem caveats**\n- Free-threaded builds can optionally run with the GIL enabled at runtime via `PYTHON_GIL` or `-X gil`. The GIL may also be automatically enabled when importing a C-API extension module not marked as supporting free threading, with a warning printed. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n- C extensions not updated for free-threading can silently re-enable the GIL for the entire process, so `sys._is_gil_enabled()` should be checked after imports. Major libraries including NumPy, SciPy, and FastAPI offer pre-compiled wheels, and FastAPI 0.136.0 officially supports free-threaded Python. ([JCG](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html))\n- Extension modules must be compiled specially for the free-threaded build. ([PYnative](https://pynative.com/python-3-13-new-features/))\n\n**Known limitations**\n- Immortalization of certain objects (e.g., module-level function objects, method descriptors, code objects, module objects and their dictionaries, classes, numeric/string literals, and strings returned by `sys.intern()`): these are never deallocated and may increase memory usage. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n- Frame objects are not safe to access from other threads and may cause crashes; generally, concurrent access to the same iterator object from multiple threads is unsafe and may cause duplicate/missing elements or crashes. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n- The free-threaded build typically uses more memory and has additional single-threaded execution overhead. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n\n**Performance**\n- In 3.13, single-threaded performance was about 40% slower on the pyperformance suite, largely because the specializing adaptive interpreter (PEP 659) is disabled; programs spending most time in C extensions or I/O see less impact. The goal was to reduce overhead to 10% or less in upcoming releases. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n- The free-threaded build uses mimalloc rather than pymalloc; QSBR can delay freeing memory, and biased/per-thread/deferred reference counting can cause objects to live longer or be freed by the next GC run rather than when their reference count reaches zero. ([3.13 free-threading docs](https://docs.python.org/3.13/howto/free-threading-python.html))\n- Reported benchmarks: FastAPI CPU-bound endpoints rose from roughly 4 to 32 req/s (8×) with zero code changes, while I/O-bound endpoints showed essentially no difference; CPU-only tasks with no shared mutable state showed about 2.2× speedup with 4 threads on 3.13t and 3.09× on 3.14t, below the theoretical 4×. ([JCG](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html))\n- Free-threading is most valuable for CPU-bound multi-threaded workloads (image processing, data transforms, numeric loops, AI/ML pipeline orchestration, high-throughput web APIs with CPU-heavy endpoints); I/O-bound async workloads see negligible gains, and single-threaded scripts may be slower on 3.13t. ([JCG](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html))\n\n**Roadmap and governance**\n- The Steering Council accepted PEP 703 with a proviso that rollout be gradual and break as little as possible, and that disruptive changes could be rolled back, including potentially all of PEP 703. PEP 703 is now a historical document; up-to-date canonical documentation is at “Python support for free threading.” ([PEP 703](https://peps.python.org/pep-0703/))\n- The described gradual path: an experimental no-GIL build in Python 3.13 (or possibly 3.14), later production support without making it the default, and a long-term goal of making no-GIL the default, with the transition potentially taking up to five years. ([DEV Community](https://dev.to/zackch/python-313-no-gil-what-you-need-to-know-352i))\n- The roadmap cited: 3.13 experimental with ~40% single-thread overhead; 3.14 officially supported (PEP 779 accepted) with 5–10% overhead but still optional; free-threading becoming the default planned for ~2028–2030, depending on ecosystem adoption. ([JCG](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html))\n\n**Note on sources:** One listed source (Real Python, “Python 3.13 free-threading JIT”) could not be read—no text was extracted—so no claims are drawn from it. A separate web search for additional 3.13 free-threading changes failed (DDGS exception/no results), so the brief relies only on the provided notes.\n\n## Sources\n- [PEP 703 - Making the Global Interpreter Lock Optional in CPython | peps ...](https://peps.python.org/pep-0703/)\n- https://realpython.com/python313-free-threading-jit/ — could not be read (no text extracted)\n- [Python support for free threading — Python 3.15.3 documentation](https://docs.python.org/3/howto/free-threading-python.html)\n- [Python experimental support for free threading — Python 3.13.18 ...](https://docs.python.org/3.13/howto/free-threading-python.html)\n- [Python 3.13 No-GIL: What You Need to Know - DEV Community](https://dev.to/zackch/python-313-no-gil-what-you-need-to-know-352i)\n- [Python 3.13 Free-Threaded Mode: What No-GIL Means for You](https://www.javacodegeeks.com/2026/06/python-3-13s-free-threaded-mode-what-no-gil-actually-means-for-your-code.html)\n- [What is PEP 703 (free-threaded / no-GIL Python), and what does it ...](https://interviewstacks.com/stacks/python/concurrency-parallelism-async/what-is-pep-703-free-threaded-no-gil-python-and-what-does-it-change)\n- [What's New in Python 3.13: The Free-Threaded Build and the ... - PYnative](https://pynative.com/python-3-13-new-features/)\n",
+ "stats": {
+  "chat_calls": 9,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 17138,
+  "output_tokens": 3948,
+  "total_tokens": 21086,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 1,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 1,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 12.881,
+  "sources_read": 7,
+  "sources_total": 8,
+  "wall_seconds": 62.727
+ }
+}

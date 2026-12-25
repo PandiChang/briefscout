@@ -1,0 +1,445 @@
+{
+ "id": "v1-q7",
+ "version": "v1",
+ "question": "What are common causes of HTTP 403 when scraping documentation sites?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "5e0d3524110844f78515fd1620cd9683",
+ "started_utc": "2026-12-25T06:29:34.600527+00:00",
+ "wall_seconds": 75.747,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://scrapeops.io/web-scraping-playbook/403-forbidden-error-web-scraping/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://webscraping.ai/blog/cloudflare-403-forbidden-web-scraping",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://spicrawl.com/blog/web-scraping-403-forbidden",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://scrapfly.io/blog/posts/403-forbidden-web-scraping",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://community.cloudflare.com/t/rate-limiting-by-user-agent/259989",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://dataresearchtools.com/http-403-forbidden-when-scraping-top-12-causes-and-fixes-2026/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 8.571,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 83,
+    "gen_ai.usage.output_tokens": 45,
+    "gen_ai.usage.total_tokens": 128,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 8.219,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 65
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 8.576,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 60,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.977,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 64
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.435,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 22567,
+    "source.host": "scrapeops.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.164,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3231,
+    "gen_ai.usage.output_tokens": 246,
+    "gen_ai.usage.total_tokens": 3477,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 22567,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "scrapeops.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.461,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 20527,
+    "source.host": "webscraping.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.348,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2890,
+    "gen_ai.usage.output_tokens": 413,
+    "gen_ai.usage.total_tokens": 3303,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 20527,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "webscraping.ai"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.817,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 14680,
+    "source.host": "spicrawl.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.637,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2889,
+    "gen_ai.usage.output_tokens": 258,
+    "gen_ai.usage.total_tokens": 3147,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 14680,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "spicrawl.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.207,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 11011,
+    "source.host": "developers.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.085,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2242,
+    "gen_ai.usage.output_tokens": 272,
+    "gen_ai.usage.total_tokens": 2514,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 11011,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "developers.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.822,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 28654,
+    "source.host": "scrapfly.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.858,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2548,
+    "gen_ai.usage.output_tokens": 208,
+    "gen_ai.usage.total_tokens": 2756,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 28654,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "scrapfly.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.259,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 5602,
+    "source.host": "community.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.441,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1432,
+    "gen_ai.usage.output_tokens": 367,
+    "gen_ai.usage.total_tokens": 1799,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 5602,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "community.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.876,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 7906,
+    "source.host": "dataresearchtools.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.921,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1993,
+    "gen_ai.usage.output_tokens": 293,
+    "gen_ai.usage.total_tokens": 2286,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 7906,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "dataresearchtools.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 0.972,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 32276,
+    "source.host": "developers.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.553,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2417,
+    "gen_ai.usage.output_tokens": 189,
+    "gen_ai.usage.total_tokens": 2606,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 32276,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "developers.cloudflare.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 7.478,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2723,
+    "gen_ai.usage.output_tokens": 1707,
+    "gen_ai.usage.total_tokens": 4430,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 75.68,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "5e0d3524110844f78515fd1620cd9683",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 22448,
+    "gen_ai.usage.output_tokens": 3998,
+    "gen_ai.usage.total_tokens": 26446,
+    "briefscout.version": "v1",
+    "briefscout.sources_read": 8,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What are common causes of HTTP 403 when scraping documentation sites?\n\n**Research brief: common causes of HTTP 403 when scraping documentation sites**\n\nA 403 Forbidden generally means the server understood the request but refused to process it; unlike a 401, re-authenticating does not help (Spicrawl, https://spicrawl.com/blog/web-scraping-403-forbidden). In scraping, it usually signals that the target identified the request as automated or otherwise disallowed, rather than the page being unavailable (ScrapeOps, https://scrapeops.io/web-scraping-playbook/403-forbidden-error-web-scraping/; Scrapfly, https://scrapfly.io/blog/posts/403-forbidden-web-scraping). The same URL often works in a browser, which points to anti-bot systems rather than the URL itself (ScrapeOps).\n\n**1. Request fingerprinting and headers**\n- Default or missing User-Agents (e.g., `python-requests/2.x`) reveal the scraper; bare requests send far fewer headers than a real browser (ScrapeOps; Spicrawl; Scrapfly; Data Research Tools, https://dataresearchtools.com/http-403-forbidden-when-scraping-top-12-causes-and-fixes-2026/).\n- Incomplete or inconsistent header sets, missing cookies/sessions from prior navigation, and headless-browser detection are common fingerprinting failures (Scrapfly; Data Research Tools).\n- TLS/HTTP fingerprinting mismatches (JA3/JA4), such as Python `requests` versus Chrome, can trigger blocks even with a browser-like User-Agent (Scrapfly; Data Research Tools).\n- Cloudflare notes that headers/UA alone do not pass challenges: in tests a default Python UA got a challenge on one site and a firewall block on another, while a Chrome UA got a 200 on the first but a challenge on others (WebScraping.AI, https://webscraping.ai/blog/cloudflare-403-forbidden-web-scraping).\n\n**2. IP reputation, rate limiting, and geo**\n- Datacenter IP ranges (AWS/GCP/Azure), already-flagged or rate-limited IPs, shared proxy reputation, and geo-blocks are frequent causes (Data Research Tools; ScrapeOps; Scrapfly).\n- IP-based rate limiting can occur after initial requests succeed; some sites return 403 instead of 429 when too many requests are made (ScrapeOps; Spicrawl).\n- Cloudflare distinguishes temporary soft-blocks from permanent bans (e.g., tier-3 bans) (Data Research Tools). Cloudflare error codes include 1020 (custom firewall rule), 1010 (browser signature banned), 1005/1006 (ASN/IP banned), and 1015 (rate limit, typically 429) (WebScraping.AI). Slowing down only fixes 1015/429, not 403s (WebScraping.AI).\n- Cloudflare’s rate-limiting rules can match on user agent, IP, referrer, host, country, and region, and can be used to limit scraping by bots (Cloudflare Docs, https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/). A Cloudflare community thread describes an Enterprise customer with a whitelisted crawler (`facebookcatalog/1.0`) generating large traffic spikes and wanting user-agent-specific rate limiting rather than a blanket UA block; staff noted the feature was in beta and that a `robots.txt` crawl-delay line might be worth trying first, though not all crawlers respect it (Cloudflare Community, https://community.cloudflare.com/t/rate-limiting-by-user-agent/259989).\n\n**3. Anti-bot challenges and WAFs**\n- Bot challenges from Cloudflare, DataDome, Akamai, and PerimeterX are common; Cloudflare 403s can arise from a JavaScript challenge (“Just a moment...”), a firewall rule match (“Sorry, you have been blocked” with codes such as 1020, 1010, 1005), or the origin returning its own 403 (WebScraping.AI; Spicrawl; Scrapfly).\n- The response body and headers identify the cause: `cf-mitigated: challenge` or the `_cf_chl_opt` script indicates a challenge; “Sorry, you have been blocked” plus an error code indicates a firewall block; otherwise it is likely the site/origin. Site owners can brand challenge pages, and a firewall rule may return a bare “Forbidden” body (WebScraping.AI).\n- Tools such as WhatWaf and Wafw00f can identify which WAF service a site uses (Scrapfly). Response headers/body can reveal the blocking layer—Cloudflare, Akamai, AWS WAF, nginx, or app-level (Data Research Tools).\n\n**4. Authentication, permissions, and site policy**\n- Missing or expired auth tokens (bearer, CSRF, x-api-key), referrer/origin checks, and server-side file/route permissions (e.g., directory listing disabled, `.htaccess` rules, WAF rules) can cause 403s (Data Research Tools).\n- A required login, a page not meant to be read, or a deliberate decision to block automated access are also cited (Spicrawl).\n- robots.txt compliance is voluntary and does not technically prevent crawlers from accessing content (Cloudflare robots.txt docs, https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/). Cloudflare’s Bot Preference Sync can generate managed robots.txt directives from Search, Agent, and Training policies; if an origin already has a robots.txt (HTTP 200), Cloudflare prepends managed content and serves a combined response; if none exists, it creates one with managed Disallow rules for known AI crawlers. Managed content appears within seconds after saving policies, and reloading robots.txt verifies it without a cache purge (same source).\n\n**Practical diagnosis and fixes**\n- Inspect the response body and headers first (and set a timeout); the body often indicates a challenge page, login form, rate-limit notice, or plain forbidden message (Spicrawl). Check for vendor signatures or error codes, replay with `curl -v`, and swap to a residential proxy to distinguish headers, IP, TLS fingerprint, cookie state, geo-block, or auth issues; most 403s collapse into datacenter IP reputation and browser fingerprint issues (Data Research Tools).\n- Fixes escalate from simplest to more complex: headers, User-Agent rotation, delays, proxies, sessions, headless browsers, and TLS matching (Scrapfly). At scale, rotate a large list of User-Agents per request and optimize headers to match the UA and include common browser headers; using a scraping API that optimizes UA, headers, and proxy configuration—including Cloudflare bypass options at different security levels—is also described (ScrapeOps).\n- Residential/mobile proxies and real browser rendering (or TLS fingerprinting via tools such as `curl_cffi` or a scraping API) are common remedies (ScrapeOps; WebScraping.AI; Data Research Tools). Through WebScraping.AI, a Cloudflare 403 returns a structured error with `error_code` (e.g., `target_challenge`) and a `next_step` naming parameters to change and their cost (e.g., retry with `proxy=residential&js=true` at 25 credits); failed requests are not billed, and `proxy=auto` walks proxy tiers billing only the tier that worked (WebScraping.AI).\n- If the site still blocks automated access after these steps, one guide advises stopping rather than working around it and looking for an official route such as an API, data feed, sitemap, or license, or asking the site owner (Spicrawl).\n\n**Note on the failed search:** A search for “how to avoid 403 errors when scraping documentation websites” failed (`RuntimeError: web search failed (ddgs: DDGSException; lite-ddg returned no results)`), so this brief relies only on the provided notes.\n\n## Sources\n- [How To Solve 403 Forbidden Errors When Web Scraping (2026)](https://scrapeops.io/web-scraping-playbook/403-forbidden-error-web-scraping/)\n- [Cloudflare 403 Forbidden When Scraping: Causes and Fixes](https://webscraping.ai/blog/cloudflare-403-forbidden-web-scraping)\n- [Web Scraping 403 Forbidden: Causes and Fixes (2026)](https://spicrawl.com/blog/web-scraping-403-forbidden)\n- [robots.txt setting · Cloudflare bot solutions docs](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)\n- [How to Fix 403 Forbidden Errors When Web Scraping](https://scrapfly.io/blog/posts/403-forbidden-web-scraping)\n- [Rate Limiting by User Agent - SSL / TLS - Cloudflare Community](https://community.cloudflare.com/t/rate-limiting-by-user-agent/259989)\n- [HTTP 403 Forbidden When Scraping: Top 12 Causes and Fixes (2026)](https://dataresearchtools.com/http-403-forbidden-when-scraping-top-12-causes-and-fixes-2026/)\n- [Rate limiting best practices - Cloudflare Docs](https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/)\n",
+ "stats": {
+  "chat_calls": 10,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 22448,
+  "output_tokens": 3998,
+  "total_tokens": 26446,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 1,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 13.849,
+  "sources_read": 8,
+  "sources_total": 8,
+  "wall_seconds": 75.747
+ }
+}

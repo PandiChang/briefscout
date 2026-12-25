@@ -532,3 +532,79 @@
 - 批45建造345（2026-12-22 02:44 CST）：账号被封/平台停运预案表落batch45-build345（Sentry $3,000 USD逐件预案：触发冻结投入+截图存证+判故障/处罚/停运三类、申诉只走官方原文渠道待核、超内部死线记0结案+决策日志；禁多开号/禁复制换号/禁借号代交/禁换证件重试KYC；本地全量备份+回执截图预防前置）；预案为备料非销账，不销P0、不产生令牌、不解锁。整件完美0、gate未过禁交、令牌0。
 
 - 真trace执行（2026-12-24 05:03–05:04 CST，号主同意运行+装包）：sentry-sdk 3.1.0，DSN本地.env（600/gitignored不记值）。第1发conversation 0f9621cbbc9847bd98569215d3b03a42 flush exit0；第2发trace 874d7c2a8ab34ea194a7ec9d20d6c2d2、conversation 76a1ef870a664c5bbe22272ff4d55ad2、Sentry ingest HTTP 200实测受理。mock LLM+usage估算如实标注（mock_llm=true），只证送达不证真模型usage，UI回读截图待父路。47/47复跑OK。证据 evidence/real-trace-20261224.md。未提交未花钱，整件完美0、gate未过、令牌0禁交不变；下一步真模型通道+16跑+UI回读。
+
+- 批1167真模型路（2026-12-24）：.env只查键名=SENTRY_DSN一键、无模型key（未读值）。通道核实：Groq免费档官方rate-limits页实读openai/gpt-oss-20b 10RPM/100RPD/8KTPM/200KTPD；Gemini AI Studio免费档备路1（限额控制台内看、内容用于改进产品）；OpenRouter :free 20RPM/50RPD备路2（16跑需4天只作缩题备路）；Cerebras须付款方式排除。代码接BRIEFSCOUT_PROVIDER三预设+BRIEFSCOUT_API_KEY（兼容GROQ_API_KEY）+429 Retry-After退避（≤3次/封顶120s）+usage异名字段/content列表兼容；新增测试4个，51/51 OK，demo冒烟正常。16跑账：≤160次+验收≤10≈170次，Groq分2天（Day1验收+v1≤90、Day2 v2≤80），8K TPM靠退避pacing。DEV-POST-DRAFT按真trace证据更新（mock只证送达、数字禁引）。未真调模型（无key不伪造usage）、未提交未花钱未绑卡；卡点=一把免费key（浏览器注册，Groq主路）；整件完美0、gate未过、令牌0禁交不变。证据 evidence/real-model-channel-20261224.md。
+
+- 批1181路4真跑准备（2026-12-24）：落盘 evidence/real-run-prep-batch1181.md——
+  现状实查（.env仅SENTRY_DSN一键、无模型key、51/51本批复跑OK、.venv在位）+
+  key到位一键跑通（父路直填.env两行+RECORD_MESSAGES=1，key不进聊天）+
+  验收1跑四条件闸（无mock/local-only警告、chat span真usage非空、父span
+  usage总量、UI回读）+16跑清单（8题×v1/v2逐跑命令/存档/纪律，Groq
+  100RPD分2天）+usage采集双源对账（本地span log vs Sentry UI）+
+  截图清单S1–S5映射草稿10占位+失败回退表（401/撞验证切Gemini→
+  OpenRouter缩4题/429停跑次日续/usage None禁估算/UI无trace先定位/
+  12-26无key报降格）+销账表。复检2遍：第1遍命令/env键名/题面/排期
+  对代码与证据实核（发现本地span log不打印trace id、须.venv跑、
+  验收题不计16跑，已写入）；第2遍换角度攻失败与诚实面（mock零引用、
+  禁估算、无失败不造图、失败跑留档、缩题如实写）。准备层改无可改；
+  整件未完美，唯一卡点=免费Groq key（登录卡挂起）；未发帖未花钱，
+  gate未过、令牌0禁交不变。
+
+- 批1191路4 Sentry帖终检（2026-12-24）：落盘
+  evidence/batch1191-postcheck-20261224.md——DEV-POST-DRAFT-FULL
+  英文七节逐段对代码（agent/tools/llm/tracing）/证据（real-trace、
+  real-model-channel、批1181准备件）/REGISTRATION模板节对账。
+  合格面：可发布英文零mock数字（13/30/43与trace id只在内部头部）、
+  占位12块=清单10项英中镜像齐、中英逐段对应。抓P0四处叙事与实现/
+  协议矛盾（填数前先改口径）：①缓存进程内+单跑去重+每跑新进程，
+  16跑cache hit必为0，「hit rate visible/跨跑重抓已修」不成立；
+  ②Fixes后两条（摘要笔记传递、无源跳合成）v1同样具备非v2独占，
+  token差只能归因抽取且两版单页封顶12000字；③隐私句与投稿跑
+  RECORD_MESSAGES=1矛盾（开时query/完整URL/消息进Sentry）；
+  ④「identical inputs」过强（活网方差+分两天+每题单跑），须降格
+  加方法披露。P1：DEV frontmatter/标签缺位、截图编号三套
+  （草稿5图/批1181 S1–S5/REGISTRATION S1–S10）待合一、仓远端
+  dc6e3fa落后本地（README仍47测/未注册旧口径，实51测+Sentry已送达）、
+  demo落点未定、骨架版待标被FULL取代。复检2遍：第1遍逐节对账
+  数字/占位/宣称，第2遍换角度中英对照+双稿+仓面；发现全列证据
+  §4，未改草稿正文。整件未完美，卡免费key→验收→16跑→填占位+
+  改口径→成稿报批→gate/盲审/令牌；未发布未花钱，禁交不变。
+
+- 批1192路1 Sentry帖P0修正（2026-12-24）：按批1191终检修
+  DEV-POST-DRAFT-FULL 四处口径中英同步——①缓存进程内+每跑新进程
+  对照贡献零、不宣称命中率；②Fixes收三条v2独占，摘要笔记/无源
+  跳合成明示两版共用，token差归因抽取噪音（两版封顶12000字）；
+  ③隐私改默认关、投稿跑RECORD_MESSAGES=1显式开、仅自有题+公开
+  URL；④identical inputs降格同题单跑+披露活网方差/分两天/429
+  退避入墙钟/模型并发2。附带never cited弱化、空源表述对齐、429
+  bounded、sdk 3.1.0、删备路与$0.00 USD预写、403只写实测、
+  一條改一条、骨架版标被FULL取代。真数字缺口清单扩11项（截图
+  S1–S5统一/frontmatter+AI披露/grep双清零/推仓）。复检2遍：
+  第1遍逐项对代码（_cache/MAX_CHARS/Semaphore/_PRIVATE_KEYS）改，
+  第2遍换角度grep旧宣称正文零残留+Part1 mock零引用+中英镜像。
+  证据 evidence/batch1192-p0-fix-20261224.md。盲审未跑（无真数字）、
+  gate未过、令牌0、整件完美0，禁发禁交；卡免费key→验收→16跑
+  填数→盲审M≥75→gate exit0→令牌→号主批准。未发帖未提交未花钱。
+
+- 真模型打通（2026-12-25 外部攻坚）：Groq key 未安全保存不落明文，
+  改 Kilo AI Gateway 匿名免费档（无账号无 key，固定
+  upstage/solar-mini-4-5-free，探针 usage 回传 cost 0）；llm.py 加
+  kilo keyless 预设、run_real 放行、.env 只加 provider 行。
+  ddgs/trafilatura 装齐，搜索加 DuckDuckGo Lite 兜底（ddgs 后端
+  实测报错），trafilatura nav 回归已修，单测 51/51。验收
+  accept-v2 PASSED（conversation 7cb2a52b…，9 chat/19,294 tokens/
+  usage 缺失 0/读 7/7）；16/16 真跑完成：v1 165,963 tokens/452.0s/
+  fetch 失败 5/60 无原因，v2 156,610 tokens（约少 6%）/312.1s
+  （约快 31%）/失败 5/63 带原因（403×4、429×1）；17 跑共
+  341,867 tokens 自付 $0.00 USD。DEV 帖真数字中英已填，剩 demo+
+  Sentry UI 截图 S1–S5。证据 evidence/real-model-kilo-20261225.md
+  + evidence/real-runs/。未提交未发帖未花钱，整件完美 0、gate
+  未过、令牌 0 禁交不变；下一步截图→推仓→盲审→gate→令牌。
+
+- 截图归档+推仓+gate+盲审包（2026-12-25）：S1-S5 PDF归档
+  evidence/screenshots/（trace 34a04f8f0d43…五视图，S4非独立v1
+  失败图如实标注）；DEV帖截图说明已填、demo无链接如实标注，
+  正文[待真跑填]清零；gate-check submit exit1 FAIL52 NI4
+  （evidence/gate-check-20261225.log）；盲审包
+  evidence/blind-review-pack-20261225.md（M底线75评分表）。
+  未发帖未提交未花钱，禁交不变。

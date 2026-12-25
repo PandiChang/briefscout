@@ -1,0 +1,423 @@
+{
+ "id": "v2-q6",
+ "version": "v2",
+ "question": "How does trafilatura extract main article text?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "95f6ec78188a4c0d98cff08443e6c776",
+ "started_utc": "2026-12-25T06:34:59.252832+00:00",
+ "wall_seconds": 44.974,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://github.com/adbar/trafilatura",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://trafilatura.readthedocs.io/en/latest/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://mdisbetter.com/blog/web-content-extraction-readability-vs-trafilatura",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://trafilatura.readthedocs.io/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://trafilatura.readthedocs.io/en/latest/usage-python.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.trafilaturacore.com/comparison/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://trafilatura.readthedocs.io/en/latest/extraction-overview.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://deepwiki.com/adbar/trafilatura/9-tutorials-and-use-cases",
+   "status": "unread",
+   "error": "HTTP 429"
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.664,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 78,
+    "gen_ai.usage.output_tokens": 31,
+    "gen_ai.usage.total_tokens": 109,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 8.335,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 45
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 11.172,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 40
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.301,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 45
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.809,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 17147,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.995,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 4866,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.154,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 12748,
+    "source.host": "mdisbetter.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.682,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 5736,
+    "source.host": "github.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 3.675,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 4866,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.791,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1131,
+    "gen_ai.usage.output_tokens": 252,
+    "gen_ai.usage.total_tokens": 1383,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 4866,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.128,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2720,
+    "gen_ai.usage.output_tokens": 1066,
+    "gen_ai.usage.total_tokens": 3786,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 17147,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.648,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 8256,
+    "source.host": "www.trafilaturacore.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.262,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 7104,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.446,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2645,
+    "gen_ai.usage.output_tokens": 444,
+    "gen_ai.usage.total_tokens": 3089,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 12748,
+    "briefscout.model_queue_seconds": 1.632,
+    "source.host": "mdisbetter.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.666,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1386,
+    "gen_ai.usage.output_tokens": 277,
+    "gen_ai.usage.total_tokens": 1663,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 5736,
+    "briefscout.model_queue_seconds": 2.261,
+    "source.host": "github.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.752,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1131,
+    "gen_ai.usage.output_tokens": 228,
+    "gen_ai.usage.total_tokens": 1359,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 4866,
+    "briefscout.model_queue_seconds": 2.555,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.985,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1850,
+    "gen_ai.usage.output_tokens": 296,
+    "gen_ai.usage.total_tokens": 2146,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 8256,
+    "briefscout.model_queue_seconds": 1.173,
+    "source.host": "www.trafilaturacore.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 3.543,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "source.host": "deepwiki.com",
+    "error.type": "FetchError"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.522,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1715,
+    "gen_ai.usage.output_tokens": 575,
+    "gen_ai.usage.total_tokens": 2290,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 7104,
+    "briefscout.model_queue_seconds": 1.782,
+    "source.host": "trafilatura.readthedocs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.865,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3125,
+    "gen_ai.usage.output_tokens": 1408,
+    "gen_ai.usage.total_tokens": 4533,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 44.849,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "95f6ec78188a4c0d98cff08443e6c776",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 15781,
+    "gen_ai.usage.output_tokens": 4577,
+    "gen_ai.usage.total_tokens": 20358,
+    "briefscout.version": "v2",
+    "briefscout.sources_read": 7,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: How does trafilatura extract main article text?\n\n**Research brief: How Trafilatura extracts main article text**\n\nTrafilatura is a Python package and command-line tool that converts raw HTML into structured data, including main text, metadata, and comments. It is designed to focus on actual content while avoiding noise from recurring elements such as headers, footers, and boilerplate, balancing precision and recall ([Trafilatura GitHub](https://github.com/adbar/trafilatura); [Trafilatura docs](https://trafilatura.readthedocs.io/en/latest/)).\n\n**Extraction pipeline**\n\nAccording to the extraction-overview documentation, extraction runs in stages ([How extraction works](https://trafilatura.readthedocs.io/en/latest/extraction-overview.html)):\n\n1. **Cleaning** — removes elements such as `<script>`, `<style>`, `<nav>`, and `<footer>`. Comments are removed unless requested, except on forum threads where they may be content. `MANUALLY_CLEANED` and `MANUALLY_STRIPPED` control what is discarded.\n2. **Main extraction via rule-based content detection** — uses XPath to find the main content element, prunes boilerplate such as navigation and link-heavy sections, and keeps paragraphs, headings, lists, tables, quotes, and code. If the result is empty or too short (below `MIN_EXTRACTED_SIZE`), a “wild-text recovery” step collects missed content.\n3. **Fallback cascade** — compares results with readability (tried on every page) and jusText (tried if the result is too short or contains boilerplate). In recall mode the comparison is skipped for texts over ten times `MIN_EXTRACTED_SIZE`, and the stage is skipped in fast mode.\n4. **Baseline rescue** — runs broad extraction on the original tree before cleaning if text is still too short, taking the first source with enough text among embedded JSON content, article elements, paragraphs, code, quotes, and finally the whole page body. It is a last resort with lower precision and is skipped in precision mode.\n5. **Recall escalation** — runs if text is short and covers only a small part of the page: it tries a jusText candidate on the whole page, and otherwise re-runs stages 1–3 with recall settings. Standard mode uses both steps, fast mode only the second, recall mode only the first, and precision mode skips the stage.\n\n**Modes and precision/recall trade-offs**\n\nExtraction modes (`favor_precision`/`favor_recall` or CLI flags) shift the precision/recall balance; fast mode is independent and can be combined with either ([How extraction works](https://trafilatura.readthedocs.io/en/latest/extraction-overview.html); [Python usage](https://trafilatura.readthedocs.io/en/latest/usage-python.html)). Precision prunes comments and link-heavy sections more aggressively and skips baseline rescue and recall escalation; recall keeps lists inside discarded sections and text tails and relaxes link density thresholds. Fast mode skips the fallback cascade and the jusText candidate of recall escalation, so it is faster but may miss content on difficult pages. `prune_xpath` can target specific HTML elements using a list of XPath expressions.\n\n**Comparison with Readability-style approaches**\n\nA comparison blog notes that Trafilatura is optimized for news, blog, and article-style content; it tries precision-oriented selectors, falls back to a Readability-like heuristic, uses an XGBoost classifier on ambiguous pages, strips boilerplate, and can output structured metadata ([mdisbetter.com](https://mdisbetter.com/blog/web-content-extraction-readability-vs-trafilatura)). A separate comparison page describes Trafilatura as using ordered structural rules (e.g., `<article>`, `itemprop=\"articleBody\"`, naming patterns) plus pruning, then staged recovery: internal recovery beyond the initial region, optional external comparisons (readability_lxml fork and jusText with `fast=False`), baseline rescue outside precision mode, and recall escalation in balanced mode ([trafilaturacore.com](https://www.trafilaturacore.com/comparison/)). That page also notes that Trafilatura Core is an open-source engine based on Trafilatura, implemented in TypeScript and native Python, whose retained path includes structural extraction, recovery, baseline rescue outside precision mode, and balanced-mode recall escalation, but omits external readability-lxml and jusText comparisons.\n\n**Practical notes**\n\n- The main extraction functions offer presets `favor_precision=True` (less noise, possibly less text; comments pruned more aggressively, link-heavy sections discarded, baseline rescue and recall escalation skipped) and `favor_recall=True` (more text, possibly more noise; lists inside discarded sections kept, text tails preserved, link density thresholds relaxed) ([Python usage](https://trafilatura.readthedocs.io/en/latest/usage-python.html)).\n- Simpler alternatives without the cascade and faster are `baseline` (takes the first source with enough text among embedded JSON content, article elements and text paragraphs, otherwise the whole page body) and `html2txt` (extracts all text including navigation, and with `clean=False` also footers, asides, cookie banners, scripts and styles) ([Python usage](https://trafilatura.readthedocs.io/en/latest/usage-python.html)).\n- `html2txt` serves as a last resort, emulating similar functions in other packages and outputting all possible text to maximize recall, leaving out footers, asides, cookie banners, scripts and styles unless `clean=False` is passed, but it may not always produce accurate or meaningful results because it does not consider context ([Python usage](https://trafilatura.readthedocs.io/en/latest/usage-python.html)).\n- Metadata extraction runs before text extraction and looks for title, author, date (via htmldate), site name, categories/tags, image, and language; metadata is off by default and enabled with `with_metadata=True` (Python) or `--with-metadata` (CLI) ([How extraction works](https://trafilatura.readthedocs.io/en/latest/extraction-overview.html)).\n- HTML elements can be included or excluded via parameters such as `include_comments=True`, `include_tables=True`, `include_formatting=True`, `include_links=True` (with `\"reference\"` for numbered links), and `include_images=True`; `include_comments` and `include_tables` are activated by default, and including extra elements works best with conversion to XML formats or using `bare_extraction()` ([Python usage](https://trafilatura.readthedocs.io/en/latest/usage-python.html)).\n\n**Limitations noted**\n\nTrafilatura is described as SPA-blind and less robust on non-news genres, and it is Python-only ([mdisbetter.com](https://mdisbetter.com/blog/web-content-extraction-readability-vs-trafilatura)). The deepwiki tutorial source could not be read (HTTP 429), so no claims are drawn from it.\n\n## Sources\n- [Trafilatura: Discover Web Content, Extract Text and Metadata](https://github.com/adbar/trafilatura)\n- [Trafilatura: discover web content, extract text and metadata](https://trafilatura.readthedocs.io/en/latest/)\n- [Content Extraction: Readability vs Trafilatura vs AI-Powered](https://mdisbetter.com/blog/web-content-extraction-readability-vs-trafilatura)\n- [Trafilatura: discover web content, extract text and metadata](https://trafilatura.readthedocs.io/)\n- [Python usage — Trafilatura 2.4.0 documentation](https://trafilatura.readthedocs.io/en/latest/usage-python.html)\n- [Trafilatura Core vs Mozilla Readability: how extraction works](https://www.trafilaturacore.com/comparison/)\n- [How extraction works — Trafilatura 2.4.0 documentation](https://trafilatura.readthedocs.io/en/latest/extraction-overview.html)\n- https://deepwiki.com/adbar/trafilatura/9-tutorials-and-use-cases — could not be read (HTTP 429)\n",
+ "stats": {
+  "chat_calls": 9,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 15781,
+  "output_tokens": 4577,
+  "total_tokens": 20358,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 0,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 1,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 18.768,
+  "sources_read": 7,
+  "sources_total": 8,
+  "wall_seconds": 44.974
+ }
+}

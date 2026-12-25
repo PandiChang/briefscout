@@ -103,7 +103,9 @@ class TestBatchD20261215(unittest.TestCase):
                 raise ImportError("no ddgs")
             return real_import(name, *args, **kwargs)
         with mock.patch.dict(os.environ, {}, clear=False), \
-             mock.patch("builtins.__import__", side_effect=fake_import):
+             mock.patch("builtins.__import__", side_effect=fake_import), \
+             mock.patch("briefscout.tools._lite_ddg_search",
+                        side_effect=OSError("no lite")):
             os.environ.pop("BRIEFSCOUT_OFFLINE", None)
             with self.assertRaises(RuntimeError):
                 web_search("anything")
@@ -642,6 +644,112 @@ class TestCont20261216Evening(unittest.TestCase):
             for bad in (None, 123, b"bytes", "\x00\x01", "　"):
                 with self.assertRaises(ValueError):
                     scout.run(bad)
+
+
+class TestRealModelChannel20261224(unittest.TestCase):
+    """Free-provider presets + 429 pacing; local fake transport only,
+    no real key and no fabricated usage leaves this process."""
+
+    def _client(self, env):
+        from briefscout.llm import GroqClient
+        clean = {k: v for k, v in os.environ.items()
+                 if not k.startswith(("BRIEFSCOUT_", "GROQ_"))}
+        with mock.patch.dict(os.environ, {**clean, **env}, clear=True):
+            return GroqClient()
+
+    def test_provider_presets_and_key_alias(self):
+        groq = self._client({"BRIEFSCOUT_API_KEY": "k"})
+        self.assertEqual(groq.base_url, "https://api.groq.com/openai/v1")
+        self.assertEqual(groq.model, "openai/gpt-oss-20b")
+        self.assertEqual(groq.provider, "groq")
+        gemini = self._client({"BRIEFSCOUT_PROVIDER": "gemini",
+                               "GROQ_API_KEY": "legacy"})
+        self.assertTrue(gemini.live)  # legacy key name still accepted
+        self.assertEqual(gemini.provider, "google")
+        self.assertIn("generativelanguage.googleapis.com", gemini.base_url)
+        router = self._client({"BRIEFSCOUT_PROVIDER": "openrouter",
+                               "BRIEFSCOUT_API_KEY": "k",
+                               "BRIEFSCOUT_MODEL": "x/y:free"})
+        self.assertEqual(router.provider, "openrouter")
+        self.assertEqual(router.model, "x/y:free")  # override wins
+        kilo = self._client({"BRIEFSCOUT_PROVIDER": "kilo"})
+        self.assertTrue(kilo.live)  # keyless free gateway
+        self.assertEqual(kilo.provider, "kilo")
+        self.assertEqual(kilo.model, "upstage/solar-mini-4-5-free")
+        unknown = self._client({"BRIEFSCOUT_PROVIDER": "nope"})
+        self.assertEqual(unknown.base_url, groq.base_url)
+        self.assertFalse(unknown.live)
+        self.assertEqual(unknown.provider, "mock")
+
+    def _fake_opener(self, outcomes):
+        import io
+        import json as json_mod
+        import urllib.error
+        calls = []
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                self.close()
+
+        class _Opener:
+            def open(self, req, timeout=None):
+                calls.append(req)
+                outcome = outcomes[len(calls) - 1]
+                if isinstance(outcome, Exception):
+                    raise outcome
+                return _Resp(json_mod.dumps(outcome).encode())
+
+        return _Opener(), calls
+
+    def test_usage_alt_names_and_list_content(self):
+        import briefscout.llm as llm_mod
+        client = self._client({"BRIEFSCOUT_API_KEY": "k"})
+        opener, _ = self._fake_opener([{
+            "id": "r1", "model": "m-x",
+            "choices": [{"finish_reason": "stop", "message": {
+                "content": [{"type": "text", "text": "hello "},
+                            {"type": "text", "text": "world"}]}}],
+            "usage": {"input_tokens": 11, "output_tokens": 7},
+        }])
+        with mock.patch.object(llm_mod, "_OPENER", opener):
+            reply = client.chat("s", "u")
+        self.assertEqual(reply.text, "hello world")
+        self.assertEqual((reply.input_tokens, reply.output_tokens), (11, 7))
+
+    def test_429_retry_after_then_success(self):
+        import email.message
+        import urllib.error
+        import briefscout.llm as llm_mod
+        client = self._client({"BRIEFSCOUT_API_KEY": "k"})
+        headers = email.message.Message()
+        headers["Retry-After"] = "2"
+        limited = urllib.error.HTTPError(
+            "https://api.groq.com", 429, "slow down", headers, None)
+        opener, calls = self._fake_opener([limited, {
+            "choices": [{"message": {"content": "ok"}}],
+            "usage": {"prompt_tokens": 3, "completion_tokens": 1},
+        }])
+        with mock.patch.object(llm_mod, "_OPENER", opener), \
+                mock.patch.object(llm_mod.time, "sleep") as slept:
+            reply = client.chat("s", "u")
+        self.assertEqual(reply.text, "ok")
+        self.assertEqual(len(calls), 2)
+        slept.assert_called_once_with(2.0)
+
+    def test_429_without_retry_after_not_retried(self):
+        import urllib.error
+        import briefscout.llm as llm_mod
+        client = self._client({"BRIEFSCOUT_API_KEY": "k"})
+        limited = urllib.error.HTTPError(
+            "https://api.groq.com", 429, "slow down", None, None)
+        opener, calls = self._fake_opener([limited])
+        with mock.patch.object(llm_mod, "_OPENER", opener):
+            with self.assertRaises(RuntimeError):
+                client.chat("s", "u")
+        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":

@@ -45,12 +45,17 @@ question
   -> synthesize          (model call -> brief with citations)
 ```
 
-- **Model**: any OpenAI-compatible endpoint. Default target is Groq's free
-  tier (`GROQ_API_KEY`, base URL `https://api.groq.com/openai/v1`).
-  Model name comes from `BRIEFSCOUT_MODEL` - check the Groq console for
-  which models are on the free tier when you run this; the catalog changes.
-- **Tracing** (manual instrumentation, not yet proven against a real
-  Sentry project): `sentry-sdk` 3.x with hand-written spans following
+- **Model**: any OpenAI-compatible endpoint. `BRIEFSCOUT_PROVIDER`
+  selects a free no-card preset - `groq` (default,
+  `openai/gpt-oss-20b`), `gemini`, or `openrouter` (`openrouter/free`) -
+  and `BRIEFSCOUT_API_KEY` carries the key; `BRIEFSCOUT_BASE_URL` /
+  `BRIEFSCOUT_MODEL` override the preset. Free catalogs rotate: confirm
+  the model id in the provider console before a real run. Free-tier
+  429s are waited out via `Retry-After` (bounded retries) inside the
+  chat span.
+- **Tracing** (manual instrumentation; delivery to a real Sentry
+  project verified 2026-12-24 with a labelled mock model - real-model
+  runs still pending a provider key): `sentry-sdk` 3.x with hand-written spans following
   Sentry's documented conventions - `invoke_agent briefscout-research`
   (`gen_ai.invoke_agent`) parenting `chat {model}` (`gen_ai.chat`, with
   `briefscout.step` = plan_queries / summarize_page / synthesize,
@@ -65,7 +70,7 @@ question
   (submission runs with your own test questions). If no source could be
   read, synthesis is skipped entirely - no brief is hallucinated from
   unread pages.
-- **No-key mode**: with no `GROQ_API_KEY` and no `SENTRY_DSN`, the agent
+- **No-key mode**: with no `BRIEFSCOUT_API_KEY` and no `SENTRY_DSN`, the agent
   runs against a deterministic mock model and prints span timings locally.
   This is for smoke-testing the pipeline only - a real submission run
   needs real traces in Sentry.
@@ -75,7 +80,7 @@ question
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # fill in SENTRY_DSN and GROQ_API_KEY
+cp .env.example .env   # fill in SENTRY_DSN and BRIEFSCOUT_API_KEY
 
 # offline smoke test (mock model, local span log)
 python3 main.py --demo
@@ -83,7 +88,14 @@ python3 main.py --demo
 # tests (offline, no keys needed)
 python3 -m unittest discover -s tests
 
-# real run
+# one-command real batch: acceptance run, then v1 x8 + v2 x8 over
+# samples/questions.txt, resumable across free-tier daily quota;
+# writes evidence/real-runs/{*.json,SUMMARY.md,DEV-PLACEHOLDERS.md}
+# (refuses without a real API key + DSN; --dry-run proves it offline)
+.venv/bin/python run_real.py --dry-run
+.venv/bin/python run_real.py
+
+# single real run
 python3 main.py "What changed in Python 3.13 free-threading support?"
 python3 main.py --version v1 "..."   # naive baseline
 python3 main.py --version v2 "..."   # fixed version (default)

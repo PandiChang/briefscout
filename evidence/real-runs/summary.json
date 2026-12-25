@@ -1,0 +1,433 @@
+{
+ "banner": "REAL RUNS",
+ "generated_utc": "2026-12-25T06:36:57.134396+00:00",
+ "runs": {
+  "accept-v2": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 15997,
+   "output_tokens": 3297,
+   "total_tokens": 19294,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 7,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 11.183,
+   "sources_read": 7,
+   "sources_total": 7,
+   "wall_seconds": 43.138
+  },
+  "v1-q1": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 17138,
+   "output_tokens": 3948,
+   "total_tokens": 21086,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 1,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 12.881,
+   "sources_read": 7,
+   "sources_total": 8,
+   "wall_seconds": 62.727
+  },
+  "v1-q2": {
+   "chat_calls": 7,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 9710,
+   "output_tokens": 2713,
+   "total_tokens": 12423,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 2,
+   "fetch_calls": 5,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 5.579,
+   "sources_read": 5,
+   "sources_total": 5,
+   "wall_seconds": 46.98
+  },
+  "v1-q3": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 23563,
+   "output_tokens": 4637,
+   "total_tokens": 28200,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 13.709,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 57.476
+  },
+  "v1-q4": {
+   "chat_calls": 8,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 19772,
+   "output_tokens": 3488,
+   "total_tokens": 23260,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 2,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 15.929,
+   "sources_read": 6,
+   "sources_total": 8,
+   "wall_seconds": 60.263
+  },
+  "v1-q5": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 20558,
+   "output_tokens": 2900,
+   "total_tokens": 23458,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 2,
+   "search_errors": 0,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 14.229,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 49.172
+  },
+  "v1-q6": {
+   "chat_calls": 8,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 11020,
+   "output_tokens": 2237,
+   "total_tokens": 13257,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 0,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 2,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 12.17,
+   "sources_read": 6,
+   "sources_total": 8,
+   "wall_seconds": 50.931
+  },
+  "v1-q7": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 22448,
+   "output_tokens": 3998,
+   "total_tokens": 26446,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 13.849,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 75.747
+  },
+  "v1-q8": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 14114,
+   "output_tokens": 3719,
+   "total_tokens": 17833,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 2,
+   "search_errors": 0,
+   "fetch_calls": 7,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 11.421,
+   "sources_read": 7,
+   "sources_total": 7,
+   "wall_seconds": 48.715
+  },
+  "v2-q1": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 17853,
+   "output_tokens": 3653,
+   "total_tokens": 21506,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 1,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 20.265,
+   "sources_read": 7,
+   "sources_total": 8,
+   "wall_seconds": 33.644
+  },
+  "v2-q2": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 15683,
+   "output_tokens": 4094,
+   "total_tokens": 19777,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 15.516,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 47.258
+  },
+  "v2-q3": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 19658,
+   "output_tokens": 3438,
+   "total_tokens": 23096,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 2,
+   "search_errors": 0,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 16.894,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 31.869
+  },
+  "v2-q4": {
+   "chat_calls": 8,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 12026,
+   "output_tokens": 2672,
+   "total_tokens": 14698,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 2,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 18.75,
+   "sources_read": 6,
+   "sources_total": 8,
+   "wall_seconds": 37.762
+  },
+  "v2-q5": {
+   "chat_calls": 10,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 16098,
+   "output_tokens": 3484,
+   "total_tokens": 19582,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 1,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 18.04,
+   "sources_read": 8,
+   "sources_total": 8,
+   "wall_seconds": 44.512
+  },
+  "v2-q6": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 15781,
+   "output_tokens": 4577,
+   "total_tokens": 20358,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 0,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 1,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 18.768,
+   "sources_read": 7,
+   "sources_total": 8,
+   "wall_seconds": 44.974
+  },
+  "v2-q7": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 19092,
+   "output_tokens": 3192,
+   "total_tokens": 22284,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 3,
+   "search_errors": 0,
+   "fetch_calls": 8,
+   "fetch_failed_or_empty": 1,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 17.07,
+   "sources_read": 7,
+   "sources_total": 8,
+   "wall_seconds": 42.214
+  },
+  "v2-q8": {
+   "chat_calls": 9,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": 12930,
+   "output_tokens": 2379,
+   "total_tokens": 15309,
+   "usage_missing_spans": 0,
+   "response_models": [
+    "upstage/solar-mini-4-5-free"
+   ],
+   "search_calls": 2,
+   "search_errors": 0,
+   "fetch_calls": 7,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 14.65,
+   "sources_read": 7,
+   "sources_total": 7,
+   "wall_seconds": 29.839
+  }
+ },
+ "complete_compare_runs": 16,
+ "expected_compare_runs": 16
+}

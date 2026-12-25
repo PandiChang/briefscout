@@ -1,0 +1,49 @@
+{
+ "banner": "DRY-RUN MOCK -- NOT REAL, DO NOT CITE",
+ "generated_utc": "2026-12-24T13:59:07.781991+00:00",
+ "runs": {
+  "accept-v2": {
+   "chat_calls": 5,
+   "chat_errors": 0,
+   "steps": [
+    "plan_queries",
+    "summarize_page",
+    "synthesize"
+   ],
+   "input_tokens": null,
+   "output_tokens": null,
+   "total_tokens": null,
+   "usage_missing_spans": 5,
+   "response_models": [
+    "mock"
+   ],
+   "search_calls": 2,
+   "search_errors": 0,
+   "fetch_calls": 3,
+   "fetch_failed_or_empty": 0,
+   "cache_hits": 0,
+   "fetch_span_seconds_sum": 0.0,
+   "sources_read": 3,
+   "sources_total": 3,
+   "wall_seconds": 0.002
+  },
+  "v1-q1": null,
+  "v1-q2": null,
+  "v1-q3": null,
+  "v1-q4": null,
+  "v1-q5": null,
+  "v1-q6": null,
+  "v1-q7": null,
+  "v1-q8": null,
+  "v2-q1": null,
+  "v2-q2": null,
+  "v2-q3": null,
+  "v2-q4": null,
+  "v2-q5": null,
+  "v2-q6": null,
+  "v2-q7": null,
+  "v2-q8": null
+ },
+ "complete_compare_runs": 0,
+ "expected_compare_runs": 16
+}

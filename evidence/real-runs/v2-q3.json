@@ -1,0 +1,433 @@
+{
+ "id": "v2-q3",
+ "version": "v2",
+ "question": "What are the current Groq free-tier rate limits?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "97ab371bb0ca482e87f743008d544038",
+ "started_utc": "2026-12-25T06:33:04.018218+00:00",
+ "wall_seconds": 31.869,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://console.groq.com/docs/rate-limits",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://synthhires.com/journal/groq-api-free-tier-limits-2026",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://benchlm.ai/free-tier/groq",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.grizzlypeaksoftware.com/articles/p/groq-api-free-tier-limits-in-2026-what-you-actually-get-uwysd6mb",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://blog.laozhang.ai/en/posts/groq-api-free-tier",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://plugsky.com/articles/free-groq-api-limits",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://klymentiev.com/blog/groq-pricing",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://console.groq.com/docs/service-tiers",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.57,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 79,
+    "gen_ai.usage.output_tokens": 22,
+    "gen_ai.usage.total_tokens": 101,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 5.748,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 26
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.86,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 30
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.237,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 4633,
+    "source.host": "synthhires.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.249,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 2673,
+    "source.host": "benchlm.ai"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.293,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 7956,
+    "source.host": "www.grizzlypeaksoftware.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.33,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 3620,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.402,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 14099,
+    "source.host": "blog.laozhang.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.625,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1212,
+    "gen_ai.usage.output_tokens": 196,
+    "gen_ai.usage.total_tokens": 1408,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 4633,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "synthhires.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.845,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 882,
+    "gen_ai.usage.output_tokens": 230,
+    "gen_ai.usage.total_tokens": 1112,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 2673,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "benchlm.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.678,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1173,
+    "gen_ai.usage.output_tokens": 234,
+    "gen_ai.usage.total_tokens": 1407,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 3620,
+    "briefscout.model_queue_seconds": 1.767,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.939,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 9848,
+    "source.host": "plugsky.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.924,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 15585,
+    "source.host": "klymentiev.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.78,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2301,
+    "gen_ai.usage.output_tokens": 374,
+    "gen_ai.usage.total_tokens": 2675,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 7956,
+    "briefscout.model_queue_seconds": 1.567,
+    "source.host": "www.grizzlypeaksoftware.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.52,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 2066,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.082,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 4032,
+    "gen_ai.usage.output_tokens": 343,
+    "gen_ai.usage.total_tokens": 4375,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 14099,
+    "briefscout.model_queue_seconds": 3.368,
+    "source.host": "blog.laozhang.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.811,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2625,
+    "gen_ai.usage.output_tokens": 298,
+    "gen_ai.usage.total_tokens": 2923,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 9848,
+    "briefscout.model_queue_seconds": 0.842,
+    "source.host": "plugsky.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.747,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 573,
+    "gen_ai.usage.output_tokens": 181,
+    "gen_ai.usage.total_tokens": 754,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 2066,
+    "briefscout.model_queue_seconds": 1.158,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.867,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 4168,
+    "gen_ai.usage.output_tokens": 342,
+    "gen_ai.usage.total_tokens": 4510,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 15585,
+    "briefscout.model_queue_seconds": 1.838,
+    "source.host": "klymentiev.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.845,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2613,
+    "gen_ai.usage.output_tokens": 1218,
+    "gen_ai.usage.total_tokens": 3831,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 31.752,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "97ab371bb0ca482e87f743008d544038",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 19658,
+    "gen_ai.usage.output_tokens": 3438,
+    "gen_ai.usage.total_tokens": 23096,
+    "briefscout.version": "v2",
+    "briefscout.sources_read": 8,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What are the current Groq free-tier rate limits?\n\n# Groq Free-Tier Rate Limits (current, per available notes)\n\n**Bottom line:** As of late 2026, Groq's Free plan is a tight, per-model, organization-wide quota: roughly **10 requests/minute, 100 requests/day, 8,000 tokens/minute, and 200,000 tokens/day** for chat models. Some sources describe an earlier/parallel configuration of **30 RPM and 1,000 RPD**, so the exact numbers should be confirmed in Groq's console limits page.\n\n## What the notes say\n\n- **Free chat-model limits (December 2026):** Each chat model gets **10 RPM, 100 RPD, 8,000 TPM, and 200,000 TPD**. The free chat models listed are `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `qwen/qwen3.8-27b`. ([laozhang blog](https://blog.laozhang.ai/en/posts/groq-api-free-tier))\n- **Whisper limits:** `whisper-large-v3-turbo` and `whisper-large-v3` get up to **100 requests and 2 hours of audio per day**. Hitting a cap returns HTTP 429 until the window resets, with no billing. ([laozhang blog](https://blog.laozhang.ai/en/posts/groq-api-free-tier))\n- **Earlier/alternate figures:** A November 2026 table lists GPT-OSS 120B, GPT-OSS 20B, and Qwen3.8 27B at **30 RPM, 1,000 RPD, 8,000 TPM, and 200,000 TPD**. ([plugsky](https://plugsky.com/articles/free-groq-api-limits)) A December 2026 update says free text models are now those three models, each at **30 RPM and 1,000 requests/day**. ([grizzlypeak](https://www.grizzlypeaksoftware.com/articles/p/groq-api-free-tier-limits-in-2026-what-you-actually-get-uwysd6mb))\n- **Change history:** Request caps were cut between **December 12–16, 2026**, from **30 RPM / 1,000 RPD** to **10 RPM / 100 RPD** for chat models; token caps stayed the same. ([laozhang](https://blog.laozhang.ai/en/posts/groq-api-free-tier)) Another source says daily free caps dropped to **100 requests per model** from **14 December 2026**, with **10 RPM, 8,000 tokens/min, and 200,000 tokens/day** for most chat models. ([klymentiev](https://klymentiev.com/blog/groq-pricing))\n- **Practical effect:** 100 calls/day is usually the binding limit unless calls average more than ~2,000 tokens (prompt + reply), in which case the daily token cap runs out first; 4,000-token calls allow about 50/day. ([laozhang](https://blog.laozhang.ai/en/posts/groq-api-free-tier))\n- **Scope and mechanics:** Limits apply at the **organization level**, not per user; cached tokens do not count; some organizations have separate per-minute input/output token limits in addition to the combined TPM limit. You hit whichever limit is reached first. Exceeding a limit returns **HTTP 429**, with `retry-after` set when that 429 is returned; remaining limits/reset times can be seen in response headers. ([Groq docs](https://console.groq.com/docs/rate-limits); [laozhang](https://blog.laozhang.ai/en/posts/groq-api-free-tier); [plugsky](https://plugsky.com/articles/free-groq-api-limits))\n- **Authoritative source:** Groq's docs table is a sample; the **account's limits page in the console is authoritative**. ([Groq docs](https://console.groq.com/docs/rate-limits); [benchlm](https://benchlm.ai/free-tier/groq))\n\n## Caveats\n\n- The notes contain **conflicting numbers** (10/100 vs. 30/1,000), likely reflecting different dates or model/plan configurations. The December 2026 tightening to 10 RPM/100 RPD is the most consistently described recent state, but the notes do not establish a single definitive \"current\" snapshot.\n- Several older models (e.g., Llama 3.1 8B Instant, Llama 3.3 70B Versatile, Llama 4 Scout, Kimi K2, Qwen3-32B, `groq/compound`) were retired from free/Developer tiers in 2026; calls to them return errors. ([grizzlypeak](https://www.grizzlypeaksoftware.com/articles/p/groq-api-free-tier-limits-in-2026-what-you-actually-get-uwysd6mb); [klymentiev](https://klymentiev.com/blog/groq-pricing))\n- Groq's own rate-limits page was not directly readable beyond its summary; it states that exact current limits are viewable on the account's limits page. ([Groq docs](https://console.groq.com/docs/rate-limits))\n\n## Sources\n- [Rate Limits - Groq](https://console.groq.com/docs/rate-limits)\n- [Groq API Free Tier in 2026: Exact Limits, Models and How to Get a Key](https://synthhires.com/journal/groq-api-free-tier-limits-2026)\n- [Groq Free Tier: Rate Limits per Model and the Developer Plan](https://benchlm.ai/free-tier/groq)\n- [Groq API Free Tier Limits in 2026: What You Actually Get](https://www.grizzlypeaksoftware.com/articles/p/groq-api-free-tier-limits-in-2026-what-you-actually-get-uwysd6mb)\n- [Groq Free Tier Rate Limits and Models (2026): 100 Requests a Day](https://blog.laozhang.ai/en/posts/groq-api-free-tier)\n- [Groq Free Tier Limits 2026: RPM, RPD and Daily Tokens](https://plugsky.com/articles/free-groq-api-limits)\n- [Groq Free Tier Rate Limits 2026: Requests, Tokens per Day, Speed](https://klymentiev.com/blog/groq-pricing)\n- [Service Tiers - GroqDocs - console.groq.com](https://console.groq.com/docs/service-tiers)\n",
+ "stats": {
+  "chat_calls": 10,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 19658,
+  "output_tokens": 3438,
+  "total_tokens": 23096,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 2,
+  "search_errors": 0,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 16.894,
+  "sources_read": 8,
+  "sources_total": 8,
+  "wall_seconds": 31.869
+ }
+}

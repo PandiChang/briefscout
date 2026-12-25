@@ -1,0 +1,329 @@
+{
+ "id": "v1-q2",
+ "version": "v1",
+ "question": "How does Sentry Agent Tracing record token usage for LLM calls?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "8554a1a924724babaeac013b89618884",
+ "started_utc": "2026-12-25T06:25:06.709429+00:00",
+ "wall_seconds": 46.98,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://docs.sentry.io/concepts/key-terms/tracing/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://docs.sentry.io/platforms/python/agent-tracing/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://docs.sentry.io/concepts/key-terms/agent-tracing/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://docs.sentry.io/product/agents/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://docs.sentry.io/",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.502,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 80,
+    "gen_ai.usage.output_tokens": 29,
+    "gen_ai.usage.total_tokens": 109,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.29,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 46,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 8.442,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 45,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 7.893,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 43
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.076,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 9113,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.491,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1852,
+    "gen_ai.usage.output_tokens": 279,
+    "gen_ai.usage.total_tokens": 2131,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 9113,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.026,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 8030,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.726,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1898,
+    "gen_ai.usage.output_tokens": 578,
+    "gen_ai.usage.total_tokens": 2476,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 8030,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.067,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 16496,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.404,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2543,
+    "gen_ai.usage.output_tokens": 406,
+    "gen_ai.usage.total_tokens": 2949,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 16496,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.344,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 3374,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.36,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 720,
+    "gen_ai.usage.output_tokens": 258,
+    "gen_ai.usage.total_tokens": 978,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 3374,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.066,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 2461,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.761,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 604,
+    "gen_ai.usage.output_tokens": 193,
+    "gen_ai.usage.total_tokens": 797,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 2461,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "docs.sentry.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.453,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2013,
+    "gen_ai.usage.output_tokens": 970,
+    "gen_ai.usage.total_tokens": 2983,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 46.903,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "8554a1a924724babaeac013b89618884",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 9710,
+    "gen_ai.usage.output_tokens": 2713,
+    "gen_ai.usage.total_tokens": 12423,
+    "briefscout.version": "v1",
+    "briefscout.sources_read": 5,
+    "briefscout.sources_total": 5
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: How does Sentry Agent Tracing record token usage for LLM calls?\n\n## Research Brief: How Sentry Agent Tracing Records Token Usage for LLM Calls\n\n**Short answer:** In Sentry Agent Tracing, token usage is recorded as metadata on a **model call span**—the span that represents a single LLM request—alongside the model name, input/output, cost, and duration. It is not a separate token-counting mechanism; it is part of the per-model-call span data that feeds trace views, the Agents dashboard, and LLM Calls views.\n\n### What is recorded\n\n- A **model call span** records a single LLM request, including **model, input/output, token usage, cost, and duration** (Sentry, *Agent Tracing — What It Is and How To Use It*, https://docs.sentry.io/concepts/key-terms/agent-tracing/).\n- Agent tracing follows an agent through an entire run, capturing every **model call, tool call, and handoff** as spans within a single trace, showing **input, output, latency, and cost at each step** (same source).\n- Agent spans can carry sensitive inputs and outputs, while **metadata such as model name, token usage, and duration is always recorded**; support and default recording of inputs/outputs vary by SDK and can be controlled via settings such as `dataCollection.genAI`, `sendDefaultPii`, `recordInputs`/`recordOutputs`, or equivalent per-language options (same source).\n\n### Where token usage appears\n\n- Agent runs appear as spans in a distributed trace, with model calls, tool calls, and handoffs; agent conversations can be reviewed/filtered in a list showing details such as duration, messages, errors, **cost**, tools, and age; and an **Agents dashboard** provides high-level overviews including **tokens used**, tool call volume, and estimated cost (https://docs.sentry.io/concepts/key-terms/agent-tracing/).\n- In Explore → Agents, **LLM Calls** shows individual model requests to compare models, prompts, **token usage**, cost, and response performance; **Traces** shows end-to-end agent runs and surrounding application work; **Conversations** groups messages and tool calls by conversation ID for replay (https://docs.sentry.io/product/agents/).\n- For Python, Agent Tracing shows **token usage, latency, and errors on the same trace** next to requests, jobs, and logs; multi-turn chats are grouped in Conversations (https://docs.sentry.io/platforms/python/agent-tracing/).\n\n### Important caveats\n\n- The notes do **not** specify the exact field names, units, or calculation method used for token counts (e.g., prompt vs. completion tokens, cached tokens, or how usage is derived from provider responses). They only establish that token usage is recorded as span metadata on model calls and surfaced in trace/agent/LLM-call views.\n- Recording of **inputs/outputs** (prompts, messages, responses, tool definitions) is separate from metadata: LLM inputs and outputs are recorded by default, but the `gen_ai` key of `data_collection` controls inputs and outputs separately; in SDK versions prior to 3.0 they are treated as PII and are off by default unless a `data_collection` dictionary is passed or `send_default_pii=True` is set (https://docs.sentry.io/platforms/python/agent-tracing/).\n- Streaming behavior changed across SDK versions: streaming Gen AI Spans was only available in SDK versions prior to 3.0; starting with 3.0 all spans, including gen_ai spans, are streamed and `stream_gen_ai_spans` was removed. From SDK 2.64.0, gen_ai spans are sent as standalone envelope items (required for Conversations), and self-hosted Sentry users should set `stream_gen_ai_spans=False` if standalone gen_ai spans may not be ingested (same source).\n- Without a `gen_ai.conversation.id`, AI spans still appear in traces and the Agents Dashboard but **not** in Conversations; integrations do not create a conversation ID on their own (same source).\n\n### Sources\n\n- Sentry Docs, *Tracing*: https://docs.sentry.io/concepts/key-terms/tracing/\n- Sentry Docs, *Set Up Agent Tracing | Sentry for Python*: https://docs.sentry.io/platforms/python/agent-tracing/\n- Sentry Docs, *Agent Tracing — What It Is and How To Use It*: https://docs.sentry.io/concepts/key-terms/agent-tracing/\n- Sentry Docs, *Agents*: https://docs.sentry.io/product/agents/\n- Sentry Docs, home: https://docs.sentry.io/\n\nNote: Two attempted web searches for additional details on token-usage recording failed with a search-engine error; the answer above relies only on the provided notes.\n\n## Sources\n- [Tracing - Sentry Docs](https://docs.sentry.io/concepts/key-terms/tracing/)\n- [Set Up Agent Tracing | Sentry for Python](https://docs.sentry.io/platforms/python/agent-tracing/)\n- [Agent Tracing - What It Is and How To Use It | Sentry Docs](https://docs.sentry.io/concepts/key-terms/agent-tracing/)\n- [Agents - Sentry Docs](https://docs.sentry.io/product/agents/)\n- [Sentry - Application Performance Monitoring & Error Tracking Software](https://docs.sentry.io/)\n",
+ "stats": {
+  "chat_calls": 7,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 9710,
+  "output_tokens": 2713,
+  "total_tokens": 12423,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 2,
+  "fetch_calls": 5,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 5.579,
+  "sources_read": 5,
+  "sources_total": 5,
+  "wall_seconds": 46.98
+ }
+}

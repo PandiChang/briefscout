@@ -1,0 +1,445 @@
+{
+ "id": "v1-q3",
+ "version": "v1",
+ "question": "What are the current Groq free-tier rate limits?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "828e644380b042bc911572b60cb7db68",
+ "started_utc": "2026-12-25T06:25:54.395282+00:00",
+ "wall_seconds": 57.476,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://console.groq.com/docs/rate-limits",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://costbench.com/software/llm-api-providers/groq/free-plan/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://plugsky.com/articles/free-groq-api-limits",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.cloudzero.com/blog/groq-pricing/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://opengpuradar.com/providers/groq",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.layer3labs.io/guides/groq-pricing",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://blog.laozhang.ai/en/posts/groq-api-free-tier",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://benchlm.ai/free-tier/groq",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.62,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 79,
+    "gen_ai.usage.output_tokens": 36,
+    "gen_ai.usage.total_tokens": 115,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 8.245,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 31,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 6.677,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 56
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 4.998,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 37
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.931,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 5784,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.404,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1421,
+    "gen_ai.usage.output_tokens": 219,
+    "gen_ai.usage.total_tokens": 1640,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 5784,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "console.groq.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.374,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 7233,
+    "source.host": "costbench.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.974,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1640,
+    "gen_ai.usage.output_tokens": 197,
+    "gen_ai.usage.total_tokens": 1837,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 7233,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "costbench.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.498,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 10205,
+    "source.host": "plugsky.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.124,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2654,
+    "gen_ai.usage.output_tokens": 273,
+    "gen_ai.usage.total_tokens": 2927,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 10205,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "plugsky.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.695,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 26749,
+    "source.host": "www.cloudzero.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.959,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2976,
+    "gen_ai.usage.output_tokens": 297,
+    "gen_ai.usage.total_tokens": 3273,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 26749,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.cloudzero.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.0,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 10836,
+    "source.host": "opengpuradar.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.786,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3170,
+    "gen_ai.usage.output_tokens": 272,
+    "gen_ai.usage.total_tokens": 3442,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 10836,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "opengpuradar.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.881,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 16458,
+    "source.host": "www.layer3labs.io"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.018,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3042,
+    "gen_ai.usage.output_tokens": 308,
+    "gen_ai.usage.total_tokens": 3350,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 16458,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.layer3labs.io"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.703,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 19282,
+    "source.host": "blog.laozhang.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.362,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3910,
+    "gen_ai.usage.output_tokens": 407,
+    "gen_ai.usage.total_tokens": 4317,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 19282,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "blog.laozhang.ai"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.627,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 9166,
+    "source.host": "benchlm.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.012,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2055,
+    "gen_ai.usage.output_tokens": 217,
+    "gen_ai.usage.total_tokens": 2272,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 9166,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "benchlm.ai"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 5.523,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2616,
+    "gen_ai.usage.output_tokens": 2411,
+    "gen_ai.usage.total_tokens": 5027,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 57.414,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "828e644380b042bc911572b60cb7db68",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 23563,
+    "gen_ai.usage.output_tokens": 4637,
+    "gen_ai.usage.total_tokens": 28200,
+    "briefscout.version": "v1",
+    "briefscout.sources_read": 8,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What are the current Groq free-tier rate limits?\n\n# Research Brief: Groq Free-Tier Rate Limits\n\n**Short answer:** Groq's free tier is rate-limited per model and at the organization level (not per user), and the published numbers differ across sources and changed over time. The most recent source found reports **10 requests/minute, 100 requests/day, 8,000 tokens/minute, and 200,000 tokens/day** for the main chat models (gpt-oss-120b, gpt-oss-20b, Qwen3.8-27b). Earlier sources report **30 RPM / 1,000 RPD** with the same 8,000 TPM / 200,000 TPD token caps. Because limits are organization-wide and model-specific, the authoritative current values are said to be on the account's limits page in the Groq console.\n\n## What the sources say\n\n**Most recent figures (10 RPM / 100 RPD)**\n- As of December 23, 2026, the free tier allows 10 requests/minute, 100 requests/day, 8,000 tokens/minute, and 200,000 tokens/day for chat models gpt-oss-120b, gpt-oss-20b, and Qwen3.8-27b. Speech-to-text (whisper-large-v3-turbo or whisper-large-v3) gets up to 100 requests and 2 hours of audio daily. The request caps were cut between December 12 and 16, 2026 (from 30 RPM / 1,000 RPD to 10 RPM / 100 RPD), while token caps stayed the same. Llama chat models (llama-3.3-70b-versatile, llama-3.1-8b-instant) were shut down for free and Developer-plan users on August 16, 2026. Ten models are on the Free plan, but only three are general chat models; the rest include safety classifiers, prompt-injection classifiers, text-to-speech voices, and Whisper transcription models. Limits apply to the whole organization rather than per user. For chat, 100 calls/day holds only if calls average 2,000 tokens or fewer (prompt plus reply); larger calls hit token caps first (e.g., 4,000-token calls allow about 50/day), and 429 responses return until the window resets with nothing billed. The Developer plan raises caps on the three chat models to 1,000 requests and 250,000 tokens/minute and 500,000 requests/day, and adds Batch and Flex processing plus a spend-limit setting. (https://blog.laozhang.ai/en/posts/groq-api-free-tier)\n\n**Consistent with the above (10 RPM / 100 RPD)**\n- For text models such as gpt-oss-120b and Qwen3.8 27B, listed sample limits are 10 requests/minute, 100 requests/day, 8,000 tokens/minute, and 200,000 tokens/day. The page also states that groq/compound no longer appears in the Free plan table. Upgrading to Developer gives higher limits plus Batch and Flex processing; enterprise limits are available for select workloads. Groq publishes per-token prices for 4 text models, including Qwen 3.8 27B at $0.80 in / $4.00 out per million tokens, and GPT OSS 120B at $0.33 in / $0.71 out per million tokens. (https://benchlm.ai/free-tier/groq)\n\n**Earlier figures (30 RPM / 1,000 RPD)**\n- Free plan limits are 30 requests per minute, 1,000 requests per day, and no uptime/service SLA or data privacy SLA/DPA; fine-tuning or custom model support is not included. Upgrade triggers include exceeding 1,000 API requests per day, needing an SLA for production workloads, compliance requirements mandating a data processing agreement, or high-concurrency workloads needing more than 30 simultaneous requests per minute. Hidden restrictions noted: data sent on the free tier may be used by Groq, and rate limits apply per API key. (https://costbench.com/software/llm-api-providers/groq/free-plan/)\n- For GPT-OSS 120B, GPT-OSS 20B, and Qwen3.8 27B, published limits are 30 requests/minute, 1,000 requests/day, 8,000 tokens/minute, and 200,000 tokens/day. Limits apply to the whole organization, so every API key and project shares the same bucket; cached tokens do not count toward token limits. The 8,000 tokens/minute ceiling includes both prompt and completion, so long prompts or many parallel requests can trigger a 429 before the request limit is reached; 200,000 tokens/day is roughly 150,000 English words or about 300 pages of 500 words. When a limit is exceeded, Groq returns HTTP 429 with a retry-after header in seconds; retries should use that delay, add jitter, and cap attempts, with failover to a second provider if the retry budget is exhausted. Groq's documented way to raise limits is the Developer plan, which raises base limits and unlocks Batch and Flex processing; exact organization limits are shown in the Groq console. (https://plugsky.com/articles/free-groq-api-limits)\n- Verified free-tier limits are 30 requests per minute (RPM) and 14,400 requests per day (RPD), with token limits set per model ranging from 1.2K to 15K TPM; daily quotas reset at UTC midnight and limits apply at the organization level. Specific models have different quotas: GPT-OSS 120B, GPT-OSS 20B, and Qwen3.8 27B each list 30 RPM, 1,000 requests/day, 8K TPM, and 200K tokens/day, while some canopylabs models are limited to 10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD. Groq's free endpoints include Llama 3.3 70B, Llama 3.1 8B, and Qwen 2.5 models, and all endpoints are fully OpenAI-compatible for drop-in replacement of OpenAI SDK clients. Exceeding a limit returns HTTP 429 Too Many Requests with a retry-after header, and cached tokens do not count toward rate limits. (https://opengpuradar.com/providers/groq)\n- Groq's tiers are free (rate-limited to 30 requests per minute, 6,000 tokens per minute, and 14,400 requests per day), Developer (credit card, zero minimum spend, up to 10x free tier rate limits and a 25% discount), and Enterprise (custom limits, SLAs, dedicated support, volume pricing). (https://www.cloudzero.com/blog/groq-pricing/)\n- The free tier provides API access without a credit card, with about 30 requests per minute and 500,000 tokens daily on entry-level text models, but no batch API or Flex processing; those unlock on the Developer plan. (https://www.layer3labs.io/guides/groq-pricing)\n\n## General mechanics (consistent across sources)\n- Rate limits regulate how frequently users and applications can access the API within specified timeframes to ensure service stability, fair access, and protection against misuse. Limits are measured in RPM, RPD, TPM, TPD, ASH, ASD, ITPM, and OTPM; cached tokens do not count toward rate limits, and limits apply at the organization level rather than per individual user. Some organizations have separate per-minute input token (ITPM) and output token (OTPM) limits in addition to the combined TPM limit; if no breakdown appears, the organization has a single combined TPM cap. (https://console.groq.com/docs/rate-limits)\n- The page provides a high-level summary of Free and Developer plan limits by model, with a note that exact current limits can be viewed on the account's limits page and that higher limits are available for select workloads and enterprise use cases. When rate limits are exceeded, the API returns a 429 Too Many Requests HTTP status code; the `retry-after` header is only set when a 429 is returned, while other rate limit headers are always included. (https://console.groq.com/docs/rate-limits)\n- Groq offers a forever free plan with no time limit, alongside Developer (usage-based, from $0.03 per 1M tokens) and Enterprise tiers; custom pricing is available on request. The free plan includes a free API key, pay-as-you-go access, and self-serve models such as GPT OSS, Qwen, and Whisper, but is rate-limited. (https://costbench.com/software/llm-api-providers/groq/free-plan/)\n\n## Caveats\n- The sources conflict on the request-rate numbers (10 vs. 30 RPM; 100 vs. 1,000 vs. 14,400 RPD) and on daily token caps (200,000 vs. 500,000), and they differ on whether limits are described as per API key or per organization. The most recent dated source (December 23, 2026) reports the 10 RPM / 100 RPD figures and notes a December 12–16, 2026 reduction from 30 RPM / 1,000 RPD, which is consistent with the other sources describing 30 RPM / 1,000 RPD as the prior configuration.\n- One source (https://www.layer3labs.io/guides/groq-pricing) gives a different daily token figure (~500,000 tokens daily on entry-level text models) that does not match the 200,000 TPD reported elsewhere; this discrepancy is unresolved in the notes.\n- A web search for additional current data failed (RuntimeError: web search failed; DDGSException; lite-ddg returned no results), so no further verification was possible.\n- The Groq official rate-limits page (https://console.groq.com/docs/rate-limits) is described as providing only a high-level summary and directing users to the account's limits page for exact current values; the notes do not contain the specific numbers from that page itself.\n\n**Bottom line:** Treat the free tier as roughly 10 requests/minute and 100 requests/day with 8,000 tokens/minute and 200,000 tokens/day for the main chat models per the latest source, but confirm the exact current values on the Groq console's limits page, since limits are organization-wide, model-specific, and have been reduced recently.\n\n## Sources\n- [Rate Limits - Groq](https://console.groq.com/docs/rate-limits)\n- [Is Groq Free? Free Tier Limits & Upgrade Triggers (2026)](https://costbench.com/software/llm-api-providers/groq/free-plan/)\n- [Groq Free Tier Limits 2026: RPM, RPD and Daily Tokens](https://plugsky.com/articles/free-groq-api-limits)\n- [Groq Pricing In 2026: Every Model, Tier, And Cost Compared](https://www.cloudzero.com/blog/groq-pricing/)\n- [Groq Free Tier Rate Limits (2026): 30 RPM & Daily Quotas](https://opengpuradar.com/providers/groq)\n- [Groq Subscription: No Flat Fee, Pay-Per-Token From $0.05/1M](https://www.layer3labs.io/guides/groq-pricing)\n- [Groq Free Tier Rate Limits and Models (2026): 100 Requests a ...](https://blog.laozhang.ai/en/posts/groq-api-free-tier)\n- [Groq Free Tier: Rate Limits per Model and the Developer Plan](https://benchlm.ai/free-tier/groq)\n",
+ "stats": {
+  "chat_calls": 10,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 23563,
+  "output_tokens": 4637,
+  "total_tokens": 28200,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 1,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 13.709,
+  "sources_read": 8,
+  "sources_total": 8,
+  "wall_seconds": 57.476
+ }
+}

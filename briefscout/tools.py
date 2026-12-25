@@ -30,36 +30,74 @@ class FetchError(RuntimeError):
         self.reason = reason
 
 
+def _lite_ddg_search(query: str, max_results: int) -> list[dict]:
+    """DuckDuckGo Lite HTML (no key). Fallback when ddgs backends
+    fail: observed 2026-12-25 ddgs auto/duckduckgo/yahoo erroring
+    while Lite answered with real result URLs in uddg params."""
+    url = "https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote_plus(query)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        page = resp.read(1_000_000).decode("utf-8", "replace")
+    results, seen = [], set()
+    pattern = re.compile(
+        r"href=['\"](//duckduckgo\.com/l/\?uddg=([^&'\"]+)[^'\"]*)['\"]"
+        r"[^>]*class='result-link'>(.*?)</a>", re.S)
+    for match in pattern.finditer(page):
+        href = urllib.parse.unquote(match.group(2))
+        if not href.startswith("http") or href in seen:
+            continue
+        seen.add(href)
+        tail = page[match.end():match.end() + 800]
+        snippet_match = re.search(
+            r"class='result-snippet'[^>]*>(.*?)</td>", tail, re.S)
+        snippet = ""
+        if snippet_match:
+            snippet = re.sub(r"\s+", " ", html_lib.unescape(
+                re.sub(r"<[^>]+>", " ", snippet_match.group(1)))).strip()
+        title = re.sub(r"\s+", " ", html_lib.unescape(
+            re.sub(r"<[^>]+>", " ", match.group(3)))).strip()
+        results.append({"title": title, "url": href, "snippet": snippet})
+        if len(results) >= max_results:
+            break
+    return results
+
+
 def web_search(query: str, max_results: int = 5) -> list[dict]:
-    """DuckDuckGo search via ddgs (no key). Returns [{title, url, snippet}]."""
+    """Web search, no key: ddgs first, DuckDuckGo Lite fallback.
+    Returns [{title, url, snippet}]. Never fakes results."""
     query = (query or "").strip()
     if not query:
         raise ValueError("search query must be non-empty")
     max_results = max(1, min(int(max_results), 20))
     if os.environ.get("BRIEFSCOUT_OFFLINE") == "1":
         return _mock_search(query, max_results)
+    errors = []
     try:
         from ddgs import DDGS
-    except ImportError as exc:
-        # Never silently fake search results in a real run: mock hits
-        # would be summarized and cited as if they were real sources.
-        raise RuntimeError(
-            "ddgs is not installed; install requirements.txt or set "
-            "BRIEFSCOUT_OFFLINE=1 for the offline demo"
-        ) from exc
-    results = []
-    with DDGS() as ddgs:
-        for hit in ddgs.text(query, max_results=max_results):
-            if not isinstance(hit, dict):
-                continue
-            results.append(
-                {
-                    "title": hit.get("title", ""),
-                    "url": hit.get("href", ""),
-                    "snippet": hit.get("body", ""),
-                }
-            )
-    return results
+
+        results = []
+        with DDGS() as ddgs:
+            for hit in ddgs.text(query, max_results=max_results):
+                if not isinstance(hit, dict):
+                    continue
+                href = hit.get("href", "")
+                if href.startswith("http"):
+                    results.append({"title": hit.get("title", ""),
+                                    "url": href,
+                                    "snippet": hit.get("body", "")})
+        if results:
+            return results
+        errors.append("ddgs returned no usable results")
+    except Exception as exc:  # backend/DNS/rate failures -> fallback
+        errors.append(f"ddgs: {type(exc).__name__}")
+    try:
+        results = _lite_ddg_search(query, max_results)
+        if results:
+            return results
+        errors.append("lite-ddg returned no results")
+    except Exception as exc:
+        errors.append(f"lite-ddg: {type(exc).__name__}")
+    raise RuntimeError("web search failed (" + "; ".join(errors) + ")")
 
 
 def _mock_search(query: str, max_results: int) -> list[dict]:
@@ -158,7 +196,9 @@ def naive_text(html: str) -> str:
 
 
 def main_text(html: str) -> str:
-    """v2 extraction: trafilatura if present, else drop chrome-ish blocks."""
+    """v2 extraction: drop chrome-ish blocks, then trafilatura if present."""
+    html = re.sub(
+        r"(?is)<(nav|header|footer|aside)[^>]*>.*?</\1>", " ", html)
     try:
         import trafilatura
 

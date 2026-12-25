@@ -2,7 +2,7 @@
 """BriefScout CLI.
 
   python3 main.py --demo                 offline smoke test (mock model)
-  python3 main.py "your question"        real run (needs GROQ_API_KEY)
+  python3 main.py "your question"        real run (needs BRIEFSCOUT_API_KEY)
   python3 main.py --version v1 "..."     naive baseline for trace comparison
 """
 
@@ -46,6 +46,7 @@ def main() -> int:
 
     load_dotenv()
     if args.demo:
+        os.environ.pop("BRIEFSCOUT_API_KEY", None)
         os.environ.pop("GROQ_API_KEY", None)
         os.environ.pop("SENTRY_DSN", None)
         os.environ["BRIEFSCOUT_OFFLINE"] = "1"
@@ -59,7 +60,7 @@ def main() -> int:
 
     agent = BriefScout(version=args.version)
     if not agent.llm.live:
-        print("[mock mode: no GROQ_API_KEY, model replies are placeholders]",
+        print("[mock mode: no BRIEFSCOUT_API_KEY, replies are placeholders]",
               file=sys.stderr)
     if not agent.tracer.enabled:
         print(f"[tracing local only: {agent.tracer.disabled_reason}]",

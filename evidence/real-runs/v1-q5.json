@@ -1,0 +1,433 @@
+{
+ "id": "v1-q5",
+ "version": "v1",
+ "question": "What is the status of WebGPU support in Firefox?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "55ca975363334113bd31b277e9ba0de5",
+ "started_utc": "2026-12-25T06:27:53.364449+00:00",
+ "wall_seconds": 49.172,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.firefox.com/en-US/firefox/147.0/releasenotes/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://enablegpu.com/guides/firefox/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.firefox.com/en-US/firefox/160.0/releasenotes/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://caniuse.com/webgpu",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://webgpucheck.com/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://webo360solutions.com/blog/webgpu-browser-support/",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.351,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 79,
+    "gen_ai.usage.output_tokens": 21,
+    "gen_ai.usage.total_tokens": 100,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 3.064,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 29
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.647,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 33
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.261,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 55965,
+    "source.host": "github.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.508,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3444,
+    "gen_ai.usage.output_tokens": 384,
+    "gen_ai.usage.total_tokens": 3828,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 55965,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "github.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.608,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 10534,
+    "source.host": "www.firefox.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.658,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2357,
+    "gen_ai.usage.output_tokens": 236,
+    "gen_ai.usage.total_tokens": 2593,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 10534,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.firefox.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.88,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 2033,
+    "source.host": "enablegpu.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.43,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 496,
+    "gen_ai.usage.output_tokens": 200,
+    "gen_ai.usage.total_tokens": 696,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 2033,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "enablegpu.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.652,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 8946,
+    "source.host": "www.firefox.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.368,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2119,
+    "gen_ai.usage.output_tokens": 320,
+    "gen_ai.usage.total_tokens": 2439,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 8946,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.firefox.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.765,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 2633,
+    "source.host": "caniuse.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.842,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 914,
+    "gen_ai.usage.output_tokens": 174,
+    "gen_ai.usage.total_tokens": 1088,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 2633,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "caniuse.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.744,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 16873,
+    "source.host": "www.mozilla.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.521,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3634,
+    "gen_ai.usage.output_tokens": 311,
+    "gen_ai.usage.total_tokens": 3945,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 16873,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www.mozilla.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.533,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 14666,
+    "source.host": "webgpucheck.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.92,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2502,
+    "gen_ai.usage.output_tokens": 235,
+    "gen_ai.usage.total_tokens": 2737,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 14666,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "webgpucheck.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.786,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "off",
+    "briefscout.page_chars": 38899,
+    "source.host": "webo360solutions.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.021,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2539,
+    "gen_ai.usage.output_tokens": 250,
+    "gen_ai.usage.total_tokens": 2789,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v1",
+    "briefscout.page_chars": 38899,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "webo360solutions.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.538,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2474,
+    "gen_ai.usage.output_tokens": 769,
+    "gen_ai.usage.total_tokens": 3243,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v1"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 49.101,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "55ca975363334113bd31b277e9ba0de5",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 20558,
+    "gen_ai.usage.output_tokens": 2900,
+    "gen_ai.usage.total_tokens": 23458,
+    "briefscout.version": "v1",
+    "briefscout.sources_read": 8,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What is the status of WebGPU support in Firefox?\n\n**Research brief: WebGPU support in Firefox**\n\n**Status summary**\n- Firefox supports WebGPU on desktop, but availability depends on platform and release channel. It is enabled by default in Nightly, but not in Stable/Beta (per the gpuweb implementation-status page).\n- Stable-channel support: WebGPU shipped in Firefox 141 on Windows; on Apple Silicon Macs it shipped in 145 on macOS 26+ and in 147 on other supported macOS versions (enablegpu.com). The gpuweb table likewise lists Firefox as supported on Windows, Mac (Apple Silicon), Mac (other), and Linux, with versions such as 141, 145 on macOS 26+, and 147 on all macOS versions.\n- Linux: Mozilla expected Linux shipping in 2026 (gpuweb wiki); enablegpu advises checking the exact channel against the current implementation table, and notes that Nightly availability does not imply stable support.\n- Android: work was expected in 2026, and Android support depends on channel and GPU; a desktop preference should not be assumed to work on a phone (gpuweb wiki; enablegpu.com).\n- Implementation is based on the wgpu Rust project (gpuweb wiki).\n\n**Release-note corroboration**\n- Firefox 147.0 (released January 13, 2026) lists “WebGPU support on Apple Silicon macOS devices” among new features (Firefox 147 release notes).\n- Later release notes (e.g., Firefox 160.0, released November 10, 2026) do not list WebGPU as a new feature; they mention other web-platform and graphics changes (e.g., WebGL content on macOS using Apple’s Metal API) (Firefox 160 release notes).\n\n**Practical notes**\n- In `about:config`, `dom.webgpu.enabled` being true permits the feature where implemented but cannot make an incompatible adapter work; for development on a supported channel, toggle the existing preference and restart, use the reset arrow to restore its default, and do not create missing preferences (enablegpu.com).\n- Check `about:support` under Graphics for the adapter and decision log; webgpucheck.com also offers diagnostic tests for adapter queries, device instantiation, WGSL compilation, compute pipelines, and offscreen rendering (enablegpu.com; webgpucheck.com).\n\n**Caveats from compatibility data**\n- Can I use lists Firefox as “disabled by default” through versions 162–165, which conflicts with the other sources’ framing of stable support from 141/147 onward; this may reflect channel/version-specific defaults or table scope and should be checked against the current implementation table (caniuse.com).\n- Third-party summaries give conservative production targeting at Firefox 147+ on Windows, with Linux/Android coverage more fragmented (webo360solutions.com).\n- WebGPU is a W3C standard for direct, secure GPU access using WGSL, mapping to native APIs such as Vulkan, Metal, and DirectX 12 (webgpucheck.com).\n\n**Sources**\n- https://github.com/gpuweb/gpuweb/wiki/Implementation-Status\n- https://www.firefox.com/en-US/firefox/147.0/releasenotes/\n- https://enablegpu.com/guides/firefox/\n- https://www.firefox.com/en-US/firefox/160.0/releasenotes/\n- https://caniuse.com/webgpu\n- https://webgpucheck.com/\n- https://webo360solutions.com/blog/webgpu-browser-support/\n\n## Sources\n- [Implementation Status · gpuweb/gpuweb Wiki · GitHub](https://github.com/gpuweb/gpuweb/wiki/Implementation-Status)\n- [Firefox 147.0, See All New Features, Updates and Fixes](https://www.firefox.com/en-US/firefox/147.0/releasenotes/)\n- [Enable WebGPU in Firefox](https://enablegpu.com/guides/firefox/)\n- [Firefox Release Notes](https://www.firefox.com/en-US/firefox/160.0/releasenotes/)\n- [WebGPU | Can I use... Support tables for HTML5, CSS3, etc](https://caniuse.com/webgpu)\n- [Security Vulnerabilities fixed in Firefox 161 — Mozilla](https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/)\n- [WebGPU Check — Browser Compatibility, Hardware Limits ...](https://webgpucheck.com/)\n- [WebGPU Browser Support in 2026 | Complete Compatibility Guide](https://webo360solutions.com/blog/webgpu-browser-support/)\n",
+ "stats": {
+  "chat_calls": 10,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 20558,
+  "output_tokens": 2900,
+  "total_tokens": 23458,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 2,
+  "search_errors": 0,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 14.229,
+  "sources_read": 8,
+  "sources_total": 8,
+  "wall_seconds": 49.172
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "id": "v2-q8",
+ "version": "v2",
+ "question": "What is new in SQLite 3.47?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "f975f98b45794f5ba3cebef0dae98b59",
+ "started_utc": "2026-12-25T06:36:27.141366+00:00",
+ "wall_seconds": 29.839,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://sqlite.org/releaselog/3_47_0.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www3.sqlite.org/releaselog/3_47_1.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www2.sqlite.org/draft/releaselog/3_47_0.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.itflashcards.com/cheatsheets/sqlite/3.47/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://sqlite.org/releaselog/3_47_2.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://sqlite.org/releaselog/3_47_1.html",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://sqlite.org/changes.html",
+   "status": "read",
+   "error": ""
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.721,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 79,
+    "gen_ai.usage.output_tokens": 24,
+    "gen_ai.usage.total_tokens": 103,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 5.911,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 25
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 6.251,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 32
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.962,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 5141,
+    "source.host": "www3.sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.963,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 4497,
+    "source.host": "www2.sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.154,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 4510,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.295,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 967,
+    "source.host": "www.itflashcards.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.546,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 5729,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 5.11,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1383,
+    "gen_ai.usage.output_tokens": 246,
+    "gen_ai.usage.total_tokens": 1629,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 5141,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www3.sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 5.236,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1197,
+    "gen_ai.usage.output_tokens": 221,
+    "gen_ai.usage.total_tokens": 1418,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 4497,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "www2.sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.418,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 5141,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.869,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 297,
+    "gen_ai.usage.output_tokens": 167,
+    "gen_ai.usage.total_tokens": 464,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 967,
+    "briefscout.model_queue_seconds": 4.903,
+    "source.host": "www.itflashcards.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.226,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1199,
+    "gen_ai.usage.output_tokens": 204,
+    "gen_ai.usage.total_tokens": 1403,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 4510,
+    "briefscout.model_queue_seconds": 4.92,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.312,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 347793,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.851,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1383,
+    "gen_ai.usage.output_tokens": 250,
+    "gen_ai.usage.total_tokens": 1633,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 5141,
+    "briefscout.model_queue_seconds": 0.809,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.192,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1592,
+    "gen_ai.usage.output_tokens": 312,
+    "gen_ai.usage.total_tokens": 1904,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 5729,
+    "briefscout.model_queue_seconds": 6.519,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.723,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3767,
+    "gen_ai.usage.output_tokens": 249,
+    "gen_ai.usage.total_tokens": 4016,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 347793,
+    "briefscout.model_queue_seconds": 1.639,
+    "source.host": "sqlite.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.976,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2033,
+    "gen_ai.usage.output_tokens": 706,
+    "gen_ai.usage.total_tokens": 2739,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 29.737,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "f975f98b45794f5ba3cebef0dae98b59",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 12930,
+    "gen_ai.usage.output_tokens": 2379,
+    "gen_ai.usage.total_tokens": 15309,
+    "briefscout.version": "v2",
+    "briefscout.sources_read": 7,
+    "briefscout.sources_total": 7
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: What is new in SQLite 3.47?\n\n**Research brief: What’s new in SQLite 3.47?**\n\nSQLite 3.47.0 was released on **2024-10-21** (https://sqlite.org/releaselog/3_47_0.html). It included:\n\n- **SQL language / core changes**\n  - Arbitrary expressions allowed in the second argument to `RAISE`.\n  - Right-to-left array access with the `->>` operator when the right-hand side is negative.\n  - Fix for rollback of hot journal files in the unix-dotfile VFS.\n\n- **FTS5**\n  - FTS5 tables can now be dropped even with an unregistered or unavailable custom tokenizer.\n  - New `fts5_tokenizer_v2` API with a `locale=1` option and a `contentless_unindexed=1` option.\n\n- **Performance optimizations**\n  - Subquery reuse for `IN` operators.\n  - Bloom filters for `IN` subqueries.\n  - Avoiding repeated function calls in `GROUP BY` queries.\n  - A new “order-by-subquery” optimization.\n\n- **CLI / tooling**\n  - Experimental `sqlite3_rsync` program.\n  - New `median()` and `percentile()` functions (the 3.47.0 release log also lists `percentile_cont()` and `percentile_disc()`).\n  - A `.www` dot-command.\n  - `sqlite3_analyzer` statistics for `WITHOUT ROWID` tables.\n  - `sqlite_dbpage` INSERT can now change the database file size.\n\nThe `sqlite3_rsync` utility is described as copying a live database to another machine over SSH by sending only changed pages; example usage includes `sqlite3_rsync app.db backup-host:/backups/app.db`, with `-v` showing progress and reverse use for restore (https://www.itflashcards.com/cheatsheets/sqlite/3.47/).\n\n**Follow-up releases in the 3.47 series**\n- **3.47.1** (2024-11-25) included the same core/FTS5/performance/CLI features, plus fixes such as `DESTDIR` handling in makefiles, `SQLITE_IOCAP_SUBPAGE_READ` in the VFS, Windows line endings in `sqlite3_rsync.exe`, and correction of incorrect answers to certain obscure `IN` queries caused by 3.47.0 optimizations; it also fixed `group_concat()` to return an empty string for a single empty-string input (https://sqlite.org/releaselog/3_47_1.html).\n- **3.47.2** (2024-12-07) fixed a text-to-floating-point conversion bug on x64 and i386 hardware that could incorrectly convert some numeric text values whose first 16 significant digits are `1844674407370955`; the problem was introduced in 3.47.0 (https://sqlite.org/releaselog/3_47_2.html).\n\nNote: A draft copy of the 3.47.0 release log (https://www2.sqlite.org/draft/releaselog/3_47_0.html) is consistent with the official 3.47.0 log on the points above.\n\n## Sources\n- [SQLite Release 3.47.0 On 2024-10-21](https://sqlite.org/releaselog/3_47_0.html)\n- [SQLite Release 3.47.1 On 2024-11-25](https://www3.sqlite.org/releaselog/3_47_1.html)\n- [SQLite Release 3.47.0 On 2024-10-21](https://www2.sqlite.org/draft/releaselog/3_47_0.html)\n- [SQLite 3.47 Features Cheat Sheet | IT Flashcards](https://www.itflashcards.com/cheatsheets/sqlite/3.47/)\n- [SQLite Release 3.47.2 On 2024-12-07](https://sqlite.org/releaselog/3_47_2.html)\n- [SQLite Release 3.47.1 On 2024-11-25](https://sqlite.org/releaselog/3_47_1.html)\n- [Release History Of SQLite](https://sqlite.org/changes.html)\n",
+ "stats": {
+  "chat_calls": 9,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 12930,
+  "output_tokens": 2379,
+  "total_tokens": 15309,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 2,
+  "search_errors": 0,
+  "fetch_calls": 7,
+  "fetch_failed_or_empty": 0,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 14.65,
+  "sources_read": 7,
+  "sources_total": 7,
+  "wall_seconds": 29.839
+ }
+}

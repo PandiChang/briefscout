@@ -1,0 +1,403 @@
+{
+ "id": "v2-q4",
+ "version": "v2",
+ "question": "How do DuckDuckGo HTML search results differ from Bing results?",
+ "kind": "compare",
+ "real": true,
+ "mock": false,
+ "provider": "kilo",
+ "model": "upstage/solar-mini-4-5-free",
+ "tracing_enabled": true,
+ "tracing_disabled_reason": "",
+ "conversation_id": "6f4fae9034754977b31c719b7f328738",
+ "started_utc": "2026-12-25T06:33:36.121521+00:00",
+ "wall_seconds": 37.762,
+ "error": "",
+ "sources": [
+  {
+   "url": "https://bestscraperapi.com/guides/how-to-scrape-duckduckgo",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://factually.co/fact-checks/technology/duckduckgo-results-personalization-vs-google-bing-b5d6b8",
+   "status": "unread",
+   "error": "HTTP 403"
+  },
+  {
+   "url": "https://brightdata.com/blog/web-data/how-to-scrape-duckduckgo",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://lite.duckduckgo.com/lite/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://www.browseract.com/blog/scrape-duckduckgo-serp-data",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://slashdot.org/software/comparison/Bing-vs-DuckDuckGo/",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://groundsocial.dev/tutorials/duckduckgo",
+   "status": "read",
+   "error": ""
+  },
+  {
+   "url": "https://factually.co/fact-checks/technology/duckduckgo-results-sources-bing-vs-independent-crawls-vertical-partners-60058e",
+   "status": "unread",
+   "error": "HTTP 403"
+  }
+ ],
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.708,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 81,
+    "gen_ai.usage.output_tokens": 37,
+    "gen_ai.usage.total_tokens": 118,
+    "briefscout.step": "plan_queries",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 3.871,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 58,
+    "error.type": "RuntimeError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 9.847,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 51
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool web_search",
+   "seconds": 10.639,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "web_search",
+    "briefscout.query_chars": 53
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.414,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 10,
+    "source.host": "lite.duckduckgo.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.519,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "source.host": "factually.co",
+    "error.type": "FetchError"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.685,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 13737,
+    "source.host": "bestscraperapi.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 2.593,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 30580,
+    "source.host": "brightdata.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.485,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 91,
+    "gen_ai.usage.output_tokens": 45,
+    "gen_ai.usage.total_tokens": 136,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 10,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "lite.duckduckgo.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.828,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 5252,
+    "source.host": "slashdot.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.232,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 3054,
+    "gen_ai.usage.output_tokens": 338,
+    "gen_ai.usage.total_tokens": 3392,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 13737,
+    "briefscout.model_queue_seconds": 0.0,
+    "source.host": "bestscraperapi.com"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 1.723,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 498,
+    "source.host": "groundsocial.dev"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 4.845,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "briefscout.page_chars": 19613,
+    "source.host": "www.browseract.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.463,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2935,
+    "gen_ai.usage.output_tokens": 302,
+    "gen_ai.usage.total_tokens": 3237,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 30580,
+    "briefscout.model_queue_seconds": 0.307,
+    "source.host": "brightdata.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.808,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1150,
+    "gen_ai.usage.output_tokens": 258,
+    "gen_ai.usage.total_tokens": 1408,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 5252,
+    "briefscout.model_queue_seconds": 0.569,
+    "source.host": "slashdot.org"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 1.424,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 212,
+    "gen_ai.usage.output_tokens": 109,
+    "gen_ai.usage.total_tokens": 321,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 498,
+    "briefscout.model_queue_seconds": 0.741,
+    "source.host": "groundsocial.dev"
+   }
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "name": "execute_tool fetch_page",
+   "seconds": 3.143,
+   "status": "error",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.tool.name": "fetch_page",
+    "briefscout.cache": "miss",
+    "source.host": "factually.co",
+    "error.type": "FetchError"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 2.035,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 2699,
+    "gen_ai.usage.output_tokens": 308,
+    "gen_ai.usage.total_tokens": 3007,
+    "briefscout.step": "summarize_page",
+    "briefscout.version": "v2",
+    "briefscout.page_chars": 19613,
+    "briefscout.model_queue_seconds": 0.877,
+    "source.host": "www.browseract.com"
+   }
+  },
+  {
+   "op": "gen_ai.chat",
+   "name": "chat upstage/solar-mini-4-5-free",
+   "seconds": 3.858,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": 1804,
+    "gen_ai.usage.output_tokens": 1275,
+    "gen_ai.usage.total_tokens": 3079,
+    "briefscout.step": "synthesize",
+    "briefscout.version": "v2"
+   }
+  },
+  {
+   "op": "gen_ai.invoke_agent",
+   "name": "invoke_agent briefscout-research",
+   "seconds": 37.688,
+   "status": "ok",
+   "attrs": {
+    "gen_ai.conversation.id": "6f4fae9034754977b31c719b7f328738",
+    "gen_ai.provider.name": "kilo",
+    "gen_ai.request.model": "upstage/solar-mini-4-5-free",
+    "gen_ai.usage.input_tokens": 12026,
+    "gen_ai.usage.output_tokens": 2672,
+    "gen_ai.usage.total_tokens": 14698,
+    "briefscout.version": "v2",
+    "briefscout.sources_read": 6,
+    "briefscout.sources_total": 8
+   }
+  }
+ ],
+ "brief_markdown": "# Brief: How do DuckDuckGo HTML search results differ from Bing results?\n\n**Research brief: DuckDuckGo HTML results vs. Bing results**\n\n**Bottom line:** The notes do not contain a direct, side-by-side comparison of DuckDuckGo HTML search results and Bing results. What they do show is that DuckDuckGo’s HTML endpoint is a Bing-derived result page with DuckDuckGo filtering, and that its HTML is structured differently from a generic Bing SERP. Claims about Bing’s specific result markup, ranking, or result-count behavior are not supported by the provided notes.\n\n**What the notes say about DuckDuckGo HTML results**\n- DuckDuckGo has no official search API; the community endpoint `html.duckduckgo.com/html/` exists but throttles aggressively. In one reported test on 2026-06-12, a plain `requests` + BeautifulSoup scraper got HTTP 200 on the first request from a clean IP, but every subsequent request returned HTTP 202 with a JavaScript `anomaly.js` challenge and zero parseable results; six retries did not help. ([bestscraperapi](https://bestscraperapi.com/guides/how-to-scrape-duckduckgo))\n- DuckDuckGo pulls results from Bing, so scraping organic links, titles, and snippets reads “a Bing-derived ranking with DuckDuckGo filtering, not a unique index.” The DuckDuckGo HTML page also has no result-count number and no stable pagination cursor in plain HTML. ([bestscraperapi](https://bestscraperapi.com/guides/how-to-scrape-duckduckgo))\n- The DuckDuckGo HTML page exposes result title (`a.result__a`), URL (`a.result__a[href]`, sometimes wrapped in a `duckduckgo.com/l/?uddg=` redirect that must be decoded), snippet (`a.result__snippet`), display URL (`.result__url`), result block (`div.result__body`), related searches (`.related-searches`), ad results (`.result--ad`), and Instant Answer (`.zci`). ([bestscraperapi](https://bestscraperapi.com/guides/how-to-scrape-duckduckgo))\n- A static DuckDuckGo HTML endpoint can be scraped with an HTTP client plus HTML parser; the dynamic version requires JavaScript/browser automation. A custom scraper example uses a browser-like GET request with a real-world User-Agent to avoid 403 errors, parses with BeautifulSoup, and selects results with `#links .result`. ([brightdata](https://brightdata.com/blog/web-data/how-to-scrape-duckduckgo))\n- DuckDuckGo also has a JavaScript-driven main search page and a simpler server-rendered HTML endpoint; in a controlled check on 2026-09-18, both paths produced a challenge signal from the same network environment. Static HTML parsing is cheap but not dependable; it requires decoding redirect links, detecting challenge content before parsing, treating unexpected empty results as an error, and accounting for engineering time such as parser fixes, logging, scheduling, retries, and validation. ([browseract](https://www.browseract.com/blog/scrape-duckduckgo-serp-data))\n- DDGS is described as an open-source metasearch library with a DuckDuckGo backend, not an official DuckDuckGo organic-results API; its backend behavior can change, so versions and backend names should be pinned/persisted and upgrades tested. ([browseract](https://www.browseract.com/blog/scrape-duckduckgo-serp-data))\n\n**What the notes say about Bing**\n- Bing is branded as Microsoft Bing and is integrated into Microsoft ecosystem features such as InPrivate searches in Microsoft Edge, Windows taskbar searches, Microsoft 365, and Microsoft Flight Simulator; it also expanded “Give with Bing,” which lets users contribute to their community by searching. ([slashdot](https://slashdot.org/software/comparison/Bing-vs-DuckDuckGo/))\n- Bing is rated 3.2/5 in that comparison, while DuckDuckGo is rated 3.6/5. Both are listed as free with no free trial and free versions available; both are web-based and offer iPhone, iPad, and Android apps, but not on-premises deployment or Windows, Mac, Linux, or Chromebook apps. Both have API access listed as Yes, online support available, and training docs plus live online training, but no webinars or in-person training. Bing is provided by Microsoft (founded 1975, United States); DuckDuckGo is provided by DuckDuckGo (founded 2008, United States). ([slashdot](https://slashdot.org/software/comparison/Bing-vs-DuckDuckGo/))\n\n**What the notes do not establish**\n- The notes do not provide a direct comparison of Bing’s HTML result markup, result-count display, pagination, ranking signals, or filtering behavior against DuckDuckGo HTML results. The statement that DuckDuckGo uses Bing-derived results is a sourcing/ranking relationship, not a description of how Bing’s own results page is structured or presented.\n- Two fact-check sources on DuckDuckGo results personalization and DuckDuckGo results sources were unreadable (HTTP 403), so they could not be used. ([factually: personalization](https://factually.co/fact-checks/technology/duckduckgo-results-personalization-vs-google-bing-b5d6b8); [factually: sources](https://factually.co/fact-checks/technology/duckduckgo-results-sources-bing-vs-independent-crawls-vertical-partners-60058e))\n- A separate search attempt for the exact comparison failed with a DDGS exception/no results, so it is not a usable source here.\n\n**Practical implication from the notes:** If the question is about scraping or programmatically comparing the two, DuckDuckGo HTML results are a Bing-derived, DuckDuckGo-filtered SERP with a distinct HTML selector structure and frequent challenge/throttling behavior; the notes do not support claims about Bing’s equivalent HTML structure or result presentation. ([bestscraperapi](https://bestscraperapi.com/guides/how-to-scrape-duckduckgo))\n\n## Sources\n- [How to Scrape DuckDuckGo Organic Results (2026)](https://bestscraperapi.com/guides/how-to-scrape-duckduckgo)\n- https://factually.co/fact-checks/technology/duckduckgo-results-personalization-vs-google-bing-b5d6b8 — could not be read (HTTP 403)\n- [How to Scrape DuckDuckGo SERP Data: 4 Proven Methods](https://brightdata.com/blog/web-data/how-to-scrape-duckduckgo)\n- [DuckDuckGo Lite: Fast, Lightweight Private Search](https://lite.duckduckgo.com/lite/)\n- [How to Scrape DuckDuckGo SERP Data: 4 Effective Approaches](https://www.browseract.com/blog/scrape-duckduckgo-serp-data)\n- [Compare Bing vs. DuckDuckGo in 2026 - Slashdot](https://slashdot.org/software/comparison/Bing-vs-DuckDuckGo/)\n- [DuckDuckGo scraping tutorials · Groundsocial](https://groundsocial.dev/tutorials/duckduckgo)\n- https://factually.co/fact-checks/technology/duckduckgo-results-sources-bing-vs-independent-crawls-vertical-partners-60058e — could not be read (HTTP 403)\n",
+ "stats": {
+  "chat_calls": 8,
+  "chat_errors": 0,
+  "steps": [
+   "plan_queries",
+   "summarize_page",
+   "synthesize"
+  ],
+  "input_tokens": 12026,
+  "output_tokens": 2672,
+  "total_tokens": 14698,
+  "usage_missing_spans": 0,
+  "response_models": [
+   "upstage/solar-mini-4-5-free"
+  ],
+  "search_calls": 3,
+  "search_errors": 1,
+  "fetch_calls": 8,
+  "fetch_failed_or_empty": 2,
+  "cache_hits": 0,
+  "fetch_span_seconds_sum": 18.75,
+  "sources_read": 6,
+  "sources_total": 8,
+  "wall_seconds": 37.762
+ }
+}
