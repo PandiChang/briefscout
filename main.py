@@ -49,6 +49,7 @@ def main() -> int:
         os.environ.pop("BRIEFSCOUT_API_KEY", None)
         os.environ.pop("GROQ_API_KEY", None)
         os.environ.pop("SENTRY_DSN", None)
+        os.environ.pop("BRIEFSCOUT_RECORD_MESSAGES", None)
         os.environ["BRIEFSCOUT_OFFLINE"] = "1"
         question = args.question or "What is Sentry Agent Tracing?"
     elif args.question:
@@ -60,7 +61,7 @@ def main() -> int:
 
     agent = BriefScout(version=args.version)
     if not agent.llm.live:
-        print("[mock mode: no BRIEFSCOUT_API_KEY, replies are placeholders]",
+        print("[mock mode: offline or no live model configured, replies are placeholders]",
               file=sys.stderr)
     if not agent.tracer.enabled:
         print(f"[tracing local only: {agent.tracer.disabled_reason}]",

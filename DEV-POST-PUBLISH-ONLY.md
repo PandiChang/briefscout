@@ -1,5 +1,5 @@
 ---
-title: "BriefScout: the research agent that used to cite pages it never read — and the traces that caught it"
+title: "BriefScout: the research agent whose traces showed which sources it never actually read"
 published: false
 tags: devchallenge, sentrychallenge
 ---
@@ -20,7 +20,8 @@ which is exactly what tracing is for.
 
 The rule the whole design hangs on: a claim is only as good as a page that
 was actually read. Unread sources are flagged with their reason and
-excluded from the source list (both versions share this, and the
+never cited as sources — they are listed separately as unread,
+with the reason (both versions share this, and the
 summary-notes design below). If no source could be read, synthesis is
 skipped entirely rather than letting the model write a brief from nothing.
 
@@ -153,7 +154,7 @@ before/after claim.
 
 - Fetch errors surface on the tool span with their reason, with bounded
   retry and backoff; a source that still fails is marked unread *with its
-  reason* in the brief and excluded from the source list.
+  reason* in the brief and never cited as a source.
 - Main-text extraction instead of tag-stripping. v2 also has an
   in-process URL cache (cache hits are spans too), but it only helps
   repeated questions inside one process: each comparison run below was a
@@ -168,7 +169,7 @@ Acceptance trace `34a04f8f0d434f5ab9a5c48e17e3516b`: root `invoke_agent briefsco
 
 ![Sentry trace waterfall: invoke_agent root with gen_ai.chat and gen_ai.execute_tool spans](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S1-sentry-ui.png)
 
-![Expanded Sentry trace view](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
+![Failed web_search tool span expanded: RuntimeError, 9.62s, query input recorded](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
 
 Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
 

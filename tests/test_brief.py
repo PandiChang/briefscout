@@ -657,6 +657,26 @@ class TestRealModelChannel20261224(unittest.TestCase):
         with mock.patch.dict(os.environ, {**clean, **env}, clear=True):
             return GroqClient()
 
+    def test_offline_forces_mock_even_keyless_or_keyed(self):
+        # --demo/dry-run set BRIEFSCOUT_OFFLINE=1; a kilo preset or a
+        # leftover key in .env must not make it a real network run.
+        for env in ({"BRIEFSCOUT_PROVIDER": "kilo"},
+                    {"BRIEFSCOUT_API_KEY": "k"}):
+            client = self._client({**env, "BRIEFSCOUT_OFFLINE": "1"})
+            with mock.patch.dict(os.environ,
+                                 {"BRIEFSCOUT_OFFLINE": "1"}):
+                self.assertFalse(client.live)
+                self.assertEqual(client.effective_model, "mock")
+                self.assertEqual(client.provider, "mock")
+                reply = client.chat("s", "u")
+            self.assertEqual(reply.model, "mock")
+
+    def test_offline_unset_keeps_keyless_live(self):
+        client = self._client({"BRIEFSCOUT_PROVIDER": "kilo"})
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("BRIEFSCOUT_OFFLINE", None)
+            self.assertTrue(client.live)
+
     def test_provider_presets_and_key_alias(self):
         groq = self._client({"BRIEFSCOUT_API_KEY": "k"})
         self.assertEqual(groq.base_url, "https://api.groq.com/openai/v1")

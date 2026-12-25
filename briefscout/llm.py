@@ -123,6 +123,11 @@ class GroqClient:
 
     @property
     def live(self) -> bool:
+        # BRIEFSCOUT_OFFLINE=1 (--demo / dry-run) must be truly offline:
+        # a keyless preset (kilo) or a leftover key in .env must not turn
+        # the offline smoke test into real network model calls.
+        if os.environ.get("BRIEFSCOUT_OFFLINE", "").strip() == "1":
+            return False
         return bool(self.api_key) or self.preset_name in KEYLESS_PROVIDERS
 
     @property

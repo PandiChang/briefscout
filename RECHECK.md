@@ -968,3 +968,39 @@
 - 证据: E2 evidence/gate-check-20261226-0608.log 时点2026-12-26T06:08:00+08:00
 - 结论: 零改
 - 发现: 作品零改，本地可清P0已清零；FAIL10=定级交叉+A1/A2/A4/A5/C35/C36/C44/D51+STOP P0剩余5，全卡号主时薪裁定/主办方收款口径/活浏览器DEV登录回读/发帖时序；盲审70<75差5，本地失实项R42已修，抬分待换人重审+外部项清。未提交/未发帖/未花钱
+
+## R49
+- 角度: 盲审70抬分本地真修（2026-12-26 07:27 CST派活，只本地，禁发帖禁提交）
+- 证伪假设: --demo真离线、标题与正文一致、未读来源口径与brief.py一致
+- 查法: 亲跑main.py --demo（.env含kilo预设时实测发出真模型调用、span带真response id，证伪离线宣称）；对照brief.py未读渲染与帖文标题/source list口径；亲看S1/S5截图核caption
+- 条号: C29 C30 B20
+- 证据: E2 evidence/gate-check-20261226-0727.log 时点2026-12-26T07:27:00+08:00
+- 结论: 已修/已核
+- 发现: P1真bug——llm.live不认BRIEFSCOUT_OFFLINE，kilo keyless/残留key使--demo与dry-run变真网调用，与README/帖文offline mock宣称冲突；已修live认OFFLINE、demo清RECORD_MESSAGES、mock横幅措辞，新增2单测（53/53）。标题cite pages it never read与两版均不引用未读源的正文矛盾，改traces showed which sources it never actually read（双版帖+中文对照同步）；excluded from source list改never cited/listed separately as unread对齐brief.py；S5 caption写明failed web_search/RuntimeError/9.62s。未清P0不变：盲审70<75待换人重审、时薪裁定、收款口径、DEV登录回读、未发帖，gate FAIL10外部/时序、令牌0禁交。未发帖/未提交/未花钱/未读密钥值
+
+## R50
+- 角度: 零改1单测与demo真离线
+- 证伪假设: R49引入回归或demo仍真网
+- 查法: unittest 53/53 OK亲跑；main.py --demo亲跑mock横幅+chat mock span 5、本地tracing
+- 条号: C29
+- 证据: E2 evidence/gate-check-20261226-0727.log 时点2026-12-26T07:27:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R51
+- 角度: 零改2发布稿纯净与数字复算
+- 证伪假设: 发布稿回潮中文/旧标题或数字漂移
+- 查法: 程序亲算汉字0/published:false/H2共7/旧标题0；summary.json复算v1 165963/452.0/搜索错6/22、v2 156610/312.1/4/22
+- 条号: C29 C30
+- 证据: E2 evidence/gate-check-20261226-0727.log 时点2026-12-26T07:27:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R52
+- 角度: 零改3密钥面与gate
+- 证伪假设: R49泄钥或gate新增本地FAIL
+- 查法: git diff密钥模式扫描0命中（未读.env值）；gate-check --stage submit亲跑落evidence/gate-check-20261226-0727.log
+- 条号: B25 C29
+- 证据: E2 evidence/gate-check-20261226-0727.log 时点2026-12-26T07:27:00+08:00
+- 结论: 零改
+- 发现: 零改（gate结果见日志，外部/时序FAIL不变则禁交不变）

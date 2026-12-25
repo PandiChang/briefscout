@@ -17,7 +17,7 @@
 # Part 1 — English draft (publishable text; placeholders must be filled from real runs)
 
 ---
-title: "BriefScout: the research agent that used to cite pages it never read — and the traces that caught it"
+title: "BriefScout: the research agent whose traces showed which sources it never actually read"
 published: false
 tags: devchallenge, sentrychallenge
 ---
@@ -38,7 +38,8 @@ which is exactly what tracing is for.
 
 The rule the whole design hangs on: a claim is only as good as a page that
 was actually read. Unread sources are flagged with their reason and
-excluded from the source list (both versions share this, and the
+never cited as sources — they are listed separately as unread,
+with the reason (both versions share this, and the
 summary-notes design below). If no source could be read, synthesis is
 skipped entirely rather than letting the model write a brief from nothing.
 
@@ -171,7 +172,7 @@ before/after claim.
 
 - Fetch errors surface on the tool span with their reason, with bounded
   retry and backoff; a source that still fails is marked unread *with its
-  reason* in the brief and excluded from the source list.
+  reason* in the brief and never cited as a source.
 - Main-text extraction instead of tag-stripping. v2 also has an
   in-process URL cache (cache hits are spans too), but it only helps
   repeated questions inside one process: each comparison run below was a
@@ -186,7 +187,7 @@ Acceptance trace `34a04f8f0d434f5ab9a5c48e17e3516b`: root `invoke_agent briefsco
 
 ![Sentry trace waterfall: invoke_agent root with gen_ai.chat and gen_ai.execute_tool spans](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S1-sentry-ui.png)
 
-![Expanded Sentry trace view](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
+![Failed web_search tool span expanded: RuntimeError, 9.62s, query input recorded](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
 
 Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
 
@@ -213,7 +214,7 @@ and I would rather average three runs than argue from one.
 
 ## 标题
 
-《BriefScout：那个曾经引用没读过的网页的研究 agent——以及抓到它的 traces》
+《BriefScout：traces 揭出它到底哪些来源根本没读到的研究 agent》
 
 ## 建了什么（What I Built）
 
@@ -226,7 +227,7 @@ agent 永远碰不到的地方失败：来源返回 403、超时，或者页面�
 而这正是 tracing（链路追踪）的用武之地。
 
 整个设计挂在一条规矩上：一条结论只配得上真正读过的页面。未读来源
-会标明原因、排除在来源清单外（两版共用此设计与下文摘要笔记设计）。
+绝不作为引用来源——单独列为未读并标明原因（两版共用此设计与下文摘要笔记设计）。
 如果没有任何来源读成功，就整段跳过合成，不让模型凭空写简报。
 
 仓库：https://github.com/PandiChang/briefscout
@@ -324,7 +325,7 @@ extracted」、trace 说不出原因。同类失败在 v2 是 5/63，每次都�
 无源读成功时跳过合成）两版都有，不算前后对照宣称。
 
 - 抓取错误带原因上工具 span，有界重试+退避；仍失败的来源在简报里
-  标「未读+原因」、排除在来源清单外。
+  标「未读+原因」、绝不作为引用来源。
 - 正文抽取代替去标签。v2 另有进程内 URL 缓存（命中也是 span），
   但只帮同一进程内重复提问：下文每跑都是新进程，缓存对本文
   token/时长数字贡献为零——本文不宣称命中率。

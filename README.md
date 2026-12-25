@@ -7,7 +7,7 @@ $3,000 USD across three winners of $1,000 USD each).
 Give it a research question. BriefScout plans search queries, searches the
 web, fetches pages, summarizes each source, and synthesizes a short brief
 with a source list; claims are only as good as the pages actually read
-(unread sources are flagged, never cited).
+(unread sources are listed separately as unread, never cited).
 
 ## Results first (16/16 real runs, 2026-12-25)
 
@@ -144,7 +144,7 @@ python3 main.py --version v2 "..."   # fixed version (default)
 
 ## Status
 
-51 unit tests pass offline. Real-model comparison complete 2026-12-25:
+53 unit tests pass offline. Real-model comparison complete 2026-12-25:
 v1 165,963 tokens / 452.0s wall vs v2 156,610 tokens / 312.1s wall
 (about 31% faster, 6% fewer tokens; recomputed from per-run provider
 usage in `evidence/real-runs/`). Sentry UI screenshots S1-S5 in
