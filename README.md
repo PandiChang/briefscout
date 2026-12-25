@@ -47,10 +47,11 @@ Story confirmed by real traces (16/16 runs, 2026-12-25; see evidence/real-runs/S
    Fix: surface the error on the tool span, retry with backoff, and mark
    the source as unread with its reason in the brief.
 2. **Wasted tokens** - v1 feeds naive tag-stripped page text (nav,
-   footers, boilerplate included) into every summarize call and re-fetches
-   duplicate URLs across runs.
-   Fix: extract main text, cache by URL (cache is in-process only, so it does not
-   contribute across the comparison runs), carry summary notes instead of raw pages.
+   footers, boilerplate included) into every summarize call.
+   Fix: extract main text, cache by URL within a process (the cache is
+   in-process only and each comparison run was a fresh process, so it
+   contributed nothing to the numbers above), carry summary notes
+   instead of raw pages.
 3. **Serial fetch latency** - v1 fetches pages one at a time.
    Fix: bounded-concurrency parallel fetch.
 
@@ -130,14 +131,15 @@ python3 main.py --version v2 "..."   # fixed version (default)
 | `main.py` | CLI entry point |
 | `briefscout/agent.py` | agent loop (plan -> search -> fetch -> summarize -> synthesize) |
 | `briefscout/tools.py` | `web_search`, `fetch_page` tool implementations |
-| `briefscout/llm.py` | OpenAI-compatible model client (Groq) + mock fallback |
+| `briefscout/llm.py` | OpenAI-compatible model client (free presets: kilo/groq/gemini/openrouter) + mock fallback |
 | `briefscout/tracing.py` | Sentry SDK 3.x manual gen_ai spans (local log without DSN) |
 | `briefscout/brief.py` | brief data model + Markdown rendering |
 | `samples/questions.txt` | fixed question set for v1/v2 comparison runs |
 | `tests/` | unit tests: rendering, fetch/SSRF, planner, cache, SDK 3 span shape |
 | `PROGRESS.md` | build log, registration checklist, schedule |
 | `REGISTRATION-PREP.md` | registration runbook, first-run acceptance, rate-limit schedule, screenshot list |
-| `DEV-POST-FINAL-20261224.md` | DEV submission post (English + Chinese, real numbers filled) |
+| `DEV-POST-FINAL-20261224.md` | DEV submission post (English + Chinese对照, real numbers filled) |
+| `DEV-POST-PUBLISH-ONLY.md` | publishable English text only, extracted verbatim (no internal notes, no Chinese); `published: false` until the approved submit step flips it in the DEV editor |
 | `RECHECK.md` | review record (30-pass rounds, incl. known gaps) |
 
 ## Status

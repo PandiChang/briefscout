@@ -6,14 +6,18 @@
 ## 直链（仓 https://github.com/PandiChang/briefscout ）
 - README：https://github.com/PandiChang/briefscout/blob/main/README.md
 - DEV草稿（英+中）：https://github.com/PandiChang/briefscout/blob/main/DEV-POST-FINAL-20261224.md
+- DEV发布稿（纯英文抽取，汉字0，published:false待批准翻）：https://github.com/PandiChang/briefscout/blob/main/DEV-POST-PUBLISH-ONLY.md
 - 真跑汇总：https://github.com/PandiChang/briefscout/blob/main/evidence/real-runs/SUMMARY.md
 - 逐跑原始JSON（usage可复算）：https://github.com/PandiChang/briefscout/tree/main/evidence/real-runs
 - 截图S1-S5：https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
 - demo录屏36秒：https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4
 - demo运行日志：https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt
 - 盲审包：https://github.com/PandiChang/briefscout/blob/main/evidence/blind-review-pack-20261225.md
+- 盲审67修复：https://github.com/PandiChang/briefscout/blob/main/evidence/blind67-fix-20261225.md
+- 夜备（C39/C44/DEV换路）：https://github.com/PandiChang/briefscout/blob/main/evidence/night-prep-20261225.md
+- 明日重审准备（P0逐项/今晚真修/DEV公开回读/重审清单）：https://github.com/PandiChang/briefscout/blob/main/evidence/rereview-prep-20261225-night.md
 - RECHECK：https://github.com/PandiChang/briefscout/blob/main/RECHECK.md
-- gate日志：https://github.com/PandiChang/briefscout/blob/main/evidence/gate-check-20261225.log
+- gate日志（夜跑FAIL=10）：https://github.com/PandiChang/briefscout/blob/main/evidence/gate-check-20261225-night.log
 
 ## 真模型16/16复算（2026-12-25亲算逐跑JSON usage求和）
 - v1：165,963 tokens，墙钟452.0s（8跑）

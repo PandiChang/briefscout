@@ -866,3 +866,39 @@
 - 证据: E2 evidence/night-prep-20261225.md 时点2026-12-25T22:15:00+08:00
 - 结论: 零改
 - 发现: 零改
+
+## R38
+- 角度: 明日重审准备夜修
+- 证伪假设: 发布稿含内部节/中文误发;README缓存口径失实;DEV账号不存在
+- 查法: 程序抽取DEV-POST-PUBLISH-ONLY(汉字0/7节/tags齐/published:false);README删across runs失实+llm布局修;公开直读dev.to/pandichang PoolBirth帖2026-12-21已发布
+- 条号: A4 C35 C36 C44
+- 证据: E2 evidence/rereview-prep-20261225-night.md 时点2026-12-25T23:30:00+08:00
+- 结论: 已修/已核
+- 发现: 发布稿污染风险关闭;DEV公开账号已证但登录态未回读A4/C35仍不过;冻结hash重算50d7a9da
+
+## R39
+- 角度: 零改1单测
+- 证伪假设: 夜修引入回归
+- 查法: unittest 51/51 OK亲跑
+- 条号: C29
+- 证据: E2 evidence/rereview-prep-20261225-night.md 时点2026-12-25T23:35:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R40
+- 角度: 零改2发布稿纯净
+- 证伪假设: 发布稿回潮中文/内部节
+- 查法: 汉字计数0/节数7/published:false/tags齐亲算
+- 条号: C29 C36
+- 证据: E2 evidence/rereview-prep-20261225-night.md 时点2026-12-25T23:35:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R41
+- 角度: 零改3冻结hash与密钥
+- 证伪假设: 冻结漂移/泄钥
+- 查法: DEV稿+README hash复算同50d7a9da;密钥模式grep 0命中;README失实串0
+- 条号: C29
+- 证据: E2 evidence/rereview-prep-20261225-night.md 时点2026-12-25T23:35:00+08:00
+- 结论: 零改
+- 发现: 零改
