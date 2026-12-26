@@ -9,9 +9,10 @@ the first real run must still verify the usage block is present.
 
 Free no-card channels verified 2026-12-24 (see
 evidence/real-model-channel-20261224.md): BRIEFSCOUT_PROVIDER picks a
-preset -- groq (default), gemini, openrouter -- and
-BRIEFSCOUT_BASE_URL / BRIEFSCOUT_MODEL override it. The key comes from
-BRIEFSCOUT_API_KEY, falling back to the legacy GROQ_API_KEY name.
+preset -- groq (default), gemini, openrouter, kilo (keyless free tier,
+verified 2026-12-25) -- and BRIEFSCOUT_BASE_URL / BRIEFSCOUT_MODEL
+override it. The key comes from BRIEFSCOUT_API_KEY, falling back to
+the legacy GROQ_API_KEY name; kilo sends no key.
 """
 
 from __future__ import annotations

@@ -2,6 +2,7 @@
 
 A small web-research agent, traced end to end with Sentry Agent Tracing.
 Built for the DEV **Sentry Agent Tracing Challenge** (Dec 9-27, 2026;
+submissions close Dec 28, 2026, 15:59 CST / UTC+8;
 $3,000 USD across three winners of $1,000 USD each).
 
 Give it a research question. BriefScout plans search queries, searches the
@@ -28,8 +29,14 @@ python3 -c "import json; d=json.load(open('evidence/real-runs/summary.json'))['r
 # v2 156610 312.1
 ```
 
-Demo: [36s offline mock recording](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — search and fetch are mocked offline (`example.org/mock/*` pages), so it shows only the pipeline/span shape; the real-web evidence is the 16 comparison runs above.
-Sentry screenshots S1-S5: `evidence/screenshots/` (S1/S5 also as PNG).
+Demo: [36s mock-search/fetch recording](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — search and fetch are mocked (`example.org/mock/*` pages); the model calls in the recording log were live free-tier kilo calls (the recording predates `--demo` forcing a fully offline mock model), so it shows only the pipeline/span shape, not real-web research; the real-web evidence is the 16 comparison runs above.
+Sentry screenshots S1-S5: `evidence/screenshots/` (PNG and PDF; the
+Sentry project is private, so no public trace link).
+Citation audit over all 17 real runs (`python3 audit_briefs.py`,
+report in `evidence/brief-citation-audit.md`): 17/17 briefs, 120
+sources read / 10 unread, 0 unread sources cited as if read, all 10
+unread annotated "could not be read" in Sources. Mechanical citation
+check only — brief quality was not human-graded.
 
 ## Why this agent
 
@@ -93,8 +100,9 @@ question
   (submission runs with your own test questions). If no source could be
   read, synthesis is skipped entirely - no brief is hallucinated from
   unread pages.
-- **No-key mode**: with no `BRIEFSCOUT_API_KEY` and no `SENTRY_DSN`, the agent
-  runs against a deterministic mock model and prints span timings locally.
+- **No-key mode**: with no `BRIEFSCOUT_API_KEY`, no keyless `kilo` preset, and
+  no `SENTRY_DSN`, the agent runs against a deterministic mock model and
+  prints span timings locally (`--demo` forces this fully offline mode).
   This is for smoke-testing the pipeline only - a real submission run
   needs real traces in Sentry.
 
@@ -136,6 +144,7 @@ python3 main.py --version v2 "..."   # fixed version (default)
 | `briefscout/brief.py` | brief data model + Markdown rendering |
 | `samples/questions.txt` | fixed question set for v1/v2 comparison runs |
 | `tests/` | unit tests: rendering, fetch/SSRF, planner, cache, SDK 3 span shape |
+| `audit_briefs.py` | mechanical citation audit over the 17 real runs |
 | `PROGRESS.md` | build log, registration checklist, schedule |
 | `REGISTRATION-PREP.md` | registration runbook, first-run acceptance, rate-limit schedule, screenshot list |
 | `DEV-POST-FINAL-20261224.md` | DEV submission post (English + Chinese对照, real numbers filled) |
@@ -148,5 +157,5 @@ python3 main.py --version v2 "..."   # fixed version (default)
 v1 165,963 tokens / 452.0s wall vs v2 156,610 tokens / 312.1s wall
 (about 31% faster, 6% fewer tokens; recomputed from per-run provider
 usage in `evidence/real-runs/`). Sentry UI screenshots S1-S5 in
-`evidence/screenshots/`, 36s offline mock demo recording in `evidence/demo/`.
+`evidence/screenshots/`, 36s mock-search/fetch demo recording (live free model, mock pages; see Demo note above) in `evidence/demo/`.
 Self-paid: $0.00 USD. Requires Python 3.10+.

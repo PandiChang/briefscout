@@ -1004,3 +1004,57 @@
 - 证据: E2 evidence/gate-check-20261226-0727.log 时点2026-12-26T07:27:00+08:00
 - 结论: 零改
 - 发现: 零改（gate结果见日志，外部/时序FAIL不变则禁交不变）
+
+## R53
+- 角度: 账面3处残留对版修复（2026-12-26 11:06 CST闲置自查补派，只本地账面，不改作品代码与文案）
+- 证伪假设: STOP P0计数/B20·C32证据sha256/B16单测数与现文件及矩阵一致
+- 查法: 矩阵P0行逐行复数（不过=A4/A5/C35/C36/C44/D51共6行，STOP旧写5、gatefix-prep §5列6项却写维持5）；亲算sha256 DEV-POST-FINAL-20261224.md=cbc07557…（B20旧记3cfbbc54…过期）、README.md=cd20f673…（C32旧记c16126e1…过期）；亲跑unittest 53/53 OK（B16旧写51/51）；git status改前干净
+- 条号: B16 B20 C32
+- 证据: E2 evidence/gate-check-20261226-1106.log 时点2026-12-26T11:06:00+08:00
+- 结论: 已修/已核
+- 发现: 账面真修3处——B20/C32证据sha256按现文件重算回填+时点更新，B16理由更新53/53（证据文件未变、其sha256复算一致），STOP P0剩余5→6与矩阵6行不过P0统一并留计数口径痕（C44未发帖未到期仍计入）、gatefix-prep §5同步对版；STOP总轮次52→53、尾轮计数随本真实修复轮归0、矩阵C29轮次口径同步。gate重跑exit1 FAIL=11：原外部/时序10项不变（定级交叉+A1/A2/A4/A5/C35/C36/C44/D51+STOP P0剩余6），新增1项为停检尾轮计数（本修复轮后尾=0，须后续真实复检轮重建），无新增作品P0。仍卡：号主时薪陪跑裁定、主办方收款口径、活浏览器DEV登录回读、换人重审盲审70<75、发帖时序；令牌0禁交不变。未提交/未发帖/未报名/未花钱/未发留言板/未推仓/未读密钥值
+
+## R54
+- 角度: README宣称与代码一致性/mock披露/证据路径可取性（2026-12-26 12:06 CST闲置自查补派路A，只本地）
+- 证伪假设: README/帖文数字与披露与代码及证据实物不一致（demo称offline但模型真调用、no-key口径漏kilo、证据路径失效）
+- 查法: summary.json亲算v1 165963/452.0/chat71/fetch5/60、v2 156610/312.1/chat74/fetch5/63与README表对版、cache_hits两版均0对版in-process未贡献口径；ffprobe亲测demo mp4=36.000s、git ls-files核demo/real-runs16跑JSON/screenshots S1-S5 PDF+S1/S5 PNG均已跟踪在仓；亲读demo-run日志发现模型span为真kilo（provider=kilo、真response id/usage）仅search/fetch为example.org mock，与三处「offline mock recording」披露冲突；亲核llm.live为key或kilo keyless即live，与README no-key口径及llm.py顶部preset清单（漏kilo）冲突；tracing隐私门亲核（query/source.url/tool arguments/messages默认不送Sentry）与README一致；改后亲跑unittest 53/53 OK exit0、main.py --demo亲跑mock model/mock span、发布稿亲算汉字0/published:false/H2共7
+- 条号: C29 C30
+- 证据: E2 evidence/gate-check-20261226-1206.log 时点2026-12-26T12:06:00+08:00
+- 结论: 已修/已核
+- 发现: 真披露缺口已修——README Demo行+Status、DEV-POST-PUBLISH-ONLY、DEV-POST-FINAL英+中文对照四处改「mock-search/fetch recording」并明示录屏日志模型为真免费档kilo调用、录制早于--demo强制全离线；README no-key口径补kilo keyless例外；llm.py顶部preset清单补kilo。数字/证据路径/隐私口径不变对版。未清不变：盲审70<75待换人重审、号主时薪陪跑裁定、主办方收款口径、活浏览器DEV登录回读、未发帖，令牌0禁交。未提交/未报名/未发帖/未发留言板/未推仓/未花钱/未登录/未读密钥值
+
+## R55
+- 角度: 降陪跑后盲审70剩余P1/P2本地真修（2026-12-26 12:19 CST派活，爹已批降陪跑，只本地，禁发帖禁提交）
+- 证伪假设: 帖内无brief成品/S2-S4仅PDF/brief质量零评测/search span时长无解释/README截止时区未注，评委看不到产出与证据则表达/证据/功能继续扣分
+- 查法: 亲算17跑逐跑JSON引用完整性（新脚本audit_briefs.py机械审计：brief产出、read/unread、未读源引用分类、Sources标注）；pdftoppm转S2-S4 PNG并亲看三图内容；核tools.py搜索兜底为ddgs→DuckDuckGo Lite；改后单测53/53、发布稿汉字0/published:false/H2=7、审计脚本exit0
+- 条号: C29 C30 B20
+- 证据: E2 evidence/brief-citation-audit.md 时点2026-12-26T12:21:00+08:00
+- 结论: 已修/已核
+- 发现: 真修5处——①帖内（发布稿+FINAL英+中文对照）新增真brief节选（v2-q8 SQLite，7/7读，逐字节选）+引用审计摘要：17/17 brief、120读/10未读、未读源冒充引用0、10/10未读在Sources标注could not be read、2个unknown为v1-q4引用的DDG搜索URL模板；明示机械引用核查非质量评级、结论级准确性未测（不冒充评测）。②S2/S3/S4转PNG入仓，帖内嵌S3 Agent Activity图，明示Sentry项目私有无公开trace链接。③帖内解释search span含ddgs→Lite兜底等待长于http子span、并行fetch嵌套不齐为线程池context传播外观问题。④搜索报错明示约23%+兜底质量未核。⑤README首屏结果表下加审计行、截止注Dec 28 15:59 CST/UTC+8、截图口径改PNG+PDF。时薪裁定：爹已批降陪跑，STOP-DECISION/ISSUES登记，A1数值仍低于陪跑下限不改数。未清不变：盲审70<75待换人重审（建造者不自评）、收款/W-8BEN口径、DEV登录回读、未发帖，令牌0禁交。未发帖/未提交/未花钱/未读密钥值
+
+## R56
+- 角度: 零改1审计复算与节选逐字核
+- 证伪假设: 审计数字与逐跑JSON不符或brief节选非逐字
+- 查法: 重跑audit_briefs.py exit0数字同R55（17/17、120/10、冒充0、标注10/10）；节选三行与v2-q8.json brief_markdown原文逐字比对在位
+- 条号: C29 C30
+- 证据: E2 evidence/brief-citation-audit.md 时点2026-12-26T12:21:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R57
+- 角度: 零改2发布稿纯净与双版同步
+- 证伪假设: 发布稿回潮中文/误发状态或FINAL英版与发布稿新块不一致
+- 查法: 程序亲算汉字0、published:false在位、H2共7；新块关键词（One real brief/brief-citation-audit/S3图/about 23%/private无公开链）发布稿与FINAL各1命中（审计链FINAL中文对照多1）
+- 条号: C29 C36
+- 证据: E2 evidence/brief-citation-audit.md 时点2026-12-26T12:21:00+08:00
+- 结论: 零改
+- 发现: 零改
+
+## R58
+- 角度: 零改3单测与密钥面
+- 证伪假设: R55引入回归或密钥落盘
+- 查法: unittest 53/53 OK亲跑；git diff密钥模式扫描（未读.env值，.env未被git跟踪）
+- 条号: B25 C29
+- 证据: E2 evidence/brief-citation-audit.md 时点2026-12-26T12:21:00+08:00
+- 结论: 零改
+- 发现: 零改

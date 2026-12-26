@@ -25,10 +25,36 @@ with the reason (both versions share this, and the
 summary-notes design below). If no source could be read, synthesis is
 skipped entirely rather than letting the model write a brief from nothing.
 
+### One real brief (excerpt)
+
+From the v2 run of "What is new in SQLite 3.47?" (7/7 sources read;
+full text in the per-run JSON linked under Code):
+
+> SQLite 3.47.0 was released on **2024-10-21**
+> (https://sqlite.org/releaselog/3_47_0.html). It included:
+>
+> - **SQL language / core changes**
+>   - Arbitrary expressions allowed in the second argument to `RAISE`.
+>   - Right-to-left array access with the `->>` operator when the
+>     right-hand side is negative. [...]
+> - **Performance optimizations**
+>   - Subquery reuse for `IN` operators.
+>   - Bloom filters for `IN` subqueries. [...]
+
+Citation integrity across all 17 real runs is checked mechanically by
+`audit_briefs.py` in the repo (report:
+[evidence/brief-citation-audit.md](https://github.com/PandiChang/briefscout/blob/main/evidence/brief-citation-audit.md)):
+17/17 briefs produced, 120 sources read and 10 unread; no unread
+source is cited as if read, and all 10 unread sources appear in the
+final Sources list annotated "could not be read" with their reason.
+That is a citation check, not a quality grade: brief quality was not
+human-graded and claim-level accuracy against page text was not
+measured.
+
 
 ## Demo
 
-[36-second offline mock demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — disclosure: search and fetch in this recording are mocked offline (`example.org/mock/*` pages), so the brief it produces cannot answer the question and lists those mock pages as sources; it shows only the pipeline and span shape, not real-web research. The real-web evidence is the 16 comparison runs and the acceptance run below. Local demo log: [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
+[36-second mock-search/fetch demo recording (silent, on-screen text)](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/briefscout-demo.mp4) — disclosure: search and fetch in this recording are mocked (`example.org/mock/*` pages); the model calls in its log were live free-tier kilo calls (it predates `--demo` forcing a fully offline mock model), so the brief it produces cannot answer the question and lists those mock pages as sources; it shows only the pipeline and span shape, not real-web research. The real-web evidence is the 16 comparison runs and the acceptance run below. Local demo log: [evidence/demo/demo-run-20261225.txt](https://github.com/PandiChang/briefscout/blob/main/evidence/demo/demo-run-20261225.txt). No login is needed to watch it or to run the offline smoke test (`python3 main.py --demo`).
 
 ## Code
 
@@ -171,7 +197,17 @@ Acceptance trace `34a04f8f0d434f5ab9a5c48e17e3516b`: root `invoke_agent briefsco
 
 ![Failed web_search tool span expanded: RuntimeError, 9.62s, query input recorded](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S5-sentry-ui.png)
 
-Full S1-S5 captures (PDF): https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
+![Agent Activity transcript: 9 LLM calls, web_search and fetch_page tool spans, one error, gen_ai.chat detail with token counts](https://raw.githubusercontent.com/PandiChang/briefscout/main/evidence/screenshots/S3-sentry-ui.png)
+
+The Sentry project is private, so there is no public trace link;
+S1-S5 captures (PNG and PDF) are in the repo:
+https://github.com/PandiChang/briefscout/tree/main/evidence/screenshots
+Two reading notes on the waterfall: a `web_search` span's duration
+includes the ddgs-to-DuckDuckGo-Lite fallback wait, so it runs longer
+than its `http.client` child, which is only the network leg; and v2's
+parallel `fetch_page` spans nest unevenly in the UI because thread-pool
+context propagation is imperfect — cosmetic, but visible, and the
+per-run JSON span records are the numbers I quote from.
 
 ## Bonus
 
@@ -184,8 +220,11 @@ budget on summarize: input tokens dominate (about 83% of the
 total), and a few long pages drive most of it, so truncating by
 relevance instead of a flat 12,000-character cap is the biggest
 lever left. Second, search quality: 10 of 44 search calls errored
-across the two versions in the 16 comparison runs (v1 6/22, v2 4/22), and the fallback path deserves its own
-span-level alert instead of being visible only in hindsight. Third,
+across the two versions in the 16 comparison runs (v1 6/22, v2 4/22;
+about 23%), the DuckDuckGo Lite fallback kept those runs alive but
+nothing checks whether fallback results are as good, and the fallback
+path deserves its own span-level alert instead of being visible only
+in hindsight. Third,
 repeat runs per question — single-run token differences of ±30%
 between versions on the same question are mostly live-web variance,
 and I would rather average three runs than argue from one.
