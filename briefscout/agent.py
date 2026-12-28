@@ -43,11 +43,23 @@ def _url_key(url: str) -> str:
         # at dedupe time; key it raw and let fetch refuse it as unread.
         return url
     netloc = parts.netloc.lower()
-    for scheme, port in (("http", ":80"), ("https", ":443")):
-        if parts.scheme.lower() == scheme and netloc.endswith(port):
+    scheme = parts.scheme.lower()
+    for known, port in (("http", ":80"), ("https", ":443")):
+        if scheme == known and netloc.endswith(port):
             netloc = netloc[: -len(port)]
+    try:
+        explicit_port = parts.port
+    except ValueError:
+        explicit_port = -1  # bad port: keep schemes distinct, fetch refuses
+    if scheme in ("http", "https") and explicit_port in (
+            None, 80 if scheme == "http" else 443):
+        # Scheme variant of the same page (search engines return both):
+        # one fetch/summarize/bill, as the docstring promises. An
+        # explicit non-default port is a different service, so
+        # http://host:8080 and https://host:8080 stay distinct.
+        scheme = "https"
     return urllib.parse.urlunsplit(
-        (parts.scheme.lower(), netloc, parts.path, parts.query, ""))
+        (scheme, netloc, parts.path, parts.query, ""))
 
 
 def _host(url: str) -> str:

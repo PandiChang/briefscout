@@ -153,7 +153,7 @@ python3 main.py --version v2 "..."   # fixed version (default)
 
 ## Status
 
-53 unit tests pass offline. Real-model comparison complete 2026-12-25:
+55 unit tests pass offline. Real-model comparison complete 2026-12-25:
 v1 165,963 tokens / 452.0s wall vs v2 156,610 tokens / 312.1s wall
 (about 31% faster, 6% fewer tokens; recomputed from per-run provider
 usage in `evidence/real-runs/`). Sentry UI screenshots S1-S5 in

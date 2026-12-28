@@ -772,5 +772,48 @@ class TestRealModelChannel20261224(unittest.TestCase):
         self.assertEqual(len(calls), 1)
 
 
+class TestR59LocalFixes20261227(unittest.TestCase):
+    """R59: scheme-variant dedupe promised by _url_key docstring, and
+    fetch Retry-After in HTTP-date form (RFC 9110)."""
+
+    def test_url_key_scheme_variant_dedupes(self):
+        from briefscout.agent import _url_key
+        self.assertEqual(_url_key("http://example.org/a"),
+                         _url_key("https://example.org/a"))
+        self.assertEqual(_url_key("http://example.org:80/a#x"),
+                         _url_key("https://example.org:443/a"))
+        # Explicit non-default port = different service, stays distinct.
+        self.assertNotEqual(_url_key("http://example.org:8080/a"),
+                            _url_key("https://example.org:8080/a"))
+
+    def test_fetch_retry_after_http_date_honored(self):
+        import datetime
+        import email.message
+        import email.utils
+        import urllib.error
+        import briefscout.tools as tools
+        future = datetime.datetime.now(
+            datetime.timezone.utc) + datetime.timedelta(seconds=4)
+        headers = email.message.Message()
+        headers["Retry-After"] = email.utils.format_datetime(
+            future, usegmt=True)
+        calls = []
+
+        def fake_download(url, timeout=15.0):
+            calls.append(url)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(url, 429, "slow", headers, None)
+            return "<html><body>hello world text</body></html>"
+
+        with mock.patch.object(tools, "_download", fake_download), \
+                mock.patch.object(tools.time, "sleep") as slept:
+            out = tools.fetch_page("https://example.org/a", "v2")
+        self.assertIn("hello world", out)
+        slept.assert_called_once()
+        wait = slept.call_args[0][0]
+        self.assertGreater(wait, 2.0)  # ~4s hint, not the 1.0s default
+        self.assertLessEqual(wait, 5.0)
+
+
 if __name__ == "__main__":
     unittest.main()

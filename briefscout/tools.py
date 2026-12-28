@@ -9,6 +9,8 @@ v1 vs v2 is the heart of the tracing story:
 
 from __future__ import annotations
 
+import datetime
+import email.utils
 import gzip
 import io
 import html as html_lib
@@ -254,6 +256,20 @@ def fetch_page(url: str, version: str = "v2") -> str:
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
             if retry_after and retry_after.isdigit():
                 delay = min(float(retry_after), 5.0)
+            elif retry_after:
+                # RFC 9110 also allows an HTTP-date; arbitrary web
+                # servers/CDNs emit it, and retrying after the 1s
+                # default would ignore the server's pacing hint.
+                try:
+                    when = email.utils.parsedate_to_datetime(retry_after)
+                except (TypeError, ValueError):
+                    when = None
+                if when is not None:
+                    if when.tzinfo is None:
+                        when = when.replace(tzinfo=datetime.timezone.utc)
+                    wait = (when - datetime.datetime.now(
+                        datetime.timezone.utc)).total_seconds()
+                    delay = min(max(wait, 0.0), 5.0)
         except ValueError as exc:
             # SSRF redirect hop / non-text content-type: deterministic,
             # a retry would only repeat the refusal (and the sleep).

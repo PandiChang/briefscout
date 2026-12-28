@@ -1,5 +1,5 @@
 ---
-title: "BriefScout: the research agent whose traces showed which sources it never actually read"
+title: "BriefScout: 120 sources read, 10 unread, 0 faked — tracing a research agent across 17 real runs"
 published: false
 tags: devchallenge, sentrychallenge
 ---
@@ -47,9 +47,14 @@ Citation integrity across all 17 real runs is checked mechanically by
 17/17 briefs produced, 120 sources read and 10 unread; no unread
 source is cited as if read, and all 10 unread sources appear in the
 final Sources list annotated "could not be read" with their reason.
-That is a citation check, not a quality grade: brief quality was not
-human-graded and claim-level accuracy against page text was not
-measured.
+One run shows the audit's blind spot honestly: in v2-q7 the brief
+cites no source inline in its body — all seven read sources appear
+only in its final Sources list (plus the one unread source, annotated
+with its HTTP 403), so the body-only counter scores it 0 cited. The
+sources were read and listed; inline citation placement is model
+variance the audit cannot grade. That is a citation check, not a
+quality grade: brief quality was not human-graded and claim-level
+accuracy against page text was not measured.
 
 
 ## Demo
@@ -79,7 +84,10 @@ The runs below used the Kilo AI Gateway's anonymous free tier
 (no account, no API key) with the fixed model
 `upstage/solar-mini-4-5-free`; every usage figure is the provider's
 own returned `usage` block, and the provider reported `cost: 0` on
-the probe call. Self-paid amount: $0.00 USD.
+the probe call. Self-paid amount: $0.00 USD. On a paid provider the
+same spans apply unchanged; expect fewer 429 waits in the chat spans
+and a per-question bill dominated by summarize input tokens (the
+table below is the budget), not different trace shape.
 
 ## How I Traced My Agent with Sentry
 
@@ -211,7 +219,9 @@ per-run JSON span records are the numbers I quote from.
 
 ## Bonus
 
-Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: the observed v1-to-v2 token gap was about 6%, within live-web variance (extraction noise is real but smaller than that variance, so this is not a clean causal saving), and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
+Citation integrity first, because it is the claim the audit can
+actually prove: across 17 real runs, 120 sources read, 10 unread,
+and 0 unread sources cited as if read. Conversations: every run carries a `gen_ai.conversation.id`, so the acceptance run replays end to end in Sentry's Conversations view. Broken tool calls: the v1 silent-failure class above (5/60 fetches, no reason on the span) versus v2 (5/63, reason on the span: HTTP 403 x4, 429 x1). Wasted tokens: the observed v1-to-v2 token gap was about 6%, within live-web variance (extraction noise is real but smaller than that variance, so this is not a clean causal saving), and input tokens were about 83% of the total — summarize calls over fetched pages are the budget line.
 
 ### What I'd do next
 
@@ -228,3 +238,14 @@ in hindsight. Third,
 repeat runs per question — single-run token differences of ±30%
 between versions on the same question are mostly live-web variance,
 and I would rather average three runs than argue from one.
+
+### Steal this: unread-source marking in four moves
+
+- Record every fetch outcome with its reason on the tool span; an
+  empty result with no reason is a silent failure, not a success.
+- Carry a per-source read/unread flag (with the failure reason) into
+  synthesis, and forbid citing unread sources as evidence.
+- List unread sources separately in the output, annotated
+  "could not be read" plus the reason, instead of dropping them.
+- Audit citations mechanically after the run: count read, unread,
+  and unread-cited-as-read; the last number must stay 0.

@@ -1,0 +1,9 @@
+R59 local fix verify 2026-12-27T08:06+08:00 (idle-check dispatch, local only)
+probe before fix: _url_key http vs https equal=False (docstring promised scheme-variant dedupe)
+probe before fix: fetch 429 Retry-After HTTP-date +4s -> sleep 1.0 (hint ignored)
+cmd: env -i PATH=$PATH HOME=/tmp python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 55 tests in 1.060s
+
+OK
+B27 evidence sha256 stale cbc07557 -> f173d3e7 (current DEV-POST-FINAL)
